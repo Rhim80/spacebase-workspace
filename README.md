@@ -68,6 +68,8 @@ Claude에게:
 
 **스킬·에이전트가 뭘 하는지 → [`00-system/03-guides/스킬-안내/index.html`](00-system/03-guides/스킬-안내/index.html)** — 브라우저로 여는 안내 페이지. 스킬·에이전트마다 한 장(무엇을 해 주는지, 부르는 말, 쓰는 장면, 조심할 것).
 
+**사내 도구 연동 가이드 → [`00-system/03-guides/사내도구-연동-가이드.md`](00-system/03-guides/사내도구-연동-가이드.md)** — 카카오톡(`kakao-read`), 네이버웍스(WORKS MCP · Business Support API), 네이버 밴드, 시놀로지 NAS, AutoCAD·SketchUp·Higgsfield, 통장·볼타 연결 방법.
+
 **보안이 걱정되면 → [`00-system/03-guides/보안-안내.md`](00-system/03-guides/보안-안내.md)** — 내 자료가 어디로 가는지, 비밀값은 어디에 두는지, 회사 자료는 무엇부터 넣는지.
 
 **처음이라면 → [`00-system/03-guides/do-better-drive-사용법.md`](00-system/03-guides/do-better-drive-사용법.md)** — 프로젝트를 목적→완료까지 미는 7단계를, 클로드코드가 처음인 분 기준으로 예시와 함께 설명합니다.
