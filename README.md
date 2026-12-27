@@ -20,8 +20,12 @@ Claude Code와 Johnny Decimal 시스템을 결합한 **실전 PKM 워크스페�
 
 ## Quick Start
 
-### 1. 폴더 준비
-배포받은 `spacebase-workspace` 압축 파일을 내 PC의 작업 폴더에 풀거나, 안내받은 비공개 저장소를 내려받습니다.
+### 1. 저장소 내려받기
+안내받은 스페이스베이스 **비공개 GitHub 저장소**를 내 PC로 내려받습니다.
+```bash
+git clone <안내받은_비공개_저장소_주소> spacebase-workspace
+cd spacebase-workspace
+```
 (스페이스베이스 업무 파일이 쌓이므로 **공개 GitHub 저장소에 올리지 않습니다.**)
 
 ### 2. Claude Code에서 열기
@@ -58,7 +62,7 @@ Claude에게:
 
 **실제 파일 대입 · 검증 실습 → [`00-system/scenarios/scenario-01_spacebase-real-file.md`](00-system/scenarios/scenario-01_spacebase-real-file.md)** — 노드웍스 참고 구조(약 82KB)를 10분 확인한 뒤, 스페이스베이스 실제 완료 파일 1건을 넣어 검증하고 내 스킬로 확정하는 순서.
 
-**출발점 기준 문서 → [`00-system/01-templates/spacebase-demo/`](00-system/01-templates/spacebase-demo/)** — 견적·정산 검산 기준, 공정·도면 점검 기준, 실제 파일 스킬 검증 기준 3종.
+**출발점 기준 문서 → [`00-system/01-templates/spacebase-demo/`](00-system/01-templates/spacebase-demo/)** — 견적·정산 검산 기준, 공정·도면 점검 기준, 주간보고·현장 정리 기준, 실제 파일 스킬 검증 기준 4종.
 
 **첫 주 과제 → [`00-system/03-guides/첫-주-과제.md`](00-system/03-guides/첫-주-과제.md)** — 12/30(수)~1/6(수) 날짜별 체크, 실제 파일로 첫 스킬 만들기 5단계, 1/7(목) 2회차에 가져올 것.
 

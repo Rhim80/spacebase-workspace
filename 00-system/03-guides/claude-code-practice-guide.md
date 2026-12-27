@@ -24,13 +24,17 @@
 
 ## Part 1: 환경 준비
 
-### 1-1. spacebase-workspace 폴더 준비
+### 1-1. spacebase-workspace 내려받기
 
-배포받은 `spacebase-workspace` 압축 파일을 내 PC의 작업 폴더(예: `C:\Users\{내이름}\spacebase-workspace`)에 풀거나, 안내받은 비공개 저장소에서 내려받습니다.
+안내받은 스페이스베이스 비공개 GitHub 저장소를 내 PC로 내려받습니다.
+```bash
+git clone <안내받은_비공개_저장소_주소> spacebase-workspace
+cd spacebase-workspace
+```
 
 ### 1-2. 데스크탑 앱의 Code 탭에서 열기
 
-Claude 데스크탑 앱을 열고 Code 탭으로 갑니다. 작업할 폴더로 방금 준비한 `spacebase-workspace` 폴더를 고릅니다.
+Claude 데스크탑 앱을 열고 Code 탭으로 갑니다. 작업할 폴더로 방금 받은 `spacebase-workspace` 폴더를 고릅니다.
 로그인은 데스크탑 앱에 로그인한 계정을 그대로 씁니다. 따로 할 것은 없습니다.
 
 ### 1-3. Python 설치 확인
@@ -153,7 +157,7 @@ Part 1-2에서 Claude Code의 기본 사용법을 익혔다면, 이제 인테리
 |---|---|
 | 시나리오(참고 확인 → 실제 파일 대입) | `00-system/scenarios/scenario-01_spacebase-real-file.md` |
 | 개념 참고 파일 | `50-resources/sample-data/spacebase-demo/` — 요구서 · 단가표(확실/확인필요) · 공정표 · VE 대안 · 엑셀 견적서 · 도면 검수 결과 · 참고 검산 코드(`scripts/`) |
-| 출발점 기준 문서 | `00-system/01-templates/spacebase-demo/` — `견적-정산-검산-기준.md` · `공정-도면-점검-기준.md` · `실제파일-스킬-검증-기준.md` |
+| 출발점 기준 문서 | `00-system/01-templates/spacebase-demo/` — `견적-정산-검산-기준.md` · `공정-도면-점검-기준.md` · `주간보고-현장정리-기준.md` · `실제파일-스킬-검증-기준.md` |
 
 ### 10분 몸풀기
 

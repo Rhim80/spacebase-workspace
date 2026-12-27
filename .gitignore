@@ -37,6 +37,3 @@ venv/
 
 # 스킬 검증 작업물 (eval 실행 결과·fixture — 배포 대상 아님)
 .evals/
-
-# 업데이트 때 덮기 전에 남기는 백업 (update-workspace)
-.claude/.dbt-backup/
