@@ -2,7 +2,7 @@
 set -u
 check_py() {
   local bin="$1" out
-  out=$("$bin" -c "import sys; print('PYOK' if sys.version_info >= (3, 9) else 'PYOLD')" 2>/dev/null) || return 1
+  out=$("$bin" -c "import sys; print('PYOK' if sys.version_info >= (3, 9) else 'PYOLD')" 2>/dev/null | tr -d '\r') || return 1
   [ "$out" = "PYOK" ]
 }
 for c in python3 python; do
@@ -12,9 +12,13 @@ for c in python3 python; do
   fi
 done
 if command -v py >/dev/null 2>&1; then
-  out=$(py -3 -c "import sys; print('PYOK' if sys.version_info >= (3, 9) else 'PYOLD')" 2>/dev/null) || out=""
+  out=$(py -3 -c "import sys; print('PYOK' if sys.version_info >= (3, 9) else 'PYOLD')" 2>/dev/null | tr -d '\r') || out=""
   if [ "$out" = "PYOK" ]; then
-    py -3 -c "import sys; print(sys.executable)" 2>/dev/null && exit 0
+    exe=$(py -3 -c "import sys; print(sys.executable)" 2>/dev/null | tr -d '\r')
+    if [ -n "$exe" ]; then
+      printf '%s\n' "$exe"
+      exit 0
+    fi
   fi
 fi
 if [ -n "${LOCALAPPDATA:-}" ]; then

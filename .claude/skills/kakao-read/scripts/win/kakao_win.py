@@ -365,15 +365,26 @@ def cmd_dump():
             sys.exit("덤프 실패. procdump 권한/경로 확인.")
     sz = os.path.getsize(out_access)
     print(f"덤프 완료: {out_access} ({sz:,} bytes)")
+    failed_deletes = []
     try:
         msgs, users, own = scan(out_access)
     finally:
         for old in glob.glob(os.path.join(dump_dir, "kt_kakao*.dmp")):
-            try: os.remove(old)
-            except OSError: pass
+            try:
+                os.remove(old)
+            except OSError as exc:
+                failed_deletes.append((old, str(exc)))
+        for old in glob.glob(os.path.join(dump_dir, "kt_kakao*.dmp")):
+            if os.path.exists(old) and all(old != p for p, _ in failed_deletes):
+                failed_deletes.append((old, "파일이 여전히 남아 있음"))
     new_m, new_u = merge_into_store(msgs, users, own)
     total = _store().execute("SELECT COUNT(*) FROM messages").fetchone()[0]
-    print(f"이번 덤프 스캔: 메시지 {len(msgs):,}건 · 사용자 {len(users):,}명 (임시 덤프 파일 삭제 완료)")
+    if failed_deletes:
+        detail = ", ".join(f"{p} ({err})" for p, err in failed_deletes)
+        print(f"이번 덤프 스캔: 메시지 {len(msgs):,}건 · 사용자 {len(users):,}명")
+        print(f"누적 병합: 신규 메시지 +{new_m} · 신규 사용자 +{new_u} (누적 총 {total}건)")
+        sys.exit(f"ERROR: 임시 덤프 파일을 삭제하지 못했습니다. 직접 삭제해 주세요: {detail}")
+    print(f"이번 덤프 스캔: 메시지 {len(msgs):,}건 · 사용자 {len(users):,}명 (임시 덤프 파일 삭제 확인 완료)")
     print(f"누적 병합: 신규 메시지 +{new_m} · 신규 사용자 +{new_u} (누적 총 {total}건)")
     if len(msgs) == 0:
         print("경고: 이번 덤프에서 스캔된 메시지가 0건입니다. 카카오톡에서 읽을 방을 열고 스크롤한 뒤 다시 sync 하세요.")

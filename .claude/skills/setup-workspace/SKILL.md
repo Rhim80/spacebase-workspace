@@ -143,6 +143,8 @@ _작성일: YYYY-MM-DD_
 
 ### 4. Python 환경 세팅
 
+*(윈도우 PC는 Git for Windows의 Git Bash 환경에서 실행되어야 합니다. Bash가 아닌 PowerShell로 열려 있으면 먼저 Git for Windows 설치와 Code 탭 Bash 설정을 확인합니다.)*
+
 위키 점검·handoff·카톡 읽기는 Python 3.9 이상·표준 라이브러리만 쓴다. 패키지가 필요한 것은 엑셀(`.xlsx`·구버전 `.xls`)·CSV 정리(`pandas`·`openpyxl`·`xlrd`), 설계 DXF 분석(`ezdxf`), 외부 API 호출(`requests`), `pdf-to-md`(`pymupdf4llm`)다.
 
 **4-1. Python 설치 확인**:
@@ -210,7 +212,7 @@ command -v node &>/dev/null && echo "✓ node: $(node -v)" || echo "ℹ️ node:
 command -v aside &>/dev/null && echo "✓ aside: $(aside --version 2>&1)" || echo "✗ aside: 미설치 (막힌 웹페이지 열기·네이버웍스/밴드 웹 연동에 씀 — 수업에서 같이 설치)"
 if command -v claude &>/dev/null; then
   if mcp_out=$(claude mcp list 2>&1); then
-    if printf '%s\n' "$mcp_out" | grep -qiE "works-mcp.*https://mcp\.worksmobile\.com/mcp"; then
+    if printf '%s\n' "$mcp_out" | grep -qiE "works-mcp.*https://mcp\.worksmobile\.com/mcp([[:space:]]|$)"; then
       echo "✓ 네이버웍스 WORKS MCP: 공식 주소 등록됨 (연결·도구 상태는 Code 탭에서 확인)"
     elif printf '%s\n' "$mcp_out" | grep -qi "works-mcp"; then
       echo "⚠️ 네이버웍스 WORKS MCP: 같은 이름으로 다른 주소가 등록됨 — '네이버웍스 연결해줘'로 충돌 확인"

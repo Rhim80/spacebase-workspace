@@ -45,14 +45,14 @@ PY=$(bash .claude/scripts/find_python.sh) && "$PY" .claude/skills/naver-works/sc
 ```
 
 **HTTPS Redirect URL 기본 로그인 (`--prepare` → `--complete`, state 검증 포함):**
-1. 인가 URL 생성 및 일회성 `state` 저장(10분 유효):
+1. 인가 URL 생성 및 일회성 `state` 저장(10분 유효 — 기본 브라우저가 자동으로 열립니다):
    ```bash
    PY=$(bash .claude/scripts/find_python.sh) && "$PY" .claude/skills/naver-works/scripts/naver_works.py login --prepare
    ```
-2. 출력된 `authorize_url`을 브라우저에서 열어 스페이스베이스 네이버웍스 계정으로 로그인하고 권한 화면(발급자·도메인·계정·권한 범위)을 직접 확인한 뒤 승인합니다.
+2. 자동으로 열린 브라우저(안 열렸을 때만 출력된 `authorize_url`을 직접 열기)에서 스페이스베이스 네이버웍스 계정으로 로그인하고 권한 화면(발급자·도메인·계정·권한 범위)을 직접 확인한 뒤 승인합니다.
 3. 브라우저 주소창이 `https://127.0.0.1:8789/callback?code=...&state=...`로 바뀝니다(로컬 서버가 없으므로 페이지 자체는 "연결할 수 없음"으로 떠도 정상입니다 — **주소창 전체 URL**을 복사합니다).
 4. **인증 코드가 Claude 대화창이나 명령 기록에 남지 않도록** 아래 둘 중 하나로 완료합니다:
-   - **방법 A (파일 전달 — 가장 쉬움):** 복사한 주소 전체를 `~/.config/naver-works/callback.txt`에 저장한 뒤 실행(`--complete`가 `state`를 검증해 토큰을 발급하고 `callback.txt`와 `pending` 파일을 즉시 삭제합니다):
+   - **방법 A (파일 전달 — 가장 쉬움):** 복사한 주소 전체를 `%USERPROFILE%\.config\naver-works\callback.txt`(Mac은 `~/.config/naver-works/callback.txt`, 메모장 저장 시 `callback.txt.txt`가 되지 않도록 파일 형식 "모든 파일" 확인)에 저장한 뒤 실행(`--complete`가 `state`를 검증해 토큰을 발급하고, 성공·만료·오류 여부와 무관하게 `callback.txt`를 즉시 삭제합니다):
      ```bash
      PY=$(bash .claude/scripts/find_python.sh) && "$PY" .claude/skills/naver-works/scripts/naver_works.py login --complete
      ```
@@ -77,7 +77,7 @@ PY=$(bash .claude/scripts/find_python.sh) && "$PY" .claude/skills/naver-works/sc
   ```bash
   source .claude/venv.sh && python .claude/skills/naver-works/scripts/naver_works.py users --count 1
   ```
-정상 JSON이 돌아오면 연결 완료입니다. 만료된 OAuth Access Token은 `refresh_token`으로 자동 갱신됩니다.
+OAuth는 구성원 정보(`userId`)가, JWT는 구성원 목록 JSON이 돌아오면 연결 완료입니다(HTML 오류 페이지나 빈 응답은 실패로 처리됩니다). 만료된 OAuth Access Token은 `refresh_token`으로 자동 갱신되며, `.env`에 새 권한(Scope)을 추가해 `status`의 `reauth_recommended`가 `true`이면 다시 로그인합니다.
 
 ---
 

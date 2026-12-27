@@ -130,7 +130,7 @@ PY=$(bash .claude/scripts/find_python.sh) && "$PY" --version
      PY=$(bash .claude/scripts/find_python.sh) && "$PY" .claude/skills/kakao-read/scripts/win/kakao_win.py sync
      ```
      - 방화벽·백신·관리자 권한 오류가 나면 권한을 우회하지 말고 오류를 그대로 알리고 멈춥니다.
-     - **완료 판정 기준:** `sync` 출력에서 **`이번 덤프 스캔: 메시지 N건`이 0보다 커야** 이번 연결이 성공한 것입니다(`rooms`는 과거 누적 DB를 읽으므로 `sync`가 0건인데 옛 방이 뜬 것을 성공으로 오판하지 않습니다).
+     - **완료 판정 기준:** `sync` 명령이 오류 없이 끝나고(종료 코드 0, 임시 덤프 파일 삭제 확인 완료) 출력에서 **`이번 덤프 스캔: 메시지 N건`이 0보다 커야** 이번 연결이 성공한 것입니다(`rooms`는 과거 누적 DB를 읽으므로 `sync`가 0건인데 옛 방이 뜬 것을 성공으로 오판하지 않습니다). 임시 덤프 삭제 실패 오류가 나면 연결 완료로 처리하지 않고 수동 삭제를 먼저 안내합니다.
   4. 방 목록 확인(읽기 전용 — 윈도우 방 라벨은 실제 방 제목이 아니라 참여자 이름 기준이며, `카톡 체크`는 Mac 전용입니다):
      ```bash
      PY=$(bash .claude/scripts/find_python.sh) && "$PY" .claude/skills/kakao-read/scripts/win/kakao_win.py rooms
@@ -152,8 +152,8 @@ if command -v aside >/dev/null 2>&1; then
   echo "Aside CLI: $(aside --version 2>&1)"
   aside repl --host local << 'EOF'
 const tab = await openTab('https://docs.aside.com/');
-const title = await tab.evaluate(() => document.title);
-await tab.close();
+const title = await tab.title();
+await closeTab(tab);
 console.log('ASIDE_LOCAL_TAB_OK:', title);
 EOF
 else

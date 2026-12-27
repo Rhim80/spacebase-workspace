@@ -203,7 +203,7 @@ def issue_jwt_token(env):
     cid, csec = require_client(env)
     sa = cfg(env, "NAVER_WORKS_SERVICE_ACCOUNT")
     key_path = cfg(env, "NAVER_WORKS_PRIVATE_KEY_PATH")
-    scopes = cfg(env, "NAVER_WORKS_SCOPES")
+    scopes = cfg(env, "NAVER_WORKS_SCOPES", default_scopes("jwt"))
     if not sa or not key_path:
         raise SystemExit("ERROR: JWT 모드는 NAVER_WORKS_SERVICE_ACCOUNT 와 NAVER_WORKS_PRIVATE_KEY_PATH 가 필요합니다.")
     if "mail" in scopes.split() or "mail.read" in scopes.split():
@@ -241,13 +241,23 @@ def token_matches(tokens, cid, mode):
     return bool(tokens.get("client_id") == cid and tokens.get("auth_mode") == mode)
 
 
+def safe_int(val, label):
+    if val in (None, ""):
+        return 0
+    try:
+        return int(val)
+    except (TypeError, ValueError) as exc:
+        raise SystemExit(f"ERROR: {label} 값이 올바른 정수가 아닙니다: {val!r}") from exc
+
+
 def get_access_token(env):
     mode = auth_mode(env)
     cid, csec = require_client(env)
     tpath = token_file(env)
     tokens = read_tokens(tpath)
     now = int(time.time())
-    if tokens.get("access_token") and token_matches(tokens, cid, mode) and int(tokens.get("expires_at", 0)) > now:
+    expires_at = safe_int(tokens.get("expires_at", 0), "토큰 expires_at")
+    if tokens.get("access_token") and token_matches(tokens, cid, mode) and expires_at > now:
         return tokens["access_token"]
     if mode == "jwt":
         return issue_jwt_token(env)
@@ -384,21 +394,30 @@ def cmd_status(env, _args):
     tpath = token_file(env)
     tokens = read_tokens(tpath)
     now = int(time.time())
-    expires_at = int(tokens.get("expires_at", 0) or 0)
+    expires_at = safe_int(tokens.get("expires_at", 0), "토큰 expires_at")
     matched = configured and token_matches(tokens, cid, mode)
     redirect_uri = cfg(env, "NAVER_WORKS_REDIRECT_URI", "https://127.0.0.1:8789/callback")
+    requested_scopes = cfg(env, "NAVER_WORKS_SCOPES", default_scopes(mode))
+    granted_scopes = tokens.get("scope", "") if matched else ""
+    req_set = set(requested_scopes.split())
+    grant_set = set(granted_scopes.split())
+    scopes_match = bool(matched and req_set.issubset(grant_set)) if req_set else bool(matched)
+    token_valid = bool(matched and tokens.get("access_token") and expires_at > now)
     out = {
         "env_file_exists": env_file.is_file(),
         "client_configured": configured,
         "auth_mode": mode,
         "redirect_uri": redirect_uri,
         "redirect_is_https": redirect_uri.lower().startswith("https://"),
-        "scopes": cfg(env, "NAVER_WORKS_SCOPES", default_scopes(mode)),
+        "requested_scopes": requested_scopes,
+        "token_scopes": granted_scopes,
+        "scopes_cover_requested": scopes_match,
+        "reauth_recommended": bool(token_valid and not scopes_match),
         "token_file": str(tpath),
         "token_present": bool(tokens.get("access_token")),
         "token_matches_config": matched,
         "refresh_token_present": bool(matched and tokens.get("refresh_token")),
-        "token_valid": bool(matched and tokens.get("access_token") and expires_at > now),
+        "token_valid": bool(token_valid and scopes_match),
         "expires_at": datetime.datetime.fromtimestamp(expires_at).isoformat() if expires_at else None,
         "pending_oauth_exists": pending_file(env).is_file(),
     }
@@ -435,30 +454,29 @@ def run_prepare_login(env, open_browser=False):
 
 
 def run_complete_login(env, callback_file_arg=""):
-    cid, csec = require_client(env)
-    pfile = pending_file(env)
-    pending = read_json_file(pfile, "대기 중 OAuth 상태")
-    now = int(time.time())
-    if int(pending.get("expires_at", 0)) < now:
-        pfile.unlink(missing_ok=True)
-        raise SystemExit("ERROR: 로그인 대기 시간(10분)이 지났습니다. `login --prepare` 부터 다시 시작하세요.")
-    if pending.get("client_id") != cid:
-        raise SystemExit("ERROR: 대기 중 OAuth 상태의 Client ID 와 현재 .env 설정이 다릅니다. `login --prepare` 를 다시 실행하세요.")
-
     default_cb = default_callback_file(env)
     cb_path = Path(callback_file_arg).expanduser() if callback_file_arg else default_cb
     used_default_cb = not callback_file_arg and default_cb.is_file()
-    raw_input_val = ""
-    if callback_file_arg or used_default_cb:
-        if not cb_path.is_file():
-            raise SystemExit(f"ERROR: 리다이렉트 주소 파일이 없습니다: {cb_path}")
-        raw_input_val = cb_path.read_text(encoding="utf-8-sig").strip()
-    elif not sys.stdin.isatty():
-        raw_input_val = sys.stdin.read().strip()
-    else:
-        raw_input_val = getpass.getpass("리다이렉트된 주소 전체를 붙여 넣고 Enter (화면에 표시되지 않음): ").strip()
-
     try:
+        cid, csec = require_client(env)
+        pfile = pending_file(env)
+        pending = read_json_file(pfile, "대기 중 OAuth 상태")
+        now = int(time.time())
+        if safe_int(pending.get("expires_at", 0), "대기 OAuth expires_at") < now:
+            pfile.unlink(missing_ok=True)
+            raise SystemExit("ERROR: 로그인 대기 시간(10분)이 지났습니다. `login --prepare` 부터 다시 시작하세요.")
+        if pending.get("client_id") != cid:
+            raise SystemExit("ERROR: 대기 중 OAuth 상태의 Client ID 와 현재 .env 설정이 다릅니다. `login --prepare` 를 다시 실행하세요.")
+
+        if callback_file_arg or used_default_cb:
+            if not cb_path.is_file():
+                raise SystemExit(f"ERROR: 리다이렉트 주소 파일이 없습니다: {cb_path}")
+            raw_input_val = cb_path.read_text(encoding="utf-8-sig").strip()
+        elif not sys.stdin.isatty():
+            raw_input_val = sys.stdin.read().strip()
+        else:
+            raw_input_val = getpass.getpass("리다이렉트된 주소 전체를 붙여 넣고 Enter (화면에 표시되지 않음): ").strip()
+
         code, state, err = parse_callback_input(raw_input_val)
         if err:
             raise SystemExit(f"ERROR: OAuth 인증 실패 — {err}")
@@ -574,10 +592,29 @@ def qseg(value):
 
 
 def parse_iso_date(val, label):
+    if len(val) != 10:
+        raise SystemExit(f"ERROR: {label} 날짜 형식이 올바르지 않습니다 (YYYY-MM-DD): {val}")
     try:
-        return datetime.date.fromisoformat(val[:10])
+        return datetime.date.fromisoformat(val)
     except ValueError as exc:
         raise SystemExit(f"ERROR: {label} 날짜 형식이 올바르지 않습니다 (YYYY-MM-DD): {val}") from exc
+
+
+def parse_iso_datetime(val, end_of_day, label):
+    if "T" in val:
+        norm = val[:-1] + "+00:00" if val.endswith("Z") else val
+        try:
+            dt = datetime.datetime.fromisoformat(norm)
+        except ValueError as exc:
+            raise SystemExit(f"ERROR: {label} 날짜시간 형식이 올바르지 않습니다 (ISO-8601): {val}") from exc
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
+        return dt, val
+    d = parse_iso_date(val, label)
+    tz = datetime.timezone(datetime.timedelta(hours=9))
+    if end_of_day:
+        return datetime.datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=tz), f"{val}T23:59:59+09:00"
+    return datetime.datetime(d.year, d.month, d.day, 0, 0, 0, tzinfo=tz), f"{val}T00:00:00+09:00"
 
 
 def validate_date_range(start_str, end_str, max_days=None):
@@ -623,7 +660,10 @@ def payload_hash(method, path, params, body):
 
 def cmd_me(env, _args):
     ensure_oauth_only(env, "me (/v1.0/users/me)")
-    emit(call_api(env, "GET", "/v1.0/users/me"))
+    data = call_api(env, "GET", "/v1.0/users/me")
+    if not isinstance(data, dict) or not data.get("userId"):
+        raise SystemExit("ERROR: /v1.0/users/me 응답에 구성원 정보(userId)가 없습니다. 인증 상태나 API 주소를 확인하세요.")
+    emit(data)
 
 
 def cmd_users(env, args):
@@ -660,8 +700,13 @@ def cmd_events(env, args):
     today = datetime.date.today()
     from_raw = args.date_from or today.isoformat()
     until_raw = args.date_until or (today + datetime.timedelta(days=7)).isoformat()
-    validate_date_range(from_raw, until_raw, max_days=31 if args.calendar_id else None)
-    params = {"fromDateTime": to_kst_iso(from_raw, False), "untilDateTime": to_kst_iso(until_raw, True)}
+    dt1, from_iso = parse_iso_datetime(from_raw, False, "일정 시작")
+    dt2, until_iso = parse_iso_datetime(until_raw, True, "일정 종료")
+    if dt1 > dt2:
+        raise SystemExit(f"ERROR: 시작 일시({from_iso})가 종료 일시({until_iso})보다 늦습니다.")
+    if args.calendar_id and (dt2 - dt1) > datetime.timedelta(days=31):
+        raise SystemExit(f"ERROR: 지정 캘린더 조회 기간은 공식 규격상 최대 31일입니다 ({from_iso} ~ {until_iso}).")
+    params = {"fromDateTime": from_iso, "untilDateTime": until_iso}
     path = (
         f"/v1.0/users/{qseg(args.user_id)}/calendars/{qseg(args.calendar_id)}/events"
         if args.calendar_id
@@ -679,6 +724,7 @@ def cmd_annual_leaves(env, args):
 
 
 def cmd_absences(env, args):
+    validate_count(args.count, 1, 100, "absences")
     today = datetime.date.today()
     first_day = today.replace(day=1).isoformat()
     last_dom = calendar.monthrange(today.year, today.month)[1]
@@ -730,6 +776,12 @@ def cmd_approval_create(env, args):
     missing = [k for k in ("title", "documentFormId", "documentBody") if not body.get(k)]
     if missing:
         raise SystemExit(f"ERROR: 공식 결재 기안 API 필수 항목이 비어 있습니다: {', '.join(missing)}")
+    if not isinstance(body["title"], str) or not body["title"].strip():
+        raise SystemExit("ERROR: title 은 비어 있지 않은 문자열이어야 합니다.")
+    if not isinstance(body["documentFormId"], str) or not body["documentFormId"].strip():
+        raise SystemExit("ERROR: documentFormId 는 비어 있지 않은 문자열이어야 합니다.")
+    if not isinstance(body["documentBody"], list) or len(body["documentBody"]) == 0:
+        raise SystemExit("ERROR: 공식 결재 기안 API 규격상 documentBody 는 비어 있지 않은 배열([...])이어야 합니다.")
     path = f"/v1.0/business-support/approval/users/{qseg(args.user_id)}/documents"
     chash = payload_hash("POST", path, None, body)
     if not args.apply:
@@ -848,7 +900,7 @@ def build_parser():
     pap.add_argument("--admin", action="store_true")
     pap.add_argument("--from", dest="date_from", default="")
     pap.add_argument("--until", dest="date_until", default="")
-    pap.add_argument("--type", dest="doc_type", default="")
+    pap.add_argument("--type", dest="doc_type", default="", choices=["", "pending", "upcoming", "approved", "completed"])
     pap.add_argument("--form-id", default="")
     pap.add_argument("--domain-id", default="")
     pap.add_argument("--count", type=int, default=20)
