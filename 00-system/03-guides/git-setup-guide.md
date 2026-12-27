@@ -44,12 +44,16 @@ git config --global --list
 
 ---
 
-## Step 3: 워크스페이스 Git 초기화
+## Step 3: 워크스페이스 Git 확인 (새로 만들 때만 `git init`)
 
-### 3-1. 현재 폴더에서 Git 시작
+### 3-1. 현재 폴더 확인
 
+이미 스페이스베이스 비공개 저장소에서 `git clone`으로 받았다면 Git이 켜져 있으므로 `git init`은 건너뜁니다.
+(내 개인 업무 기록·카톡 요약은 공용 배포 저장소에 `push`하지 말고, 아래 Step 4처럼 본인 개인 비공개 저장소로 백업합니다.)
+
+새 폴더에서 처음 시작할 때만 실행합니다:
 ```bash
-cd /path/to/do-better-workspace
+cd /path/to/spacebase-workspace
 git init
 ```
 

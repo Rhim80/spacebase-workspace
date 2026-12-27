@@ -1,6 +1,6 @@
 # 한글(HWP/HWPX) 문서 다루기 가이드
 
-> **준비물**: Claude Code 설치 완료, do-better-workspace 클론 완료
+> **준비물**: Claude Code 설치 완료, `spacebase-workspace` 클론 완료
 
 ---
 
@@ -24,7 +24,7 @@
 
 - **읽기 전문**: HWP, HWPX, PDF, XLSX, DOCX 등 한국 사무실에서 굴러다니는 거의 모든 문서 포맷을 마크다운으로 변환
 - **AI가 이해하기 쉬운 상태**로 만들어줌 — 표 구조, 셀 병합까지 살려서
-- **MCP 서버**로 자동 등장 (Claude Code 시작하면 자동 연결)
+- **MCP 서버(선택 켜기)**: Node.js가 없는 윈도우 PC의 첫 실행 오류를 막으려고 기본 상태에서는 꺼 두었습니다. 한글(.hwp)을 자주 다루는 분만 아래 「참고」의 `.mcp.json`을 만들어 켜면 됩니다.
 - 한컴오피스 설치 불필요
 
 ### hwpxskill — 한글(HWPX) 문서를 만들거나 편집하는 도구
@@ -164,7 +164,7 @@ kordoc이 양쪽을 마크다운으로 읽어들이고, Claude가 줄 단위로 
 - kordoc 공식: https://github.com/chrisryugj/kordoc
 - hwpxskill 공식: https://github.com/Canine89/hwpxskill
 - 워크스페이스 내 위치:
-  - kordoc: `.mcp.json`으로 자동 로드. 단 컴퓨터에 **Node.js**가 깔려 있어야 합니다(`.mcp.json`이 부르는 `npx` 명령이 Node.js에 들어 있습니다). 있는지 보려면 Claude에게 "node -v 돌려줘"라고 하면 됩니다. 버전 번호가 안 나오면 nodejs.org에서 LTS 판을 설치하고 앱을 다시 엽니다
+  - kordoc: Node.js가 없는 PC에서 시작 오류가 나지 않도록 기본 상태에서는 `.mcp.json`을 빼 두었습니다. 한글(.hwp)을 자주 쓰는 분만 Node.js(nodejs.org LTS) 설치 후 워크스페이스 루트에 `.mcp.json`을 만들고 앱을 다시 열어 씁니다(윈도우는 `"command": "cmd"`, `"args": ["/c", "npx", "-y", "kordoc", "mcp"]`, Mac은 `"command": "npx"`, `"args": ["-y", "kordoc", "mcp"]`).
   - hwpxskill: `.claude/skills/hwpxskill/` 디렉토리에 포함
 
 ---

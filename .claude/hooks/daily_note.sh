@@ -7,6 +7,14 @@ set -u
 root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$root" 2>/dev/null || exit 0
 
+# 프로필 세팅 전(CLAUDE.md의 **이름**: 이 비어 있음)에는 첫 세팅 대화를 방해하지 않도록 건너뛴다.
+if [ -f "CLAUDE.md" ] && grep -q '^\*\*이름\*\*:' CLAUDE.md; then
+  _name_line=$(grep -m1 '^\*\*이름\*\*:' CLAUDE.md | tr -d '\r')
+  _name_val="${_name_line#\*\*이름\*\*:}"
+  _name_val="${_name_val#"${_name_val%%[![:space:]]*}"}"
+  [ -z "$_name_val" ] && exit 0
+fi
+
 today=$(date +%Y-%m-%d)
 month=$(date +%Y-%m)
 case $(date +%u) in
