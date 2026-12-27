@@ -26,11 +26,12 @@
 
 ### 1-1. spacebase-workspace 내려받기
 
-안내받은 스페이스베이스 비공개 GitHub 저장소를 내 PC로 내려받습니다.
+스페이스베이스 비공개 GitHub 저장소를 내 PC로 내려받습니다.
 ```bash
-git clone <안내받은_비공개_저장소_주소> spacebase-workspace
+git clone https://github.com/Rhim80/spacebase-workspace.git
 cd spacebase-workspace
 ```
+(처음 받기만 GitHub로 하고, 이후 동기화와 백업은 사내 맥미니 서버에 Corgi를 설치하면 자동으로 이어집니다.)
 
 ### 1-2. 데스크탑 앱의 Code 탭에서 열기
 

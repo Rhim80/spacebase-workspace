@@ -257,8 +257,8 @@ esac
 
 ```bash
 echo "=== 저장 위치 확인 ==="
-if git remote get-url origin 2>/dev/null | grep -qiE "(Rhim80/dbt-workspace|spacebase-workspace)(\.git)?/?$"; then
-  echo "ℹ️ 스페이스베이스 배포 원본에서 내려받은 사본입니다 — 내 개인 업무 기록·카톡 요약을 이 공용 저장소에 push하지 마세요. 백업이 필요하면 개인 비공개 저장소나 별도 드라이브를 씁니다"
+if git remote get-url origin 2>/dev/null | grep -qiE "(Rhim80/dbt-workspace|Rhim80/spacebase-workspace|spacebase-workspace)(\.git)?/?$"; then
+  echo "ℹ️ 스페이스베이스 비공개 배포 원본(Rhim80/spacebase-workspace)에서 내려받은 사본입니다 — 내 개인 업무 기록·카톡 요약을 이 공용 저장소에 push하지 마세요. 이후 동기화와 백업은 사내 맥미니 서버의 Corgi 설치 시 자동으로 이어집니다"
 elif git remote get-url origin &>/dev/null; then
   echo "원격 저장소: $(git remote get-url origin)"
   if command -v gh &>/dev/null; then
@@ -278,7 +278,7 @@ fi
 
 결과에 따라:
 
-- **배포 원본에서 받은 사본이면** 멈추지 않는다. 내 개인 업무 기록·카톡 요약을 공용 원본 저장소에 `push`하지 말라고 한 줄 안내하고, 개인 백업이 필요하면 본인 계정의 **비공개** 저장소나 별도 백업 폴더를 쓰는 길이 있다고 알려 준다.
+- **배포 원본에서 받은 사본이면** 멈추지 않는다. 내 개인 업무 기록·카톡 요약을 공용 원본 저장소에 `push`하지 말라고 한 줄 안내하고, 이후 동기화와 백업은 사내 맥미니 서버에 Corgi를 설치하면 자동으로 이어진다고 알려 준다.
 - **(내 저장소가) 공개(public)면 여기서 멈춘다.** 비공개로 바꾼 뒤에만 다음 단계로 간다. 바꾸는 법: GitHub 저장소 페이지 → Settings → 맨 아래 Danger Zone → "Change visibility" → Private.
 - **비공개면** 한 문장 알려주고 넘어간다: "비공개라 남이 볼 수는 없지만, 내 GitHub 계정이 뚫리면 여기 쌓인 대화도 함께 노출됩니다. 계정에 2단계 인증을 켜두세요."
 - **원격이 없으면** 사본이 한 벌뿐임을 알려준다: "이 컴퓨터가 고장 나면 되찾을 수 없습니다. 백업(비공개 원격 또는 주기적 외장 복사)을 권합니다."
