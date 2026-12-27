@@ -13,6 +13,7 @@ allowed-tools:
 네이버웍스 공식 API 2.0 (`https://www.worksapis.com/v1.0/`)을 파이썬 CLI(`scripts/naver_works.py`)로 직접 호출하는 스킬입니다.
 - **일상 메일 · 캘린더 · 드라이브 검색**은 공식 `WORKS MCP`가 더 간편합니다(`connect-tools` 참고).
 - **전자결재 · 연차 · 부재일정 · 배치 자동화**처럼 WORKS MCP에 없는 기능과 API 2.0 직접 호출은 이 스킬을 씁니다.
+- **의존성:** OAuth 2.0 기본 모드는 **파이썬 3 표준 라이브러리만 사용**하므로 `.venv`나 `pip install` 없이 바로 실행됩니다(서비스 계정 JWT 모드를 쓸 때만 `requirements-jwt.txt` 설치).
 
 ---
 
@@ -36,14 +37,21 @@ allowed-tools:
 - 비밀값(`Client Secret`, 토큰, 개인키 내용)은 대화창에 붙여 넣지 말고 사용자가 `.env` 파일을 직접 열어 채우도록 안내합니다.
 
 ### 1-3. 로그인 · 상태 확인
+아래 명령의 `python`은 윈도우·가상환경 기준입니다(Mac 기본 셸에서는 `python3`, 윈도우에 스텁이 걸리면 `py -3`).
+
 ```bash
-source .claude/venv.sh
 python .claude/skills/naver-works/scripts/naver_works.py status
 python .claude/skills/naver-works/scripts/naver_works.py login
 ```
-- `login`을 실행하면 브라우저가 열려 네이버웍스 OAuth 로그인을 진행하고, 완료되면 토큰을 워크스페이스 밖 `~/.config/naver-works/tokens.json`에 자동 저장합니다.
-- 브라우저 콜백이 방화벽에 막히면 `python .claude/skills/naver-works/scripts/naver_works.py login --url-only`로 주소를 연 뒤, 리다이렉트된 주소의 `code=` 값을 `login --code <CODE>`로 넘깁니다.
-- 서비스 계정 JWT 모드를 쓸 때는 추가 패키지 설치가 필요합니다:
+- **`login` 실행 전 미리 알리기:** 브라우저가 열리면 **90초 안에** 네이버웍스 로그인과 2차 인증을 마쳐야 합니다(Claude Code 명령 제한 시간 안에 안전하게 끝나도록 기본 90초로 설정).
+- 완료되면 토큰이 워크스페이스 밖 `~/.config/naver-works/tokens.json`에 자동 저장됩니다.
+- **90초를 넘겼거나 로컬 포트(8789)가 막힌 경우 (수동 전환):**
+  1. `python .claude/skills/naver-works/scripts/naver_works.py login --url-only` 실행 → 출력된 주소를 브라우저에서 열어 로그인
+  2. 로그인 뒤 브라우저 주소창에 뜬 **리다이렉트 주소 전체**(`http://127.0.0.1:8789/callback?code=...`) 또는 `code` 값을 넘겨 토큰 발급(주소 전체를 넣어도 `code`만 자동 추출합니다):
+     ```bash
+     python .claude/skills/naver-works/scripts/naver_works.py login --code "<리다이렉트 주소 또는 코드>"
+     ```
+- **서비스 계정 JWT 모드(선택):**
   ```bash
   source .claude/venv.sh
   python -m pip install -r .claude/skills/naver-works/scripts/requirements-jwt.txt
@@ -51,7 +59,6 @@ python .claude/skills/naver-works/scripts/naver_works.py login
 
 ### 1-4. 연결 검증 (1회 읽기)
 ```bash
-source .claude/venv.sh
 python .claude/skills/naver-works/scripts/naver_works.py me
 ```
 본인 계정 정보가 나오면 연결 완료입니다. 만료된 Access Token은 `refresh_token`으로 자동 갱신됩니다.
@@ -60,7 +67,7 @@ python .claude/skills/naver-works/scripts/naver_works.py me
 
 ## 2. 자주 쓰는 명령
 
-항상 워크스페이스 루트에서 `source .claude/venv.sh` 뒤에 `python .claude/skills/naver-works/scripts/naver_works.py ...`로 실행합니다.
+OAuth 2.0 기본 모드는 워크스페이스 루트에서 바로 `python .claude/skills/naver-works/scripts/naver_works.py ...`로 실행합니다(Mac 기본 셸은 `python3`).
 
 ### 구성원 · 메일 · 캘린더
 ```bash

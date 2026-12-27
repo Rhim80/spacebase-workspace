@@ -31,73 +31,108 @@ allowed-tools:
 - 네이버웍스 관리자: `Admin > Apps > WORKS MCP` 추가 및 구성원 허용
 - Claude Team 관리자: Claude Team 관리 화면에서 커스텀 커넥터(`https://mcp.worksmobile.com/mcp`) 허용
 
-### 1-2. 기존 등록 충돌 확인 (덮어쓰기 금지)
+### 1-2. 기존 등록·충돌 확인 (읽기 전용 · 덮어쓰기 금지)
 ```bash
 if command -v claude >/dev/null 2>&1; then
   claude mcp list 2>&1
 else
-  echo "claude CLI 없음 — Claude 데스크탑 앱 커넥터 화면에서 직접 등록"
+  echo "claude CLI 없음 — Claude 데스크탑 앱 커넥터 화면에서 확인·등록 진행"
 fi
 ```
-- 이미 `works-mcp`가 `https://mcp.worksmobile.com/mcp`로 등록돼 있으면 다시 등록하지 않고 1-4 검증으로 갑니다.
-- `works-mcp`라는 이름으로 다른 주소가 등록돼 있으면 덮어쓰지 않고 멈춰 사용자에게 알립니다.
+- `works-mcp`(또는 `claude.ai works-mcp`)가 이미 `https://mcp.worksmobile.com/mcp`로 등록돼 있으면 다시 등록하지 않고 1-4 검증으로 갑니다.
+- `works-mcp`라는 이름으로 **다른 주소**가 등록돼 있으면 덮어쓰지 않고 즉시 멈춰 `BLOCKED`(기존 등록 충돌)로 알립니다.
+- `claude` CLI가 없어도 오류가 아닙니다(윈도우 Claude 데스크탑 앱 기본 환경). 바로 1-3-A로 진행합니다.
 
-### 1-3. 등록 (환경별 공식 경로)
-- **Claude 데스크탑 앱 (커넥터 UI — 팀 관리자 허용 시 가장 쉬움):**
-  1. 앱 `Settings → Connectors` (또는 `Customize → Connectors → +`) → `Add custom connector`
-  2. Name: `works-mcp` / URL: `https://mcp.worksmobile.com/mcp`
-  3. `Connect` 클릭 → 브라우저에서 스페이스베이스 네이버웍스 계정으로 OAuth 로그인
-- **Claude Code CLI (`claude` 명령 사용 가능 시):**
+### 1-3. 등록 (환경별 우선순위 — 중복 등록 금지)
+- **A. Claude 데스크탑 앱 (Code 탭 · 스페이스베이스 기본 1순위):**
+  - 설정 파일을 직접 고치거나 `claude mcp add`를 중복 실행하지 않습니다. 앱 커넥터에 한 번 붙이면 Chat 탭과 Code 탭 모두에서 동작합니다.
+  - 사용자에게 아래 4단계를 안내합니다:
+    1. 앱 `Customize → Connectors → + → Add custom connector` (또는 `Settings → Connectors → Add custom connector`)
+    2. Name: `works-mcp` / URL: `https://mcp.worksmobile.com/mcp`
+    3. `Connect` 클릭 → 브라우저에서 스페이스베이스 네이버웍스 계정으로 OAuth 로그인
+    4. 로그인 완료 후 **새 대화**를 열어 연결 확인
+- **B. 터미널 Claude Code CLI (`claude` 명령을 직접 쓰는 환경 · 2순위):**
+  - 데스크탑 앱 커넥터에 등록하지 않은 CLI 사용자에게만 실행합니다:
   ```bash
   claude mcp add --transport http --scope user works-mcp https://mcp.worksmobile.com/mcp
   ```
-  등록 후 **새 대화**를 열어 `/mcp` → `works-mcp` 선택 → 브라우저에서 네이버웍스 OAuth 로그인을 마칩니다.
-  *(공식 주소 `https://mcp.worksmobile.com/mcp` 외 다른 프록시·대체 주소는 절대 등록하지 않습니다.)*
+  - 등록 후 **새 세션**을 열어 `/mcp` → `works-mcp` 선택 → 브라우저에서 네이버웍스 OAuth 로그인을 마칩니다.
+- *(공식 주소 `https://mcp.worksmobile.com/mcp` 외 다른 프록시·대체 주소는 절대 등록하지 않습니다.)*
 
-### 1-4. 완료 판정 (셋을 따로 확인)
-설정 파일만 고치고 "완료"라고 하지 않습니다. 아래 셋을 각각 확인해 보고합니다.
-1. **등록:** `claude mcp list` 또는 커넥터 목록에 `works-mcp`가 보임
+### 1-4. 완료 판정 (공식 가이드 기준 — 3항목 개별 보고)
+설정만 추가하고 "완료"라고 하지 않습니다. 아래 셋을 각각 확인해 보고합니다.
+1. **등록:** 커넥터 화면 또는 `claude mcp list`에 `works-mcp`가 보임
 2. **인증:** OAuth 로그인 뒤 상태가 연결됨(authenticated)
-3. **도구 목록:** `works-mcp` 도구가 비어 있지 않음
+3. **도구 목록:** `works-mcp` 도구 목록이 비어 있지 않음
+
+최종 상태는 `COMPLETE` / `REGISTERED_UNAUTHENTICATED` / `AUTHENTICATED_TOOLS_UNVERIFIED` / `BLOCKED` 중 하나로 분명히 적습니다. 설치 검증 단계에서는 읽기 도구도 임의로 호출하지 않고, 실제 메일·일정 조회는 사용자가 따로 요청할 때 실행합니다.
 
 ---
 
 ## 2. 네이버웍스 API 2.0 연결 (`naver-works` 스킬)
 
 연차·부재일정·전자결재 API 연동이나 자동화가 필요하면 `.claude/skills/naver-works/SKILL.md`를 열어 그 절차대로 진행합니다.
+- OAuth 2.0 기본 모드는 파이썬 표준 라이브러리만 쓰므로 `.venv`나 추가 패키지 없이 바로 실행됩니다.
+- `login` 명령을 실행하기 전에 사용자에게 **"브라우저가 열리면 90초 안에 네이버웍스 로그인·2차 인증을 마쳐 주세요"**라고 먼저 알립니다. 시간이 지나거나 포트가 막히면 `login --url-only`로 주소를 열고, 로그인 뒤 주소창 전체를 `login --code "<리다이렉트 주소>"`로 넘깁니다.
 
 ---
 
-## 3. 카카오톡 단톡방 읽기 (`kakao-read` — 윈도우)
+## 3. 카카오톡 단톡방 읽기 (`kakao-read` — 윈도우 · Mac)
 
-### 3-1. 환경 확인
+### 3-1. 파이썬 찾기 (윈도우 Microsoft Store 가짜 스텁 회피)
 ```bash
 PY=""
 for c in python3 python py; do
   v=$("$c" --version 2>&1) || continue
   case "$v" in Python\ 3.*) PY="$c"; break ;; esac
 done
+if [ -z "$PY" ] && [ -n "${LOCALAPPDATA:-}" ]; then
+  for exe in "$LOCALAPPDATA"/Programs/Python/Python3*/python.exe; do
+    [ -x "$exe" ] && PY="$exe" && break
+  done
+fi
 echo "Python: ${PY:-없음}"
-case "$(uname -s)" in
-  MINGW*|MSYS*|CYGWIN*)
-    tasklist 2>/dev/null | grep -qi "KakaoTalk" && echo "KakaoTalk: 실행 중" || echo "KakaoTalk: 미실행 — 카톡 PC 앱을 먼저 켜세요" ;;
-  Darwin)
-    command -v sqlcipher >/dev/null 2>&1 && echo "sqlcipher: 설치됨" || echo "sqlcipher: 미설치 (brew install sqlcipher)" ;;
-esac
 ```
+파이썬 3이 없으면 윈도우는 `winget install --id Python.Python.3.12 -e` 설치 후 Claude 앱을 완전히 닫았다가 다시 열게 안내합니다.
 
-### 3-2. 실제 읽기 1회 시험
-환경이 정상이면 `kakao-read` 스킬 절차대로 최근 대화방 목록을 1회 읽어 연결을 확인합니다(읽기 전용). 방 목록이 나오면 완료입니다.
+### 3-2. OS별 자가진단과 첫 동기화
+- **윈도우 (`MINGW*`/`MSYS*`/`CYGWIN*`) 또는 WSL (`/mnt/c` 존재):**
+  1. 자가진단 실행:
+     ```bash
+     "$PY" .claude/skills/kakao-read/scripts/win/kakao_win.py doctor
+     ```
+  2. 카카오톡이 꺼져 있으면 사용자에게 **카카오톡 PC 앱을 켜고 읽을 대화방을 1개 이상 열어 스크롤해 달라**고 안내합니다(윈도우는 메모리에 올라온 방만 읽습니다).
+  3. 첫 동기화 실행(최초 1회 `procdump64.exe` 자동 다운로드 → `~/.config/kakao-read/store.db` 저장):
+     ```bash
+     "$PY" .claude/skills/kakao-read/scripts/win/kakao_win.py sync
+     ```
+     - 방화벽·윈도우 디펜더·관리자 권한 오류가 나면 권한을 우회하지 말고 오류 내용을 그대로 알려 주고 멈춥니다.
+  4. 방 목록 1회 확인(읽기 전용):
+     ```bash
+     "$PY" .claude/skills/kakao-read/scripts/win/kakao_win.py rooms
+     ```
+     방 목록이 나오면 완료입니다. 0건이면 카톡에서 방을 열어 스크롤한 뒤 `sync`를 한 번 더 돌립니다.
+- **Mac (`Darwin`):**
+  - `command -v sqlcipher` 확인(없으면 `brew install sqlcipher`) → `"$PY" .claude/skills/kakao-read/scripts/kakao_read.py chats 5` 실행(초기 미설정이면 `kakao-read`의 `setup` 절차 진행).
 
 ---
 
 ## 4. Aside 브라우저 연결
 
+### 4-1. CLI와 로컬 브라우저 브리지 확인 (2단계 분리)
 ```bash
-command -v aside >/dev/null 2>&1 && aside --version || echo "Aside CLI 미설치"
+if command -v aside >/dev/null 2>&1; then
+  echo "Aside CLI: $(aside --version 2>&1)"
+  aside repl << 'EOF'
+console.log('ASIDE_BROWSER_OK', typeof page);
+EOF
+else
+  echo "Aside CLI 미설치"
+fi
 ```
-- 미설치면 안내합니다: `https://aside.com/download` 설치 → 로그인 → `Settings > Models > Providers`에서 AI 구독 연결 → `Settings > Developers`에서 Aside CLI 설치 + Claude Code 스킬 추가 → Claude 데스크탑 앱 완전 종료 후 재실행.
-- 설치됐으면 `aside guide`를 읽고 네이버 페이지 제목만 읽기 1회 시험(클릭·쓰기 금지)으로 연결을 확인합니다.
+- **CLI 미설치:** `https://aside.com/download` 설치(Windows 10 22H2+·11 / macOS 15+) → 로그인 → `Settings > Developers`에서 Aside CLI 설치 + Claude Code 스킬 추가 → Claude 데스크탑 앱 완전 종료 후 재실행 순서를 안내합니다.
+- **CLI는 있는데 `aside repl`이 실패:** Aside 브라우저 앱이 꺼져 있거나 개발자 연결이 덜 끝난 상태입니다. Aside 앱을 먼저 켠 뒤 다시 확인합니다.
+- **`ASIDE_BROWSER_OK object` 출력:** 로컬 브라우저 연결은 완료입니다(이 단계는 AI 모델 구독 연결 여부와 무관하게 무료로 확인됩니다). 사용자가 Aside 내장 AI 브라우저 작업(`aside "<지시>"`)까지 쓰고 싶어 할 때만 `Settings > Models > Providers`에서 구독 연결을 추가로 안내합니다.
 
 ---
 

@@ -214,6 +214,8 @@ command -v node &>/dev/null && echo "✓ node: $(node -v)" || echo "ℹ️ node:
 command -v aside &>/dev/null && echo "✓ aside: 설치됨" || echo "✗ aside: 미설치 (막힌 웹페이지 열기·네이버웍스/밴드 웹 연동에 씀 — 수업에서 같이 설치)"
 if command -v claude &>/dev/null; then
   claude mcp list 2>/dev/null | grep -qi "works-mcp" && echo "✓ 네이버웍스 WORKS MCP: 등록됨" || echo "ℹ️ 네이버웍스 WORKS MCP: 미등록 (연결은 '네이버웍스 연결해줘')"
+else
+  echo "ℹ️ 네이버웍스 WORKS MCP: Claude 데스크탑 앱 Customize → Connectors에서 확인 (연결은 '네이버웍스 연결해줘')"
 fi
 test -f .claude/skills/naver-works/scripts/.env && echo "✓ 네이버웍스 API 2.0 (.env): 설정 파일 있음" || echo "ℹ️ 네이버웍스 API 2.0: 미설정 (결재·연차 API 연동은 '네이버웍스 API 연결해줘')"
 echo "ℹ️ 구글 일정·메일·드라이브는 claude.ai 커넥터로 씁니다 (네이버웍스 중심이라 구글 캘린더를 안 쓰면 연결하지 않아도 됩니다)"

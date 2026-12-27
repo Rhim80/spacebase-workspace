@@ -268,7 +268,7 @@ PDF를 표·제목·문단 구조를 살린 채 텍스트로 바꿉니다. 그�
 
 - 엑셀·CSV 작업 (스킬 없음 — Claude가 코드를 짜서 처리) — pandas · openpyxl · xlrd(구 `.xls`)
 - AutoCAD DXF 분석 — ezdxf
-- `naver-works` — `requests` (OAuth 2.0 기본). 서비스 계정 JWT 모드를 쓸 때만 `PyJWT · cryptography`(`python -m pip install -r .claude/skills/naver-works/scripts/requirements-jwt.txt`). 앱 키는 `scripts/.env.example`을 `.env`로 복사해 채운다
+- `naver-works` — **없음** (OAuth 2.0 기본은 파이썬 3 표준 라이브러리만 사용, `.venv` 불필요). 서비스 계정 JWT 모드를 쓸 때만 `PyJWT · cryptography`(`python -m pip install -r .claude/skills/naver-works/scripts/requirements-jwt.txt`). 앱 키는 `scripts/.env.example`을 `.env`로 복사해 채운다
 - `pdf-to-md` — pymupdf4llm
 - `hwpxskill` — lxml · python-hwpx (`python -m pip install -r .claude/skills/hwpxskill/scripts/requirements.txt`). `.hwp`를 직접 여는 건 **윈도우 + 한글 설치** 기계에서만 되고 그때 `requirements-windows.txt`(pyhwpx)를 더 깐다
 - `review-analyzer` — **상품 리뷰(브랜드스토어)만** selenium (+ Chrome 브라우저)이 필요하다. `--no-login`은 이것만 필요. **매장 리뷰(플레이스)는 의존성이 없다**(파이썬 표준 라이브러리) — `--deep`일 때만 playwright. 로그인·시트 업로드는 선택 의존(주석 참조: `scripts/requirements.txt`)

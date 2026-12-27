@@ -6,11 +6,17 @@ import os
 import secrets
 import sys
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 import webbrowser
 from pathlib import Path
 
-import requests
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 TOKEN_PATH = Path.home() / ".config" / "naver-works" / "tokens.json"
@@ -77,17 +83,47 @@ def require_client(env):
     return cid, csec
 
 
+def http_request(method, url, headers=None, params=None, data_bytes=None, timeout=30):
+    full_url = url
+    if params:
+        sep = "&" if "?" in full_url else "?"
+        full_url = f"{full_url}{sep}{urllib.parse.urlencode(params, doseq=True)}"
+    req = urllib.request.Request(full_url, data=data_bytes, headers=headers or {}, method=method.upper())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = resp.status
+            text = resp.read().decode("utf-8", errors="replace")
+            return status, text
+    except urllib.error.HTTPError as exc:
+        err_text = exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc)
+        return exc.code, err_text
+    except urllib.error.URLError as exc:
+        raise SystemExit(f"ERROR: 네트워크 연결 실패 ({url}): {exc.reason}") from exc
+
+
+def extract_code_value(raw_value):
+    val = raw_value.strip()
+    if "://" in val or "code=" in val:
+        parsed = urllib.parse.urlparse(val)
+        qs = urllib.parse.parse_qs(parsed.query if parsed.query else val)
+        if qs.get("code"):
+            return qs["code"][0].strip()
+    return val
+
+
 def exchange_token(env, form_data):
     url = f"{auth_base(env)}/oauth2/v2.0/token"
-    resp = requests.post(
+    encoded = urllib.parse.urlencode(form_data).encode("utf-8")
+    status, text = http_request(
+        "POST",
         url,
         headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"},
-        data=form_data,
+        data_bytes=encoded,
         timeout=20,
     )
-    if not resp.ok:
-        raise SystemExit(f"ERROR: 토큰 요청 실패 ({resp.status_code}): {resp.text}")
-    payload = resp.json()
+    if not (200 <= status < 300):
+        raise SystemExit(f"ERROR: 토큰 요청 실패 ({status}): {text}")
+    payload = json.loads(text)
     expires_in = int(payload.get("expires_in", 86400))
     now = int(time.time())
     return {
@@ -186,7 +222,7 @@ def build_authorize_url(env, state):
     return f"{auth_base(env)}/oauth2/v2.0/authorize?{params}", redirect_uri
 
 
-def capture_oauth_code(redirect_uri, expected_state, timeout_sec=180):
+def capture_oauth_code(redirect_uri, expected_state, timeout_sec=90):
     parsed = urllib.parse.urlparse(redirect_uri)
     host = parsed.hostname or "127.0.0.1"
     port = parsed.port or 8789
@@ -221,7 +257,13 @@ def capture_oauth_code(redirect_uri, expected_state, timeout_sec=180):
         def log_message(self, fmt, *args):
             return
 
-    server = http.server.HTTPServer((host, port), CallbackHandler)
+    try:
+        server = http.server.HTTPServer((host, port), CallbackHandler)
+    except OSError as exc:
+        raise SystemExit(
+            f"ERROR: 로컬 콜백 포트({host}:{port})를 열지 못했습니다 ({exc}). "
+            "`login --url-only` 로 주소를 연 뒤 리다이렉트 주소 전체를 `login --code <주소>` 로 넘겨 주세요."
+        ) from exc
     server.timeout = 1.0
     deadline = time.time() + timeout_sec
     try:
@@ -232,7 +274,10 @@ def capture_oauth_code(redirect_uri, expected_state, timeout_sec=180):
     if captured["error"]:
         raise SystemExit(f"ERROR: OAuth 인증 실패 — {captured['error']}")
     if not captured["code"]:
-        raise SystemExit("ERROR: 인증 대기 시간이 초과되었습니다. 다시 실행하거나 --url-only / --code 옵션을 쓰세요.")
+        raise SystemExit(
+            f"ERROR: 인증 대기 시간({timeout_sec}초)이 지났습니다. "
+            "`login --url-only` 로 주소를 열고 로그인한 뒤, 리다이렉트된 주소 전체를 `login --code <주소>` 로 넘겨 주세요."
+        )
     return captured["code"]
 
 
@@ -272,9 +317,13 @@ def cmd_login(env, args):
         print(url)
         return
     if args.code:
-        code = args.code.strip()
+        code = extract_code_value(args.code)
     else:
-        print(f"브라우저에서 네이버웍스 로그인을 진행해 주세요:\n{url}", file=sys.stderr)
+        print(
+            f"브라우저에서 네이버웍스 로그인을 {args.timeout}초 안에 진행해 주세요:\n{url}\n"
+            "(시간이 지나면 `login --url-only` 로 열어 리다이렉트 주소를 `login --code <주소>` 로 넘길 수 있습니다.)",
+            file=sys.stderr,
+        )
         if not args.no_browser:
             webbrowser.open(url)
         code = capture_oauth_code(redirect_uri, state, timeout_sec=args.timeout)
@@ -309,17 +358,19 @@ def call_api(env, method, path, params=None, body=None):
     clean_path = path if path.startswith("/") else f"/{path}"
     url = f"{api_base(env)}{clean_path}"
     headers = {"Authorization": f"Bearer {token}"}
+    data_bytes = None
     if body is not None:
-        headers["Content-Type"] = "application/json"
-    resp = requests.request(method.upper(), url, headers=headers, params=params, json=body, timeout=30)
-    if not resp.ok:
-        raise SystemExit(f"ERROR: API 호출 실패 ({resp.status_code} {method.upper()} {clean_path}): {resp.text}")
-    if not resp.text.strip():
-        return {"status": resp.status_code}
+        headers["Content-Type"] = "application/json; charset=utf-8"
+        data_bytes = json.dumps(body, ensure_ascii=False).encode("utf-8")
+    status, text = http_request(method.upper(), url, headers=headers, params=params, data_bytes=data_bytes, timeout=30)
+    if not (200 <= status < 300):
+        raise SystemExit(f"ERROR: API 호출 실패 ({status} {method.upper()} {clean_path}): {text}")
+    if not text.strip():
+        return {"status": status}
     try:
-        return resp.json()
+        return json.loads(text)
     except ValueError:
-        return {"status": resp.status_code, "raw": resp.text}
+        return {"status": status, "raw": text}
 
 
 def emit(data):
@@ -477,7 +528,7 @@ def build_parser():
     pl.add_argument("--url-only", action="store_true")
     pl.add_argument("--no-browser", action="store_true")
     pl.add_argument("--code", default="")
-    pl.add_argument("--timeout", type=int, default=180)
+    pl.add_argument("--timeout", type=int, default=90)
     pl.set_defaults(fn=cmd_login)
 
     sub.add_parser("me").set_defaults(fn=cmd_me)

@@ -102,9 +102,9 @@ a{color:var(--blue)}
     <span class="s1">관리자 허용과 기존 등록 충돌을 먼저 보고, 공식 주소만 등록한 뒤 OAuth 로그인까지 마칩니다.</span><span class="s2"><b>완료 기준</b> 등록·인증·도구 목록 세 가지를 각각 확인해야 끝입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
     <div class="b">
       <p>먼저 네이버웍스 관리자 화면(<code>Admin &gt; Apps &gt; WORKS MCP</code>)과 Claude Team 관리 화면(커스텀 커넥터 허용)이 켜져 있는지 확인합니다.</p>
-      <p><code>claude mcp list</code>로 이미 등록된 항목이 있는지 확인합니다. 같은 이름으로 다른 주소가 들어 있으면 덮어쓰지 않고 멈춥니다.</p>
-      <p>공식 주소 <code>https://mcp.worksmobile.com/mcp</code>만 등록합니다. 데스크탑 앱 커넥터 UI 또는 <code>claude mcp add --transport http --scope user works-mcp https://mcp.worksmobile.com/mcp</code> 뒤 새 대화에서 <code>/mcp</code>로 OAuth 로그인을 마칩니다.</p>
-      <p class="why"><span class="k">왜 셋을 따로 확인하나</span><br>주소만 등록해 두면 OAuth 로그인 전이라 실제 도구가 비어 있는 경우가 많습니다. 등록·인증·도구 목록을 따로 확인해야 현장에서 막히지 않습니다.</p>
+      <p><code>claude</code> 명령이 있으면 <code>claude mcp list</code>로 기존 등록·충돌을 확인하고, 같은 이름으로 다른 주소가 있으면 덮어쓰지 않고 <code>BLOCKED</code>로 멈춥니다. 윈도우 데스크탑 앱이라 <code>claude</code> 명령이 없어도 오류가 아닙니다.</p>
+      <p><b>Claude 데스크탑 앱 (1순위):</b> 앱 <code>Customize → Connectors → + → Add custom connector</code>에서 이름 <code>works-mcp</code>, 주소 <code>https://mcp.worksmobile.com/mcp</code>를 등록하고 OAuth 로그인 뒤 새 대화를 엽니다. 터미널 CLI를 직접 쓸 때만 <code>claude mcp add --transport http --scope user works-mcp https://mcp.worksmobile.com/mcp</code>를 씁니다.</p>
+      <p class="why"><span class="k">왜 셋을 따로 확인하나</span><br>주소만 등록해 두면 OAuth 로그인 전이라 실제 도구가 비어 있는 경우가 많습니다. 등록·인증·도구 목록을 따로 확인하고 최종 상태(<code>COMPLETE</code> 등)를 보고합니다. 설치 검증 단계에서는 읽기 도구도 임의로 호출하지 않습니다.</p>
     </div></details>
   <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>결재·연차가 필요하면 네이버웍스 API 2.0으로 이어 간다</h3>
     <span class="s1">WORKS MCP에 없는 연차·부재일정·전자결재는 <code>naver-works</code> 스킬 절차로 연결합니다.</span><span class="s2"><b>연결</b> <code>.claude/skills/naver-works/SKILL.md</code>를 바로 열어 진행합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
@@ -112,10 +112,10 @@ a{color:var(--blue)}
       <p class="link"><span class="k">이어지는 스킬</span><br>자세한 단계는 <a href="naver-works.html"><code>naver-works</code> 안내</a>에서 볼 수 있습니다.</p>
     </div></details>
   <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>카카오톡 읽기와 Aside 브라우저를 점검하고 1회 시험한다</h3>
-    <span class="s1">카톡은 파이썬과 카톡 실행 여부를 확인한 뒤 방 목록을 한 번 읽고, Aside는 설치 확인 뒤 웹 제목을 한 번 읽습니다.</span><span class="s2"><b>원칙</b> 시험 단계에서는 읽기만 하고 클릭이나 쓰기는 하지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <span class="s1">윈도우 카톡은 <code>doctor</code> → 방 열기 → <code>sync</code> → <code>rooms</code> 순서로, Aside는 CLI 확인 뒤 <code>aside repl</code>로 로컬 브라우저 연결을 확인합니다.</span><span class="s2"><b>원칙</b> 윈도우 디펜더·권한 오류가 나면 우회하지 않고 멈추며, Aside는 AI 모델 구독 연결과 브라우저 연결을 따로 판정합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
     <div class="b">
-      <p>윈도우에서는 파이썬 3 설치와 카카오톡 PC 앱 실행 여부를 확인하고, Mac에서는 <code>sqlcipher</code> 설치 여부를 확인합니다.</p>
-      <p>Aside가 아직 없으면 <code>https://aside.com/download</code> 설치, 구독 연결, CLI 설치, Claude 앱 재실행 순서를 안내합니다.</p>
+      <p>파이썬 3을 찾을 때 윈도우 Microsoft Store 가짜 스텁을 건너뛰고 실제 <code>python.exe</code>를 찾습니다. 윈도우에서는 <code>kakao_win.py doctor</code> → 카톡에서 방 1개 열어 스크롤 → <code>sync</code>(최초 1회 <code>procdump64.exe</code> 자동 다운로드) → <code>rooms</code> 순서로 확인합니다.</p>
+      <p>Aside는 <code>aside --version</code>과 <code>aside repl</code> 브라우저 연결 확인을 먼저 합니다. 미설치면 <code>https://aside.com/download</code> 설치, 개발자 메뉴에서 CLI·스킬 추가, Claude 앱 재실행 순서를 안내합니다.</p>
     </div></details>
   <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>설계팀·관리부 도구는 가이드 기준대로 단계별 적용한다</h3>
     <span class="s1">검증된 파일 기반 경로(DXF·통장 엑셀·볼타)를 먼저 쓰고, 실기 미테스트 MCP는 테스트 사본으로 PC 1대에서 먼저 시험합니다.</span><span class="s2"><b>안전</b> 원본 도면이나 공용 설정 파일은 건드리지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
@@ -152,7 +152,7 @@ a{color:var(--blue)}
   <h2>원문 대조</h2>
   <div class="tw"><table>
     <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
-    <tr><td><code>.claude/skills/connect-tools/SKILL.md</code></td><td><span class="ok">끝까지 (111줄)</span></td><td>환경 점검 셸 코드 원문</td></tr>
+    <tr><td><code>.claude/skills/connect-tools/SKILL.md</code></td><td><span class="ok">끝까지 (146줄)</span></td><td>환경 점검 셸 코드 원문</td></tr>
   </table></div>
 </section>
 <footer>원문: 이 워크스페이스의 <code>.claude/skills/connect-tools/SKILL.md</code>.</footer>

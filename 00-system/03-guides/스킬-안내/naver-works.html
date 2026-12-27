@@ -106,9 +106,9 @@ a{color:var(--blue)}
   <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>상태 확인 뒤 브라우저로 OAuth 로그인한다</h3>
     <span class="s1"><code>status</code>로 설정을 확인하고, <code>login</code>을 실행해 브라우저에서 로그인한 뒤 <code>me</code>로 본인 계정을 읽어 검증합니다.</span><span class="s2"><b>저장 위치</b> 토큰은 워크스페이스 밖 <code>~/.config/naver-works/tokens.json</code>에 저장됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
     <div class="b">
-      <p>명령 순서: <code>source .claude/venv.sh</code> → <code>python .claude/skills/naver-works/scripts/naver_works.py status</code> → <code>login</code> → <code>me</code>.</p>
-      <p>로컬 콜백이 방화벽에 막히면 <code>login --url-only</code>로 로그인 주소를 받아 브라우저에서 승인한 뒤, 리다이렉트 주소의 <code>code=</code> 값을 <code>login --code &lt;CODE&gt;</code>로 넘길 수 있습니다.</p>
-      <p>JWT 서비스 계정 모드를 쓸 때만 <code>python -m pip install -r .claude/skills/naver-works/scripts/requirements-jwt.txt</code>를 추가로 설치합니다.</p>
+      <p>명령 순서(OAuth 2.0 기본은 파이썬 3 표준 라이브러리만 써서 <code>.venv</code>가 필요 없습니다): <code>python .claude/skills/naver-works/scripts/naver_works.py status</code> → <code>login</code> → <code>me</code>.</p>
+      <p><code>login</code> 실행 전에 브라우저 로그인·2차 인증을 90초 안에 마쳐 달라고 안내합니다. 시간이 지나거나 로컬 포트(8789)가 막히면 <code>login --url-only</code>로 주소를 연 뒤, 리다이렉트된 주소 전체를 <code>login --code "&lt;주소&gt;"</code>로 넘기면 <code>code</code>만 자동 추출합니다.</p>
+      <p>JWT 서비스 계정 모드를 쓸 때만 <code>source .claude/venv.sh</code> 뒤 <code>python -m pip install -r .claude/skills/naver-works/scripts/requirements-jwt.txt</code>를 추가로 설치합니다.</p>
     </div></details>
   <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>조회하고, 쓰기는 미리보기 확인 뒤에만 실행한다</h3>
     <span class="s1">조회 명령은 바로 실행하고, <code>approval-create</code>나 <code>POST/PATCH/DELETE</code> 요청은 먼저 미리보기(dry-run)로 확인합니다.</span><span class="s2"><b>승인</b> 사용자가 확인한 다음 턴에만 <code>--apply</code>를 붙여 실제 반영합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
@@ -129,7 +129,7 @@ a{color:var(--blue)}
   <h2>다른 스킬과 이어지는 곳</h2>
   <ul>
     <li><a href="connect-tools.html"><code>connect-tools</code></a> — 일상 메일·캘린더용 공식 WORKS MCP와 함께 전체 사내 도구 연결을 안내합니다.</li>
-    <li><a href="setup-workspace.html"><code>setup-workspace</code></a> — 기본 파이썬 패키지(<code>requests</code> 포함) 설치와 <code>.env</code> 준비 상태를 점검합니다.</li>
+    <li><a href="setup-workspace.html"><code>setup-workspace</code></a> — 파이썬 3 설치와 <code>.env</code> 준비 상태를 점검합니다.</li>
   </ul>
 </section>
 <section id="gloss-sec">
@@ -146,8 +146,8 @@ a{color:var(--blue)}
   <h2>원문 대조</h2>
   <div class="tw"><table>
     <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
-    <tr><td><code>.claude/skills/naver-works/SKILL.md</code></td><td><span class="ok">끝까지 (116줄)</span></td><td>개별 명령어 전체 옵션 목록</td></tr>
-    <tr><td><code>.claude/skills/naver-works/scripts/naver_works.py</code></td><td><span class="ok">끝까지 (568줄)</span></td><td>파이썬 구현 코드 본문</td></tr>
+    <tr><td><code>.claude/skills/naver-works/SKILL.md</code></td><td><span class="ok">끝까지 (123줄)</span></td><td>개별 명령어 전체 옵션 목록</td></tr>
+    <tr><td><code>.claude/skills/naver-works/scripts/naver_works.py</code></td><td><span class="ok">끝까지 (619줄)</span></td><td>파이썬 구현 코드 본문</td></tr>
   </table></div>
 </section>
 <footer>원문: 이 워크스페이스의 <code>.claude/skills/naver-works/SKILL.md</code>.</footer>
