@@ -150,19 +150,14 @@ _작성일: YYYY-MM-DD_
 파이썬을 부르는 이름이 OS마다 다르다 — Mac·Linux는 `python3`, 윈도우는 보통 `python` 또는 `py`뿐이다. 그래서 **이름을 고정하지 않고 실제로 실행해 보고 되는 것을 고른다.**
 
 ```bash
-PYBOOT=""
-for c in python3 python py; do
-  v=$("$c" --version 2>&1) || continue
-  case "$v" in Python\ 3.*) PYBOOT="$c"; echo "Python: $v ($c)"; break ;; esac
-done
-[ -z "$PYBOOT" ] && echo "파이썬 3이 없습니다"
+PYBOOT=$(bash .claude/scripts/find_python.sh) && echo "Python: $("$PYBOOT" --version 2>&1) ($PYBOOT)"
 ```
 
-`command -v`로 있는지만 보지 않는 이유: **윈도우에는 `python3`라는 이름이 있는 척하는 가짜가 기본으로 깔려 있다.** 치면 Microsoft Store 창이 열리고 파이썬은 실행되지 않는다. 실제로 `--version`을 시켜 "Python 3."이 나오는 것만 고르면 이 가짜가 걸러진다.
+`command -v`로 있는지만 보지 않는 이유: **윈도우에는 `python3`라는 이름이 있는 척하는 가짜가 기본으로 깔려 있다.** 치면 Microsoft Store 창이 열리고 파이썬은 실행되지 않는다. `.claude/scripts/find_python.sh`는 실제로 `sys.version_info >= (3, 9)`를 실행해 통과한 파이썬 3.9 이상만 고른다. 앞 명령의 변수는 다음 명령에 남지 않으므로, 파이썬을 쓸 때는 항상 같은 명령 안에서 `find_python.sh`를 부른다.
 
 없으면 **사용자에게 묻고 Claude가 설치한다** (사용자에게 설치 파일을 받으라고 넘기지 않는다):
 
-- **윈도우**: `winget install --id Python.Python.3.12 -e` (관리자 권한 불필요). 끝나면 사용자에게 **"데스크탑 앱을 완전히 종료했다가 다시 열어 주세요"**라고 알린다 — 켜 둔 채 설치한 프로그램은 다시 열어야 앱이 찾는다. 다시 연 뒤 4-1을 돌린다. 그래도 가짜가 먼저 잡히면 실제 경로 `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`로 부른다.
+- **윈도우**: `winget install --id Python.Python.3.12 -e` (관리자 권한 불필요. `winget`이 없는 Windows 10 PC는 `https://www.python.org/downloads/windows/`에서 설치). 끝나면 사용자에게 **"데스크탑 앱을 완전히 종료했다가 다시 열어 주세요"**라고 알린다 — 켜 둔 채 설치한 프로그램은 다시 열어야 앱이 찾는다. 다시 연 뒤 4-1을 돌린다.
 - **Mac**: `xcode-select --install`(명령어 라인 개발자 도구)에 `python3`가 들어 있다. 없다고 나오면 그 설치가 안 끝난 것이니 먼저 마치게 한다.
 - **Ubuntu·WSL**: `sudo apt install python3 python3-venv` (비밀번호가 필요하니 사용자가 직접 친다)
 
@@ -170,7 +165,7 @@ done
 
 ```
 엑셀(.xlsx·.xls)·CSV 정리, DXF 도면 분석, 외부 API 호출, PDF 변환을 하려면 Python 패키지가 필요합니다.
-워크스페이스 전용 가상환경(.venv)을 지금 만들까요? (y/N) — 관련 작업을 할 때 만들어도 됩니다
+워크스페이스 전용 가상환경(.venv)을 지금 만들까요? (Y/n) — 관련 작업을 할 때 만들어도 됩니다
 (이 기본 묶음 말고도 자기 패키지를 따로 쓰는 스킬이 있습니다 — 그건 그 스킬을 처음 쓸 때
  해당 SKILL.md의 설치 안내대로 깝니다. 목록은 `.claude/skills/README.md`의 「설치가 필요한 스킬」)
 ```
@@ -178,14 +173,14 @@ done
 Yes (기본)면:
 
 ```bash
-# 이미 .venv 있으면 스킵 (PYBOOT은 4-1에서 잡은 이름)
+PYBOOT=$(bash .claude/scripts/find_python.sh) || exit 1
 if [ ! -d .venv ]; then
-  "$PYBOOT" -m venv .venv
+  "$PYBOOT" -m venv .venv || exit 1
 fi
 
-source .claude/venv.sh
-python -m pip install --upgrade pip --quiet
-python -m pip install pandas openpyxl xlrd ezdxf requests -r .claude/skills/pdf-to-md/scripts/requirements.txt
+source .claude/venv.sh && \
+  python -m pip install --upgrade pip --quiet && \
+  python -m pip install pandas openpyxl xlrd ezdxf requests -r .claude/skills/pdf-to-md/scripts/requirements.txt
 ```
 
 설치 완료 후 확인:
@@ -209,13 +204,24 @@ No면 "나중에 필요할 때 말씀하시면 그때 설치합니다" 안내 �
 
 ```bash
 echo "=== 선택 도구 · 사내 연동 상태 ==="
-command -v git &>/dev/null && echo "✓ git: $(git --version)" || echo "✗ git: 미설치 (워크스페이스 받기·되돌리기에 씀)"
+echo "✓ shell: ${BASH_VERSION:-not-bash} ($(uname -s))"
+command -v git &>/dev/null && echo "✓ git: $(git --version)" || echo "✗ git: 미설치 (윈도우는 Git for Windows 필수)"
 command -v node &>/dev/null && echo "✓ node: $(node -v)" || echo "ℹ️ node: 미설치 (일부 MCP·외부 도구 연결 때만 필요)"
-command -v aside &>/dev/null && echo "✓ aside: 설치됨" || echo "✗ aside: 미설치 (막힌 웹페이지 열기·네이버웍스/밴드 웹 연동에 씀 — 수업에서 같이 설치)"
+command -v aside &>/dev/null && echo "✓ aside: $(aside --version 2>&1)" || echo "✗ aside: 미설치 (막힌 웹페이지 열기·네이버웍스/밴드 웹 연동에 씀 — 수업에서 같이 설치)"
 if command -v claude &>/dev/null; then
-  claude mcp list 2>/dev/null | grep -qi "works-mcp" && echo "✓ 네이버웍스 WORKS MCP: 등록됨" || echo "ℹ️ 네이버웍스 WORKS MCP: 미등록 (연결은 '네이버웍스 연결해줘')"
+  if mcp_out=$(claude mcp list 2>&1); then
+    if printf '%s\n' "$mcp_out" | grep -qiE "works-mcp.*https://mcp\.worksmobile\.com/mcp"; then
+      echo "✓ 네이버웍스 WORKS MCP: 공식 주소 등록됨 (연결·도구 상태는 Code 탭에서 확인)"
+    elif printf '%s\n' "$mcp_out" | grep -qi "works-mcp"; then
+      echo "⚠️ 네이버웍스 WORKS MCP: 같은 이름으로 다른 주소가 등록됨 — '네이버웍스 연결해줘'로 충돌 확인"
+    else
+      echo "ℹ️ 네이버웍스 WORKS MCP: CLI 목록에 없음 (데스크탑 앱 커넥터 화면에서 확인, 연결은 '네이버웍스 연결해줘')"
+    fi
+  else
+    echo "⚠️ claude mcp list 조회 실패 (미등록이 아님) — 데스크탑 앱 Connectors 화면에서 직접 확인"
+  fi
 else
-  echo "ℹ️ 네이버웍스 WORKS MCP: Claude 데스크탑 앱 Customize → Connectors에서 확인 (연결은 '네이버웍스 연결해줘')"
+  echo "ℹ️ 네이버웍스 WORKS MCP: Claude 데스크탑 앱 Connectors 화면에서 확인 (연결은 '네이버웍스 연결해줘')"
 fi
 test -f .claude/skills/naver-works/scripts/.env && echo "✓ 네이버웍스 API 2.0 (.env): 설정 파일 있음" || echo "ℹ️ 네이버웍스 API 2.0: 미설정 (결재·연차 API 연동은 '네이버웍스 API 연결해줘')"
 echo "ℹ️ 구글 일정·메일·드라이브는 claude.ai 커넥터로 씁니다 (네이버웍스 중심이라 구글 캘린더를 안 쓰면 연결하지 않아도 됩니다)"
@@ -264,7 +270,7 @@ esac
 
 ```bash
 echo "=== 저장 위치 확인 ==="
-if git remote get-url origin 2>/dev/null | grep -qiE "(Rhim80/dbt-workspace|Rhim80/spacebase-workspace|spacebase-workspace)(\.git)?/?$"; then
+if git remote get-url origin 2>/dev/null | grep -qiE "github\.com[:/]Rhim80/spacebase-workspace(\.git)?/?$"; then
   echo "ℹ️ 스페이스베이스 비공개 배포 원본(Rhim80/spacebase-workspace)에서 내려받은 사본입니다 — 내 개인 업무 기록·카톡 요약을 이 공용 저장소에 push하지 마세요. 이후 동기화와 백업은 사내 맥미니 서버의 Corgi 설치 시 자동으로 이어집니다"
 elif git remote get-url origin &>/dev/null; then
   echo "원격 저장소: $(git remote get-url origin)"

@@ -363,15 +363,22 @@ def cmd_dump():
             out_access = cands[-1]
         else:
             sys.exit("덤프 실패. procdump 권한/경로 확인.")
-    d = _cfg(); d["win_dump_path"] = out_access; _save_cfg(d)
     sz = os.path.getsize(out_access)
     print(f"덤프 완료: {out_access} ({sz:,} bytes)")
-    # 덤프를 곧바로 누적 저장소에 병합 → 이 방·메시지는 다음부터 안 사라진다
-    msgs, users, own = scan(out_access)
+    try:
+        msgs, users, own = scan(out_access)
+    finally:
+        for old in glob.glob(os.path.join(dump_dir, "kt_kakao*.dmp")):
+            try: os.remove(old)
+            except OSError: pass
     new_m, new_u = merge_into_store(msgs, users, own)
     total = _store().execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+    print(f"이번 덤프 스캔: 메시지 {len(msgs):,}건 · 사용자 {len(users):,}명 (임시 덤프 파일 삭제 완료)")
     print(f"누적 병합: 신규 메시지 +{new_m} · 신규 사용자 +{new_u} (누적 총 {total}건)")
-    print("이제: python kakao_win.py rooms  /  read <번호>")
+    if len(msgs) == 0:
+        print("경고: 이번 덤프에서 스캔된 메시지가 0건입니다. 카카오톡에서 읽을 방을 열고 스크롤한 뒤 다시 sync 하세요.")
+    else:
+        print("이제: python kakao_win.py rooms  /  read <번호>")
 
 def shutil_which_procdump():
     import shutil
@@ -521,8 +528,12 @@ def cmd_doctor():
     print(f"{ok(True)} Python {sys.version.split()[0]} · 환경 {'WSL' if IS_WSL else 'native'}")
     pid = _kakao_pid()
     print(f"{ok(pid)} KakaoTalk 실행 " + (f"(PID={pid})" if pid else "→ 카톡을 켜고 읽을 방을 열어두세요"))
-    pd = _cfg().get("procdump_path") or shutil_which_procdump()
-    print(f"{ok(pd)} procdump " + (pd if pd else "→ sync 실행 시 자동 다운로드됩니다"))
+    cfg_pd = _cfg().get("procdump_path")
+    pd = cfg_pd if (cfg_pd and os.path.isfile(cfg_pd)) else shutil_which_procdump()
+    if cfg_pd and not os.path.isfile(cfg_pd):
+        print(f"{ok(False)} procdump 설정 경로에 파일 없음: {cfg_pd} → sync 실행 시 다시 찾거나 내려받습니다")
+    else:
+        print(f"{ok(bool(pd))} procdump " + (pd if pd else "→ sync 실행 시 자동 다운로드됩니다"))
     if STORE.exists():
         c = _store()
         nm = c.execute("SELECT COUNT(*) FROM messages").fetchone()[0]

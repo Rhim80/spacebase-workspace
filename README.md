@@ -56,9 +56,9 @@ Claude에게:
 오늘 daily note 만들어줘       # 하루 기록 시작 (구글 캘린더 커넥터가 있으면 일정 포함)
 할 일 추가해줘: 이메일 답장    # todo 스킬
 새 프로젝트 시작               # do-better-drive로 목적→완료 7단계 진행
-카톡 읽어줘 / 카톡 체크        # 본인 카톡 요약·검색 (Mac·윈도우)
-네이버웍스 연결해줘            # connect-tools로 WORKS MCP · API 2.0 · 카톡 · Aside 연결
-네이버웍스 연차 조회해줘       # naver-works API 2.0 스킬 (연차·부재일정·전자결재)
+카톡 읽어줘                    # 본인 카톡 요약·검색 (Mac·윈도우 / 카톡 체크는 Mac 전용)
+네이버웍스 연결해줘            # connect-tools로 공식 WORKS MCP 연결 (관리자 사전 등록 → 직원 Connect)
+네이버웍스 API 연결해줘        # naver-works API 2.0 스킬 (연차·부재일정·전자결재)
 주간 리뷰                      # weekly-synthesis로 한 주 종합
 ```
 

@@ -24,8 +24,14 @@ venv/
 # Secrets
 .env
 .env.local
+.env.txt
 *.key
 *.pem
+tokens.json
+tokens_*.json
+pending_oauth_*.json
+callback.txt
+*.dmp
 
 # Temp / work
 00-inbox/*.tmp

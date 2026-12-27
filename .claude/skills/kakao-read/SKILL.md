@@ -8,7 +8,7 @@ allowed-tools: Bash, Read, Write
 
 **환경 분기 먼저 판단한다.**
 - **Mac** (`~/Library/Containers/com.kakao.KakaoTalkMac` 존재): 아래 "Mac 카톡 오프라인 읽기" 전체 절차 사용. SQLCipher DB 직독.
-- **윈도우 / WSL** (`/mnt/c/Users/*/AppData/Local/Kakao` 존재): 맨 아래 "## 윈도우 카톡 읽기 (Tier-2)" 절 사용. 메모리 덤프 직독. Mac 절차(ioreg·sqlcipher·NTChatRoom)는 윈도우에서 동작 안 함.
+- **윈도우 / WSL** (`MINGW*`·`MSYS*`·`CYGWIN*` Git Bash, 네이티브 Windows `%LOCALAPPDATA%\Kakao`, 또는 WSL `/mnt/c/Users/*/AppData/Local/Kakao` 존재): 맨 아래 "## 윈도우 카톡 읽기 (Tier-2)" 절 사용. 메모리 덤프 직독. Mac 절차(ioreg·sqlcipher·NTChatRoom·`check`)는 윈도우에서 동작 안 함.
 
 # Mac 카톡 오프라인 읽기
 
@@ -125,7 +125,8 @@ python3 kakao_read.py setup <userId>    # userId를 알면 즉시 등록(역산 
 ## 범위·전제
 
 - **읽기 전용 · 본인 기기의 본인 계정만.** 본인 PC에 로그인된 본인 카톡.
-- 메모리 덤프는 본인 프로세스를 **읽기만** 한다(수정·네트워크·LOCO 없음).
+- **동작 범위 고지(실행 전 사용자 확인):** 실행 중인 카카오톡 프로세스 전체 메모리를 잠시 덤프해 열려 있던 방 메시지를 추출한 뒤, 임시 덤프 파일(`kt_kakao*.dmp`)은 **스캔 직후 즉시 삭제**하고 추출 결과만 워크스페이스 밖 `~/.config/kakao-read/store.db`에 저장한다. 카카오톡에 열려 있는 개인 대화도 메모리에 함께 올라올 수 있으므로 실행 전 이 점을 사용자에게 알린다.
+- **OS 지원 주의:** Microsoft 공식 ProcDump 문서는 `Windows 11 이상`을 지원 대상으로 표기한다. Windows 10에서는 PC별 실기 확인이 필요하다.
 - **전제**: 카톡 실행 중 + 읽고 싶은 대화방을 열어 본 적이 있어야 메모리에 올라온다.
 - procdump64.exe 필요(설치형 아님). **`sync` 첫 실행 시 Sysinternals에서 자동 다운로드**되어 `~/.config/kakao-read/`에 캐시된다(클론 사용자 수동 설치 불필요). 자동이 막히면 `https://download.sysinternals.com/files/Procdump.zip` 받아 `config.procdump_path` 지정 또는 PATH에.
 - **클론 후 첫 실행**: `python kakao_win.py doctor` 로 환경·의존성·데이터 상태를 한 번에 점검(파이썬·카톡 실행 여부·procdump·누적 저장소).

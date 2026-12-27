@@ -36,11 +36,11 @@ fi
 # 활성화가 실제로 먹었는지 확인.
 # 폴더 이름이 바뀐 뒤에도 남아 있는 가상환경은 activate 안에 옛 절대경로를 들고 있어서,
 # 켜진 척만 하고 PATH는 없는 폴더를 가리킨다 — 그 뒤 모든 python 호출이 "command not found"로 죽는다.
-if ! command -v python >/dev/null 2>&1; then
-  echo "ERROR: 가상환경을 켰는데 python이 없습니다 — $VIRTUAL_ENV" >&2
-  echo "  이 워크스페이스 폴더가 다른 이름에서 옮겨졌을 때 생깁니다." >&2
+if ! command -v python >/dev/null 2>&1 || ! python -c "import os, sys; v = os.environ.get('VIRTUAL_ENV', ''); raise SystemExit(0 if v and os.path.realpath(sys.prefix) == os.path.realpath(v) else 1)" 2>/dev/null; then
+  echo "ERROR: 가상환경이 실제로 활성화되지 않았습니다 — ${VIRTUAL_ENV:-미설정}" >&2
+  echo "  이 워크스페이스 폴더가 다른 이름에서 옮겨졌거나 가상환경이 손상됐을 때 생깁니다." >&2
   echo "  가상환경을 다시 만드세요 (워크스페이스 루트에서):" >&2
-  echo "    rm -rf .venv && python3 -m venv .venv     # 윈도우 Git Bash는 python3 대신 python 또는 py -3" >&2
+  echo "    rm -rf .venv && PY=\$(bash .claude/scripts/find_python.sh) && \"\$PY\" -m venv .venv" >&2
   echo "    source .claude/venv.sh" >&2
   echo "  그다음 쓰던 스킬의 SKILL.md 설치 안내를 다시 실행하세요." >&2
   unset _VENV_TARGET _VENV_WS
