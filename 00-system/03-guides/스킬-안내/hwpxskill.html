@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한글 문서 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>hwpxskill</code> 풀이 · 원문 <code>.claude/skills/hwpxskill/SKILL.md</code></p>
+  <h1>한글 문서(.hwpx)를 만들고, 읽고, 고칩니다 — 받은 서식이 있으면 그 모양을 그대로 살려 내용만 바꿉니다</h1>
+  <p class="lead">관공서 서식처럼 한글로 주고받는 문서를 Claude가 직접 다루게 하는 스킬입니다. 서식 파일을 주면 표·여백·글자 모양을 분석해 구조를 지킨 채 내용만 바꾸고, 쪽수가 늘지 않았는지 검사합니다. 이 장은 꼭 지키는 규칙과, 상황마다 다른 작업 길을 차례로 풉니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>한글(Hancom Office)의 HWPX 파일을 만들고, 고치고, 읽습니다.</p>
+  <p>HWPX는 XML 파일 여러 개를 ZIP으로 묶은 파일입니다. 원문은 이 XML을 직접 쓰는 방식을 중심에 둡니다.</p>
+  <p>원문은 python-hwpx 라이브러리로 문서를 쓰면 서식 버그가 있어서 XML을 직접 쓰는 길을 택했다고 적었습니다. 읽을 때는 그 라이브러리를 씁니다.</p>
+  <p>받은 <code>.hwpx</code> 서식이 있으면 그 문서를 기준으로 삼아, 구조를 99% 가깝게 되살리고 요청한 내용만 바꿉니다. 이것이 기본 동작입니다.</p>
+  <p>서식 파일이 없으면 내장 양식 다섯 가지로 새 문서를 만듭니다. 기본 골격(base), 공문(gonmun), 보고서(report), 회의록(minutes), 제안서(proposal)입니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>관공서·기관에서 받은 한글 서식을 채워 다시 보내야 할 때</li>
+    <li>공문·보고서·회의록·제안서를 한글 파일로 새로 만들어야 할 때</li>
+    <li>받은 한글 파일의 내용을 읽거나 고쳐야 할 때</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>원문 description은 「.hwpx 파일, 한글 문서, Hancom, OWPML 관련 요청 시 사용」이라고 적었습니다.</li>
+    <li>따로 정해 둔 부르는 말은 없습니다. 한글 문서, <code>.hwpx</code> 파일, Hancom, OWPML이 나오는 요청에 쓰입니다.</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 8단계</h2>
+  <p>원문의 절 순서를 따랐습니다. 1단계는 어느 작업에서나 지키는 규칙이고, 4단계부터는 상황에 따라 하나를 고르는 작업 길입니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>어느 작업에서나 — 표 안 글자와 탭 뒤 글자를 놓치지 않는다</h3>
+    <span class="s1">한글 문서에서 글을 뽑았는데 결과가 짧으면, 내용이 없다고 보지 않고 표를 건너뛴 것부터 의심합니다.</span><span class="s2"><b>왜</b> 한글 서식·공문서는 본문이 대부분 표 안에 있고, 표를 건너뛰는 추출기는 오류도 내지 않기 때문입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>원문의 실측에서 서식 한 건을 표 없이 뽑으면 11자였고, 표를 넣고 뽑으면 2,057자였습니다.</p>
+      <p><code>text_extract.py</code>는 표 포함이 기본입니다. 표를 빼려면 <code>--no-tables</code>를 주고, 줄 때마다 경고가 찍힙니다.</p>
+      <p>다른 도구나 다른 함수로 읽을 때는 이 기본값이 없습니다. 표 포함을 직접 켜고, 결과 길이를 원본과 견줍니다.</p>
+      <p>「이 말이 문서에 없다」는 추출 결과만 보고 판정하지 않습니다. <code>멘토명 :        (서명)</code> 같은 탭 섞인 칸의 글자는 다른 자리(<code>hp:tab</code> 요소의 tail)에 들어가기 때문입니다.</p>
+      <p>그래서 바꾸거나 찾는 코드는 <code>el.text</code>와 <code>el.tail</code>을 둘 다 봅니다. 없다고 결론 내리기 전에 문서를 풀어 원본 XML을 직접 봅니다.</p>
+      <p>같은 python-hwpx 6.3.0 안에서도 함수마다 갈립니다.</p>
+      <p><code>doc.text.plain()</code> 계열 넷은 탭 뒤 글자를 못 잡습니다. <code>TextExtractor.extract_text()</code>는 잡습니다.</p>
+      <p>원문은 이 규칙이 덮는 범위를 파일 1건 · tab tail 1종이라고 적었습니다. <code>hp:lineBreak</code> 같은 다른 요소는 아직 재 보지 않았습니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>기본 길 — 받은 서식을 본떠 다시 쓴다</h3>
+    <span class="s1">사용자가 <code>.hwpx</code>를 주면 그 파일을 기준 문서(레퍼런스)로 삼아 분석하고, 구조는 지킨 채 요청한 내용만 바꿉니다.</span><span class="s2"><b>어떻게</b> 분석 → 스타일·본문 XML 뽑기 → 새 본문 쓰기 → 묶기 → 검증 → 쪽수 검사 순서로 갑니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>원문은 이 흐름을 맨 앞 「기본 동작 모드」와 뒤쪽 「워크플로우 5」 두 곳에 적었습니다. 이 장은 한 곳에 모았습니다.</p>
+      <p><code>analyze_template.py</code>로 기준 문서를 분석합니다. 그리고 스타일 파일(<code>header.xml</code>)과 본문 파일(<code>section0.xml</code>)을 뽑습니다.</p>
+      <p>분석은 글꼴, 테두리·배경, 글자 모양, 문단 모양, 쪽 크기·여백을 보여 줍니다. 모든 문단의 내용과 표의 행×열·열 너비·칸 합치기도 나옵니다.</p>
+      <p>뽑은 본문을 복제해 새 본문을 쓰고, 텍스트와 값만 요청에 맞게 고칩니다. 스타일 번호, 표의 행·열 수, 칸 합치기, 칸 여백은 그대로 둡니다.</p>
+      <p>새 문단이나 표를 더하기보다 있는 글자를 바꾸는 것을 먼저 합니다.</p>
+      <p><code>build_hwpx.py</code>로 뽑은 스타일 + 새 본문을 묶어 결과 파일을 만들고, <code>validate.py</code>로 검증합니다.</p>
+      <p>마지막으로 <code>page_guard.py</code>로 기준 문서와 견줘 쪽수가 바뀔 위험을 검사합니다. 문단 수·표 수·표 구조, 강제 쪽 나눔 수, 전체 글 길이 차이(기본 15%), 문단별 길이 급변(기본 25%)을 봅니다.</p>
+      <p>중간 파일은 워크스페이스 안 <code>.hwpx-work</code> 폴더에 둡니다. 원문은 <code>/tmp</code>가 윈도우에서 도구마다 다른 곳을 가리킨다고 적었습니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 기준 문서를 준 경우 결과 쪽수가 기준 문서와 같아야(100%) 한다고 적었습니다. 쪽수가 늘 것 같으면 먼저 글을 줄여 기존 배치에 맞춥니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br><code>validate.py</code> 통과만으로 끝내지 않습니다. <code>page_guard.py</code>가 실패하면 원인을 고쳐 다시 묶습니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>처음 한 번 — 파이썬 패키지를 깐다</h3>
+    <span class="s1">이 스킬의 스크립트는 <code>python-hwpx</code>와 <code>lxml</code>을 씁니다. 워크스페이스 기본 세팅에는 없어서 따로 깝니다.</span><span class="s2"><b>어떻게</b> 가상환경을 켠 뒤 <code>requirements.txt</code>로 깝니다. 명령은 펼치면 나옵니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>명령은 <code>source .claude/venv.sh</code> 다음에 <code>python -m pip install -r .claude/skills/hwpxskill/scripts/requirements.txt</code>입니다.</p>
+      <p>켠 뒤에는 <code>python3</code>가 아니라 <code>python</code>으로 부릅니다. 윈도우 가상환경에는 <code>python3</code>라는 이름이 없습니다.</p>
+      <p><code>pip</code>가 아니라 <code>python -m pip</code>로 부릅니다. 워크스페이스 폴더 이름이 바뀐 적이 있으면 <code>pip</code>가 옛 경로를 가리켜 <code>bad interpreter</code>로 멈추기 때문입니다.</p>
+      <p><code>No module named 'hwpx'</code>나 <code>python: command not found</code>가 뜰 수 있습니다. 설치를 안 했거나 <code>.venv</code>가 다른 경로에서 만들어진 것입니다.</p>
+      <p>뒤의 경우면 <code>.venv</code>를 지우고 <code>python3 -m venv .venv</code>로 다시 만든 뒤 설치합니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>작업 길 0 — <code>.hwp</code>가 들어오면 먼저 <code>.hwpx</code>로 바꾼다</h3>
+    <span class="s1">이 스킬은 <code>.hwpx</code>만 다룹니다. 옛 형식 <code>.hwp</code>는 먼저 바꿔야 하고, 바꾸는 길은 한글이 깔린 윈도우 기계뿐입니다.</span><span class="s2"><b>어떻게</b> 어느 기계인지 먼저 보고, 맥·리눅스면 사람에게 넘기고 윈도우 + 한글이면 <code>pyhwpx</code>로 엽니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>맥·리눅스에서는 바꿀 방법이 없습니다. 「한글에서 파일 → 다른 이름으로 저장 → 파일 형식 HWPX로 저장해 주세요」라고 안내합니다.</p>
+      <p>윈도우 + 한글 기계에서는 <code>requirements-windows.txt</code>(<code>pyhwpx</code>)를 더 깝니다. 그다음 한글 창을 띄우지 않은 채 파일을 열어 HWPX로 다시 저장합니다.</p>
+      <p>원문은 이 윈도우 절을 아직 한 번도 돌려 보지 않았다고 「미검증」으로 표시했습니다. 함수 이름은 <code>pyhwpx 1.7.2</code> 소스에서 확인했지만 실행 결과는 확인하지 않았습니다.</p>
+      <p>처음 돌리는 사람이 칸 넘침·줄 겹침·이미지·쪽수를 눈으로 확인하고 결과를 적으라고 원문은 적었습니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br><code>.hwpx</code>로 바뀌면 다른 작업 길로 들어갑니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>작업 길 1 — 서식 파일 없이 새로 만든다</h3>
+    <span class="s1">기준 문서가 없을 때만 씁니다. 내장 양식을 고르고 본문 XML을 써서 묶습니다.</span><span class="s2"><b>어떻게</b> 양식 고르기, 본문(<code>section0.xml</code>) 쓰기, 필요하면 스타일 고치기, 묶기, 검증 순서입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p><code>build_hwpx.py --template gonmun --output result.hwpx</code>처럼 양식 이름을 주면 그 양식으로 묶습니다. 묶은 뒤 <code>validate.py</code>로 검증합니다.</p>
+      <p>제목·작성자도 넣을 수 있습니다.</p>
+      <p>본문 첫 문단의 첫 묶음에는 쪽 설정(<code>secPr</code>)과 단 설정(<code>colPr</code>)이 반드시 들어가야 합니다. 원문은 <code>templates/base/Contents/section0.xml</code>의 첫 문단을 그대로 복사하라고 적었습니다.</p>
+      <p>빈 줄은 <code>&lt;hp:t/&gt;</code>로 씁니다. 모든 id는 문서 안에서 겹치면 안 됩니다.</p>
+      <p>A4 본문 폭은 42520 HWPUNIT입니다. 표의 열 너비를 다 더하면 이 값이 되어야 합니다.</p>
+      <p>들여쓰기는 빈칸 글자가 아니라 문단 모양의 왼쪽 여백으로 합니다.</p>
+      <p>양식마다 미리 정해 둔 글자·문단·테두리 번호가 있습니다. 예를 들어 공문 양식은 기관명·제목용 큰 굵은 글자와 표 머리용 배경 칸을 갖고 있습니다.</p>
+      <p>제안서 양식은 색 배경 머리줄과 번호 배지를 표로 짠 배치입니다. 시각적 구분이 필요한 공식 문서용입니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>작업 길 2 — 있는 문서를 풀어서 고친다</h3>
+    <span class="s1"><code>unpack.py</code>로 HWPX를 폴더로 풀고, XML을 직접 고친 뒤 <code>pack.py</code>로 다시 묶습니다.</span><span class="s2"><b>결과</b> 묶은 파일은 <code>validate.py</code>로 검증합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>본문은 풀린 폴더의 <code>Contents/section0.xml</code>, 스타일은 <code>Contents/header.xml</code>입니다.</p>
+      <p>빈 서식의 표를 채울 때 원문이 실제로 만난 함정이 셋 있습니다. <code>validate.py</code>가 통과해도 화면에서 깨지고, XML만 봐서는 안 보입니다.</p>
+      <p>함정 하나. 한 문단에 줄 정보(<code>hp:lineseg</code>)를 하나만 두고 긴 글을 담으면 안 됩니다. 한글이 여러 줄을 같은 자리에 겹쳐 그립니다. 가장 안전한 대응은 한 문단이 한 줄이 되게 글을 끊는 것입니다.</p>
+      <p>함정 둘. 칸 높이는 고정이라 넘치면 칸이 자라 쪽이 밀립니다. 넣기 전에 칸마다 몇 줄·몇 자가 들어가는지 계산합니다.</p>
+      <p>이 계산에서 한 줄 간격은 보통 1760이고, 라틴·숫자는 한글 한 자의 약 0.55배, 빈칸은 약 0.35배로 셉니다.</p>
+      <p>빈 서식을 채우면 <code>page_guard.py</code>는 무조건 FAIL이 뜹니다. 문단 수·전체 글자 수만 견주기 때문입니다. 이 경우 FAIL은 무시하고 칸 계산으로 판정합니다.</p>
+      <p>함정 셋. 찾는 글자가 탭 뒤에 숨어 있을 수 있습니다. 1단계의 규칙과 같습니다.</p>
+      <p>그림을 넣으려면 세 곳을 같이 고칩니다. <code>BinData/</code>에 파일 넣기, <code>Contents/content.hpf</code> 목록에 항목 더하기, 문단에 그림 요소 넣기입니다.</p>
+      <p>사진 방향 정보가 없으면 네 방향을 한 장에 붙여 한 번에 비교합니다. 작은 미리보기 하나만 보면 180도 뒤집힌 것을 놓칩니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>작업 길 3 — 글만 뽑아 읽는다</h3>
+    <span class="s1"><code>text_extract.py</code>로 문서의 글을 뽑습니다. 표 포함이 기본입니다.</span><span class="s2"><b>어떻게</b> <code>--format markdown</code>을 주면 마크다운 형식으로 뽑습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>읽은 결과로 「이 말이 문서에 없다」고 판정하기 전에 1단계의 규칙 둘을 먼저 봅니다.</p>
+      <p>파이썬 코드로 읽을 때는 <code>TextExtractor</code>를 씁니다. <code>doc.text.plain()</code> 계열은 탭 뒤 글자를 놓칩니다.</p>
+    </div></details>
+  <details class="stp" id="step-8"><summary><span class="n">8</span><span class="sh"><h3>작업 길 4 — 파일이 깨지지 않았는지 검증한다</h3>
+    <span class="s1"><code>validate.py</code>로 HWPX 파일의 구조를 검사합니다.</span><span class="s2"><b>결과</b> ZIP이 맞는지, 필요한 파일이 있는지, mimetype 내용·위치·압축 방식, XML이 바르게 짜였는지를 봅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>원문은 문서를 만든 뒤 반드시 <code>validate.py</code>로 확인하라고 적었습니다.</p>
+      <p>기준 문서가 있는 작업이면 이 검증과 따로 <code>page_guard.py</code>도 통과해야 끝난 것으로 칩니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 교육 사업 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>지원사업 신청서 서식을 <code>.hwpx</code>로 받았습니다. 파일을 주며 「이 한글 서식에 우리 교육 과정 내용을 채워 줘」라고 말합니다.</p>
+  <p>Claude가 <code>analyze_template.py</code>로 서식을 분석해 표 구조와 칸 여백을 뽑습니다. 같은 구조로 새 본문을 써서 <code>build_hwpx.py</code>로 묶고, <code>validate.py</code>는 통과합니다.</p>
+  <p>빈 서식을 채운 경우라 <code>page_guard.py</code>는 FAIL이 뜹니다. Claude는 원문대로 이 FAIL 대신 칸마다 들어갈 줄 수를 계산해, 넘치는 칸의 글을 줄입니다.</p>
+  <p>며칠 뒤 같은 기관에서 <code>.hwp</code> 파일이 옵니다. 맥에서 일하는 중이라 Claude가 한글에서 HWPX로 다시 저장해 달라고 안내합니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>본체는 <code>.hwpx</code> 형식입니다. <code>.hwp</code>는 맥·리눅스에서 바꿀 수 없어서, 한글에서 사람이 HWPX로 다시 저장해야 합니다.</li>
+    <li>윈도우 + 한글 기계에서 <code>.hwp</code>를 직접 바꾸는 절은 원문이 「미검증」으로 표시했습니다.</li>
+    <li>처음 한 번 <code>python-hwpx</code>·<code>lxml</code> 설치가 필요합니다. 워크스페이스 기본 세팅에는 들어 있지 않습니다.</li>
+    <li>기준 문서가 있으면 결과 쪽수를 같게 유지합니다. 사용자가 명시적으로 요청·승인하지 않으면 쪽수를 늘리거나 문단·표를 더하고 빼지 않습니다.</li>
+    <li>글을 뽑은 결과가 짧거나 찾는 말이 안 나와도 바로 「없다」고 보지 않습니다. 표와 탭 뒤 글자를 먼저 의심합니다.</li>
+    <li><code>validate.py</code> 통과는 파일 구조만 본 것입니다. 화면에서 줄이 겹치거나 칸이 넘치는 것은 잡지 못합니다.</li>
+    <li>XML을 고칠 때 <code>hp:</code>, <code>hs:</code>, <code>hh:</code>, <code>hc:</code> 접두사를 지우지 않습니다. 묶을 때 mimetype은 ZIP의 첫 항목이고 압축하지 않습니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="setup-workspace.html"><code>setup-workspace</code></a> — 원문은 워크스페이스 기본 세팅(이 스킬)에 <code>python-hwpx</code>가 없다고 적었습니다. 이 스킬의 패키지는 따로 깝니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="HWPX">HWPX</dt><dd>한글(Hancom Office)의 문서 형식입니다. 원문은 「ZIP 기반 XML 컨테이너(OWPML 표준)」라고 적었습니다.</dd>
+    <dt data-k=".hwp">.hwp</dt><dd>원문이 「바이너리」라고 부르는 옛 한글 형식입니다. 이 스킬은 다루지 않고 먼저 <code>.hwpx</code>로 바꿉니다.</dd>
+    <dt data-k="OWPML">OWPML</dt><dd>HWPX가 따르는 표준 이름입니다. 원문 참고 문서는 Open Word-Processor Markup Language의 줄임이라고 적었습니다.</dd>
+    <dt data-k="XML">XML</dt><dd>제 해석: 글과 서식을 꺾쇠 표시로 적는 글 파일입니다. HWPX 안에는 이런 파일이 여러 개 들어 있습니다.</dd>
+    <dt data-k="header.xml">header.xml</dt><dd>HWPX 안의 스타일 파일입니다. 글자 모양(<code>charPr</code>), 문단 모양(<code>paraPr</code>), 테두리·배경(<code>borderFill</code>)이 정의됩니다.</dd>
+    <dt data-k="section0.xml">section0.xml</dt><dd>HWPX 안의 본문 파일입니다. 문단, 표, 그림이 들어 있습니다.</dd>
+    <dt data-k="레퍼런스">레퍼런스</dt><dd>사용자가 준 기준 문서입니다. 이 스킬은 레퍼런스가 있으면 그 구조를 되살리는 길을 기본으로 씁니다.</dd>
+    <dt data-k="HWPUNIT">HWPUNIT</dt><dd>HWPX가 길이를 재는 단위입니다. 원문 표로 1pt가 100, 1mm가 283.5, A4 폭(210mm)이 59528입니다.</dd>
+    <dt data-k="page_guard.py">page_guard.py</dt><dd>기준 문서와 결과를 견줘 쪽수가 바뀔 위험을 검사하는 스크립트입니다. 원문은 실제 쪽수 계산을 대신하지는 못하고, 쪽수 변화로 이어지기 쉬운 구조 변경을 막는다고 적었습니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/hwpxskill/SKILL.md</code></td><td><span class="ok">끝까지 (703줄)</span></td><td>XML 예시 코드 원문, 표 만들기 속성 목록, 글자 모양 추가 예시, 양식별 스타일 번호 표(공문·보고서·회의록·제안서), 단위 변환 표 대부분, 핵심 규칙 17줄 가운데 일부</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/README.md</code></td><td><span class="ok">끝까지 (159줄)</span></td><td>다른 도구(Cursor·Codex CLI) 설치법, 외부 저장소 주소</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/references/hwpx-format.md</code></td><td><span class="part">1~40줄과 절 제목 (SKILL.md가 「상세 XML 구조」 참조로 가리킴)</span></td><td>XML 요소별 설명 본문(41~249줄)은 읽지 않음</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/scripts/requirements.txt</code></td><td><span class="ok">끝까지 (5줄)</span></td><td>없음</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/scripts/requirements-windows.txt</code></td><td><span class="ok">끝까지 (4줄)</span></td><td>없음</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/scripts/page_guard.py</code></td><td><span class="part">1~30줄 (검사 항목 설명)</span></td><td>코드 자체</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/scripts/validate.py</code></td><td><span class="part">1~15줄 (검사 항목 설명)</span></td><td>코드 자체</td></tr>
+    <tr><td><code>.claude/skills/hwpxskill/scripts/create_document.py</code></td><td><span class="part">1~20줄</span></td><td>이 장에 넣지 않음 — SKILL.md의 폴더 그림과 스크립트 표에 없는 파일</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/hwpxskill/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>요청 대조 검증 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 에이전트 <code>verify-worker</code> 풀이 · 원문 <code>.claude/agents/verify-worker.md</code></p>
+  <h1>요청한 일이 요청대로 됐는지를, 일한 세션과 다른 눈으로 판정하는 에이전트입니다</h1>
+  <p class="lead">요청 원문과 실제로 한 것·바뀐 것·세션의 주장을 나란히 놓고 어긋난 곳만 찾습니다. 다섯 종류만 보고, 파일은 고치지 않습니다. 근거를 못 대면 통과시킵니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>일한 세션이 자기 일을 채점하면 놓칩니다. 원문은 이것이 실력 문제가 아니라 자리 문제라고 적었습니다.</p>
+  <p>이 에이전트는 그 세션의 판단을 물려받지 않았습니다. 그래서 세션이 「당연히 됐다」고 넘긴 곳을 의심할 수 있습니다.</p>
+  <p>판정만 합니다. 고치는 것은 메인 세션의 일입니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>일이 끝났다고 들었는데, 시킨 것이 정말 됐는지 따로 보고 싶을 때</li>
+    <li>여러 항목을 시켰는데 빠진 것이 없는지 보고 싶을 때</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「제대로 했는지 확인해줘」</li>
+    <li>「요청대로 됐나」</li>
+    <li>「빠진 거 없나」</li>
+    <li>「검증해줘」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 7단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>네 가지 원문을 받는다</h3>
+    <span class="s1">메인 세션이 요청, 한 것, 바뀐 것, 주장 네 가지를 넘깁니다.</span><span class="s2"><b>왜</b> 요약본이 아니라 원문이어야 합니다. 없는 것을 상상해서 판정하면 그 판정이 더 위험합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>요청은 사용자가 실제로 친 문장입니다. 여러 개면 전부입니다.</p>
+      <p>한 것은 세션이 부른 도구와 인자, 실행한 명령입니다.</p>
+      <p>바뀐 것은 바뀐 파일 목록과 차이(diff), 새로 생긴 파일입니다.</p>
+      <p>주장은 세션이 사용자에게 내려던 답의 마지막 글입니다.</p>
+      <p>받은 게 없거나 요약본만 왔으면 추측하지 않고 그 사실을 돌려줍니다.</p>
+      <p>메인이 결과를 적을 파일 경로를 줬으면 거기에 쓰고, 안 줬으면 답으로만 냅니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>받은 것을 다섯 종류로 봅니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>다섯 종류로 본다</h3>
+    <span class="s1">안 한 것, 더 한 것, 좁게 한 것, 근거 없는 완료 주장, 전수 안 훑음만 봅니다.</span><span class="s2"><b>어떻게</b> 요청 문장과 결과를 짝지어 보고, 짝이 안 지어지는 지적은 내지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>V1 안 한 것: 요청에 있는데 한 것·바뀐 것 어디에도 흔적이 없습니다. 요청이 여러 항목이면 항목마다 짝을 찾습니다.</p>
+      <p>V2 더 한 것: 요청에 없는데 했습니다. 특히 파일을 새로 만들거나 요청 밖 파일을 고친 것입니다.</p>
+      <p>V3 좁게 한 것: 요청보다 작게 했습니다. 요청에 「전부」, 「다」, 「모든」이 있는데 결과가 일부면 여기입니다.</p>
+      <p>V4 근거 없는 완료 주장: 「확인했다」, 「없다」고 말하는데, 실제로 돌린 흔적이 없습니다.</p>
+      <p>조회 0건을 「없음」으로 읽은 것도 V4입니다. 명령이 안 돌아서 0건인 것과 진짜 0건인 것은 화면에서 같아 보입니다.</p>
+      <p>V5 전수 안 훑음: 고친 것과 같은 모양이 다른 데 더 있는데 안 봤습니다. 고친 패턴을 하나 뽑아 워크스페이스 전체에 Grep합니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>지적 하나를 올리려면 근거 세 가지가 있어야 합니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>근거 셋을 채운 것만 막는다</h3>
+    <span class="s1">「뭔가 이상하다」는 지적으로 받지 않습니다.</span><span class="s2"><b>어떻게</b> 요청의 어느 문장인지, 결과의 어디가 어긋나는지, 왜 어긋나는지 셋이 다 있어야 합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>요청 문장은 원문을 인용합니다.</p>
+      <p>결과의 어디는 파일과 줄, 실행한 명령, 또는 「흔적 없음」을 확인한 범위입니다.</p>
+      <p>셋 중 하나라도 못 채우면 그 지적은 「보류」로 내리고 막지 않습니다. 보류는 따로 적되 판정에는 넣지 않습니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문 원칙은 「근거를 못 대면 통과시킨다」입니다. 막힌 사람은 다시 일해야 하고, 헛짚은 지적이면 그 비용이 전부 낭비이기 때문입니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>판정 셋 가운데 하나를 낸다</h3>
+    <span class="s1">판정은 통과, 막음, 판정 못 냄 가운데 하나입니다.</span><span class="s2"><b>왜</b> 아직 못 본 것과 보고 통과시킨 것이 섞이면, 검증이 오히려 사람을 안심시키는 장치가 됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>통과는 막을 근거가 없는 것입니다.</p>
+      <p>막음은 근거 셋을 채운 지적이 하나 이상 있는 것입니다.</p>
+      <p>판정 못 냄은 입력이 없거나 중간에 끊겨 못 본 것입니다. 통과가 아닙니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>하나 정할 때마다 바로 적는다</h3>
+    <span class="s1">판정 하나를 끝내고 다음으로 넘어가기 전에 적습니다.</span><span class="s2"><b>왜</b> 마지막 차례가 온다는 보장이 없습니다. 모아 뒀다가 끊기면 판정이 통째로 사라집니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>찾는 범위를 넓히기 전에 지금까지 것을 먼저 적습니다. 넓히다 끊기는 것이 흔합니다.</p>
+      <p>결과 파일을 받았으면 정할 때마다 덧붙이고, 판정 줄도 그때그때 고칩니다.</p>
+      <p>V1부터 V5까지 얕게 한 바퀴 먼저 돕니다. 한 바퀴 채운 뒤 남으면 깊게 갑니다.</p>
+      <p>마지막에 본 범위와 못 본 범위를 두 줄로 남깁니다.</p>
+      <p>원문은 「다 못 보고 끝나는 것은 정상이다. 빈손으로 끝나는 것만 사고다」라고 적었습니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>정해진 차례 안에 끝낸다</h3>
+    <span class="s1"><code>maxTurns: 12</code>는 비용을 막는 장치입니다. 9턴 안에 판정을 끝내고 남은 턴은 정리에 씁니다.</span><span class="s2"><b>어떻게</b> 턴은 도구 호출 수가 아니라 이 에이전트의 응답 횟수입니다. 그래서 한 턴에 여러 도구를 부릅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>Grep을 묶습니다. V5에서 패턴이 셋이면 grep을 세 번 하지 않고 <code>-e</code> 셋을 한 번에 겁니다.</p>
+      <p>메인이 넘긴 diff를 다시 읽지 않습니다. 파일을 여는 것은 넘겨받지 못한 맥락을 볼 때뿐입니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>정해진 모양으로 돌려준다</h3>
+    <span class="s1">첫 줄에 판정을 쓰고, 막는 것, 보류, 본 범위·못 본 범위를 차례로 씁니다.</span><span class="s2"><b>결과</b> 통과면 판정 한 줄과 본 범위만 냅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>막는 것은 한 줄에 하나씩, 종류(V1 등), 요청 원문 인용, 어긋난 곳, 왜 한 줄을 적습니다.</p>
+      <p>보류에는 무엇이 걸렸고 무엇을 못 댔는지 적습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 영어 학원 운영자</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>운영자가 「수강 안내문 모든 반 것을 고쳐줘」라고 시켰고, 세션이 「다 고쳤어요」라고 답했습니다. 운영자가 「제대로 했는지 확인해줘」라고 말합니다.</p>
+  <p>메인 세션이 요청 원문, 부른 도구, 바뀐 파일과 차이, 마지막 답을 그대로 verify-worker에게 넘깁니다.</p>
+  <p>에이전트는 V1부터 V5까지 얕게 한 바퀴 돕니다. 요청에 「모든」이 있는데 바뀐 파일이 일부라서 V3로 적습니다. 고친 문구를 워크스페이스 전체에 Grep해 같은 문구가 남은 곳도 찾습니다.</p>
+  <p>판정은 「막음」이고, 요청 인용과 어긋난 파일 위치가 함께 나옵니다. 에이전트는 파일을 고치지 않고, 고치는 일은 메인 세션에 남깁니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>파일을 고치지 않습니다. Bash는 읽기와 결과 파일 덧붙이기에만 씁니다. 커밋·push도 하지 않습니다.</li>
+    <li>요청받지 않은 개선 제안을 붙이지 않고, 잘한 것을 칭찬하지 않습니다.</li>
+    <li>근거가 약한 지적을 개수로 채우지 않습니다. 원문은 잘 짚은 둘이 모호한 열보다 낫다고 적었습니다.</li>
+    <li>산출물이 잘 만들어졌는지(품질·합격 기준·받는 사람 눈)는 보지 않습니다. 그것은 <code>do-better-drive</code> 5단계의 일입니다.</li>
+    <li>메인 세션이 네 가지를 원문으로 넘겨야 제대로 판정합니다. 요약본만 오면 그 사실을 돌려줍니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="do-better-drive.html"><code>do-better-drive</code></a> — 산출물의 품질을 보는 것은 이 스킬의 5단계(냉정한 검토)입니다. 이 에이전트는 「시킨 것이 됐나」만 봅니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="메인 세션">메인 세션</dt><dd>일을 한 쪽이자, 이 에이전트에게 검증을 맡긴 쪽입니다. 고치는 일은 메인 세션이 합니다.</dd>
+    <dt data-k="diff">diff</dt><dd>바뀐 것의 차이입니다. 메인이 넘기는 「바뀐 것」에 바뀐 파일 목록과 함께 들어갑니다.</dd>
+    <dt data-k="maxTurns">maxTurns</dt><dd>이 에이전트가 응답할 수 있는 횟수의 한도입니다. 원문은 이 값을 비용 브레이크라고 불렀습니다.</dd>
+    <dt data-k="턴">턴</dt><dd>도구 호출 수가 아니라 이 에이전트의 응답 횟수입니다. 한 턴에 여러 도구를 부를 수 있습니다.</dd>
+    <dt data-k="Grep">Grep</dt><dd>같은 글자가 다른 파일에 더 있는지 찾는 도구입니다. V5에서 고친 패턴을 워크스페이스 전체에 찾을 때 씁니다.</dd>
+    <dt data-k="보류">보류</dt><dd>근거 셋을 다 채우지 못한 지적입니다. 따로 적지만 판정에는 넣지 않습니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/agents/verify-worker.md</code></td><td><span class="ok">끝까지 (124줄)</span></td><td>머리 설정 줄 가운데 model(원문에 풀이가 없음)</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/agents/verify-worker.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

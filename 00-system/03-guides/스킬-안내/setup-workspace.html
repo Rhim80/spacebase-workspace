@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫 세팅 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>setup-workspace</code> 풀이 · 원문 <code>.claude/skills/setup-workspace/SKILL.md</code></p>
+  <h1>워크스페이스를 처음 받았을 때 내 프로필을 적고, 파이썬과 도구 상태를 보고, 첫 노트까지 만듭니다</h1>
+  <p class="lead">「워크스페이스 세팅」이라고 말하면 Claude가 한 번에 하나씩 묻고 답을 <code>CLAUDE.md</code>에 적습니다. 이어서 파이썬 환경, 선택 도구, 내 기록이 어디로 올라가는지를 차례로 봅니다. 이 장은 그 여덟 단계를 순서대로 풉니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>워크스페이스를 처음 받은 사람을 위한 초기 설정입니다. 순서는 맨 위 폴더 확인 → 프로필 → 파이썬 환경 → 선택 도구 → 저장 위치 확인 → 첫 업무일지입니다.</p>
+  <p>프로필은 <code>CLAUDE.md</code> 파일의 정해진 칸에 들어갑니다. Claude는 이 칸을 보고 설명 깊이, 답 길이, 말투를 맞춥니다.</p>
+  <p>이미 세팅된 항목은 건너뜁니다. 그래서 다시 돌려도 안전합니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>워크스페이스를 받은 직후, 한 번</li>
+    <li>프로필을 다시 채우고 싶을 때 — 이미 채워져 있으면 다시 채울지 먼저 묻습니다</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「워크스페이스 세팅」 · 「초기 설정」 · 「setup」 · 「setup-workspace」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 8단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>맨 위 폴더인지, 기본 파일이 다 있는지 본다</h3>
+    <span class="s1">지금 폴더가 워크스페이스 맨 위 폴더인지 보고, 스킬들이 읽는 기본 파일·폴더가 살아 있는지 한꺼번에 봅니다.</span><span class="s2"><b>결과</b> 빠진 것이 있으면 경고만 하고 「이대로 진행할까요?」라고 묻습니다. 자동으로 되살리지는 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>맨 위 폴더의 표시는 <code>CLAUDE.md</code>, <code>40-personal</code>, <code>30-knowledge/00-wiki</code>가 있는 것입니다. 아니면 여기서 끝냅니다.</p>
+      <p>먼저 견본 파일 셋을 봅니다. 업무일지·주간 정리·진행 기록 견본이고, <code>00-system/01-templates/</code>에 있습니다.</p>
+      <p>다음은 <code>40-personal/</code> 아래 폴더 넷입니다. 업무일지·주간·아이디어·할 일 폴더입니다.</p>
+      <p>할 일 목록 파일(<code>active-todos.md</code>)과 위키 파일 셋(<code>SCHEMA.md</code>·<code>index.md</code>·<code>log.md</code>)도 봅니다.</p>
+      <p>마지막으로 <code>CLAUDE.md</code>에 프로필 표시 두 줄이 있는지 봅니다.</p>
+      <p>빠진 채 진행해도 되지만, 관련 스킬을 쓸 때 오류가 날 수 있습니다. 「아니오」를 고르면 끝냅니다.</p>
+      <p><b>프로필 표시 두 줄이 없으면 묻지 않고 멈춥니다.</b> 「내 프로필」 절의 항목을 <code>profile:start</code>·<code>profile:end</code> 두 줄로 감싼 뒤 다시 돌리라고 알립니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 표시가 없으면 3단계가 조용히 프로필 절을 하나 더 만든다고 적었습니다. 그러면 <code>CLAUDE.md</code>에 같은 절이 둘 생기고 Claude는 어느 쪽을 읽을지 모릅니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>프로필을 하나씩 묻는다</h3>
+    <span class="s1">일곱 가지를 한 번에 하나씩 묻습니다. 한꺼번에 묻지 않습니다.</span><span class="s2"><b>어떻게</b> 「보통 어떻게 하세요」가 아니라 「지난번 한 번」을 묻습니다. 그래야 이상적인 모습이 아니라 실제가 나옵니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>먼저 프로필 칸이 이미 채워져 있는지 봅니다. 채워져 있으면 「다시 채울까요?」라고 묻고, 아니라고 하면 이 단계를 건너뜁니다.</p>
+      <p>묻는 것: 이름, 하는 일(회사와 역할, 회사가 하는 일 한 줄), 결과물 받는 사람, 익숙한 정도입니다.</p>
+      <p>이어서: 답 받는 방식, 하지 말 것, 기준 결과물(잘됐다고 생각하는 보고서나 메일 하나)입니다. 기준 결과물은 <code>50-resources/</code>에 넣거나 위치를 알려 주면 됩니다.</p>
+      <p>익숙한 정도는 보기 셋 중에 고릅니다. 「편한 쪽으로 고르시면 됩니다」를 붙입니다. 높게 적히면 Claude가 설명을 건너뛰기 때문입니다.</p>
+      <p>답 받는 방식도 보기 셋입니다. 결론만 짧게, 결론 먼저 이유는 짧게, 고를 거리 2~3개를 같이 중에 고릅니다.</p>
+      <p>답이 모자라면 칸마다 <b>한 번만</b> 되묻습니다. 예를 들어 하는 일에 직함만 답하면 「지난주에 실제로 한 일 하나만 말씀해 주세요」라고 묻습니다.</p>
+      <p>그래도 모자라면 받은 대로 적습니다. 답에 없는 말을 Claude가 채우지 않고, 건너뛴 칸은 빈칸으로 둡니다.</p>
+      <p>묻지 않는 것: 취미·가족·성격 같은 일과 관계없는 정보, 요즘 걸려 있는 일, 판단 성향입니다.</p>
+      <p>다 받으면 적을 내용을 한 번 보여 주고 「이렇게 적을까요?」로 확인받습니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 잘 안 바뀌고, 폴더를 읽어서는 알 수 없고, 거의 매번 쓰이는 것만 묻는다고 적었습니다. 지금 하는 일·쓰는 도구·연락처처럼 바뀌는 것은 그 일이 생긴 순간 적습니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>확인받은 내용을 다음 단계에서 <code>CLAUDE.md</code>에 적습니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>CLAUDE.md의 프로필 칸에 적는다</h3>
+    <span class="s1"><code>profile:start</code>와 <code>profile:end</code> 두 줄 사이만 바꿉니다. 파일 전체를 덮어쓰지 않습니다.</span><span class="s2"><b>왜</b> 절 제목(「## 내 프로필」)은 바뀔 수 있어서 제목으로 찾지 않습니다. 원문은 실제로 그렇게 깨진 적이 있다고 적었습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>칸은 이름, 하는 일, 결과물 받는 사람, 익숙한 정도, 답 받는 방식, 하지 말 것, 기준 결과물, 판단 성향 순서입니다. 끝에 작성일이 붙습니다.</p>
+      <p>줄마다 옆에 붙은 설명(예: 「설명 깊이를 맞춤」)은 지우지 않습니다. Claude가 그 값을 어디에 쓰는지 아는 곳이 그 설명뿐입니다.</p>
+      <p>빈칸으로 남은 항목도 줄은 남깁니다.</p>
+      <p>칸 이름은 <code>CLAUDE.md</code>에 있는 것과 글자까지 같아야 합니다. 한쪽만 바꾸면 다음 대화가 빈 값으로 읽습니다.</p>
+      <p>「판단 성향」 줄은 세팅에서 묻지 않지만 지우지 않습니다. <code>do-better-drive</code>가 이 줄을 읽고, 나중에 쓰면서 채웁니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>파이썬 환경을 준비한다</h3>
+    <span class="s1">파이썬 3이 있는지 실제로 실행해 보고, 원하면 워크스페이스 전용 가상환경을 만들어 패키지를 깝니다.</span><span class="s2"><b>왜</b> 윈도우에는 <code>python3</code>라는 이름의 가짜가 기본으로 깔려 있습니다. 치면 Microsoft Store 창이 열리고 파이썬은 실행되지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>위키 점검·handoff·카톡 읽기는 Python 3.9 이상의 기본 기능만 씁니다. 패키지가 필요한 것은 엑셀·CSV를 다루는 일과 <code>pdf-to-md</code>입니다.</p>
+      <p><code>python3</code>, <code>python</code>, <code>py</code>를 차례로 쳐 보고 「Python 3.」이 나오는 이름을 고릅니다.</p>
+      <p>파이썬이 없으면 사용자에게 묻고 Claude가 설치합니다. 설치 파일을 받으라고 넘기지 않습니다.</p>
+      <p>윈도우는 <code>winget</code>으로 설치합니다(관리자 권한 불필요). 끝나면 데스크탑 앱을 완전히 껐다가 다시 열어 달라고 알립니다.</p>
+      <p>Mac은 <code>xcode-select --install</code>(명령어 라인 개발자 도구)에 <code>python3</code>가 들어 있습니다. Ubuntu·WSL은 <code>sudo apt install python3 python3-venv</code>이고, 비밀번호는 사용자가 직접 칩니다.</p>
+      <p>이어서 「워크스페이스 전용 가상환경(<code>.venv</code>)을 지금 만들까요?」라고 묻습니다. 엑셀·PDF를 다룰 때 만들어도 된다고 같이 말합니다.</p>
+      <p>만들기로 하면 <code>.venv</code>를 만들고 pandas, openpyxl, 그리고 <code>pdf-to-md</code>가 쓰는 패키지를 깝니다. 이미 <code>.venv</code>가 있으면 만들기는 건너뜁니다.</p>
+      <p>끝나면 「파이썬이 필요한 일은 제가 이 가상환경을 켜고 실행합니다」라고 알립니다. 사용자가 따로 할 것은 없습니다.</p>
+      <p>안 만들기로 하면 「나중에 필요할 때 말씀하시면 그때 설치합니다」라고 하고 넘어갑니다.</p>
+      <p>이 셋 말고 자기 패키지를 따로 쓰는 스킬도 있습니다. 그건 그 스킬을 처음 쓸 때 그 스킬의 설치 안내대로 깝니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 파이썬 환경을 권장하되 강제하지 않는다고 적었습니다. 데이터 스킬을 안 쓰는 사람도 있기 때문입니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>선택 도구 상태를 보여 준다</h3>
+    <span class="s1">git, Aside, 구글 연결, 카톡 읽기에 필요한 것이 깔려 있는지 한꺼번에 봅니다. 각 도구가 어떤 일을 풀어 주는지도 설명합니다.</span><span class="s2"><b>결과</b> 이 단계에서 설치나 로그인까지 하지는 않습니다. 사용자가 원하면 그때 진행합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>git: <code>git clone</code>으로 받았으면 이미 들어 있습니다. 워크스페이스 받기·되돌리기에 씁니다.</p>
+      <p>Aside: Claude가 웹사이트를 열고 읽을 때 쓰는 브라우저입니다. 막힌 페이지 열기(<code>web-bypass</code>)와 웹사이트 조작에 씁니다. 없으면 수업 안내대로 설치합니다.</p>
+      <p>구글 연결: 오늘 노트의 일정, 메일·드라이브 작업은 claude.ai 커넥터로 합니다. 구글 캘린더 커넥터가 연결돼 있으면 <code>daily-note</code>가 오늘 일정을 넣습니다.</p>
+      <p>카톡 읽기: Mac은 <code>brew install sqlcipher</code>와 처음 한 번 <code>setup</code>이 필요합니다. 윈도우·WSL은 파이썬만 있으면 되고, 읽는 순간 카톡이 켜져 있어야 합니다.</p>
+      <p>Mac·윈도우가 아닌 리눅스에서는 카톡 읽기만 꺼집니다. 다른 스킬에는 영향이 없습니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>내 기록이 어디로 올라가는지 확인한다</h3>
+    <span class="s1">이 폴더가 git 원격 저장소(GitHub 등)와 이어져 있는지, 그 저장소가 공개인지를 기계로 검사합니다.</span><span class="s2"><b>왜</b> 이 워크스페이스에는 카톡 요약·회신 초안·업무 기록 같은 민감한 내용이 쌓입니다. 공개 저장소에 올리면 인터넷의 누구나 볼 수 있습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>배포 원본에서 받은 그대로면 멈추지 않습니다. 내 기록은 그쪽으로 올라가지 않고 이 컴퓨터에만 저장된다고 알립니다. 백업을 원하면 내 계정에 비공개 저장소를 새로 만드는 길이 있다고 덧붙입니다.</p>
+      <p><b>내 저장소가 공개(public)면 여기서 멈춥니다.</b> 비공개로 바꾼 뒤에만 다음 단계로 갑니다. 바꾸는 곳은 GitHub 저장소 페이지의 Settings → Danger Zone → Change visibility → Private입니다.</p>
+      <p>비공개면 한 문장만 알립니다. 내 GitHub 계정이 뚫리면 여기 쌓인 대화도 노출되니 계정에 2단계 인증을 켜 두라는 내용입니다.</p>
+      <p>원격이 없으면 사본이 한 벌뿐이라고 알립니다. 이 컴퓨터가 고장 나면 되찾을 수 없으니 백업을 권합니다.</p>
+      <p><code>gh</code>가 없거나 로그인이 안 돼 공개 여부를 못 볼 때도 있습니다. 그때는 브라우저로 저장소 페이지를 열어 Public/Private 표시를 보라고 안내합니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 대화 원문이 어디로 가는지 사용자가 모른 채 넘어가게 하지 않는다고 적었습니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>첫 업무일지를 만들지 묻는다</h3>
+    <span class="s1">「오늘의 첫 Daily Note를 만들까요?」라고 묻습니다.</span><span class="s2"><b>이어지는 것</b> 만들기로 하면 <code>daily-note</code> 스킬을 부릅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+    </div></details>
+  <details class="stp" id="step-8"><summary><span class="n">8</span><span class="sh"><h3>다음에 해 볼 것을 알린다</h3>
+    <span class="s1">세팅이 끝났다고 알리고, 다음에 해 볼 말 세 가지를 보여 줍니다.</span><span class="s2"><b>결과</b> 「오늘 daily note 만들어줘」, 「할 일 추가해줘」, 「새 프로젝트 시작」입니다. 이름을 외울 필요 없이 그냥 말하면 됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p><code>CLAUDE.md</code>의 「항상 이렇게 해줘」 절은 비어 있다고 알립니다. 쓰다가 「아니 그렇게 말고」 하는 순간이 오면 Claude가 규칙으로 남길지 묻습니다.</p>
+      <p>회사·역할이 바뀌거나 도구를 새로 연결하면 「CLAUDE.md에 반영해줘」라고 말하라고 알립니다. 예전 내용이 남아 있으면 Claude가 계속 그 기준으로 일합니다.</p>
+      <p>폴더 구조와 저장 위치, 파이썬 안내는 이 단계에서 다시 말하지 않습니다. 원문은 같은 말을 두 번 하면 둘 다 안 읽는다고 적었습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 1인 브랜딩 디자이너</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>워크스페이스를 받은 날 「워크스페이스 세팅」이라고 말합니다. Claude가 기본 파일이 다 있다고 알리고, 「어떻게 불러드릴까요?」부터 한 번에 하나씩 묻습니다.</p>
+  <p>하는 일을 묻자 「디자이너」라고만 답합니다. Claude가 「지난주에 실제로 한 일 하나만 말씀해 주세요」라고 한 번 되묻습니다. 「카페 로고 시안 세 안을 만들어 대표님께 보냈어요」라고 답합니다.</p>
+  <p>일곱 가지를 다 받은 뒤 Claude가 적을 내용을 보여 주고 확인받습니다. 그다음 <code>CLAUDE.md</code>의 프로필 칸에 적습니다.</p>
+  <p>가상환경은 나중에 만들기로 합니다. 저장 위치 검사에서는 원격이 없다고 나와서, 이 컴퓨터가 고장 나면 되찾을 수 없으니 백업을 권한다는 말을 듣습니다. 마지막으로 첫 업무일지를 만듭니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li><code>CLAUDE.md</code>에 프로필 표시 두 줄(<code>profile:start</code>·<code>profile:end</code>)이 없으면 진행하지 않고 멈춥니다.</li>
+    <li>내 git 저장소가 공개(public)면 세팅이 멈춥니다. 비공개로 바꿔야 다음으로 갑니다.</li>
+    <li>기본 파일이 빠져 있어도 되살려 주지 않습니다. 경고만 하고 진행할지 묻습니다.</li>
+    <li>파이썬 가상환경과 선택 도구는 강제하지 않습니다. 선택 도구는 상태만 보여 주고 설치·로그인은 하지 않습니다.</li>
+    <li>Ubuntu·WSL에서 파이썬을 설치할 때는 비밀번호가 필요해서 사용자가 직접 칩니다.</li>
+    <li>가상환경을 켠 뒤에는 Claude가 <code>python3</code>가 아니라 <code>python</code>으로 부릅니다. 윈도우 가상환경에는 <code>python3</code>라는 이름이 없습니다.</li>
+    <li>취미·관심사 같은 일과 관계없는 개인 정보는 묻지 않습니다. 원문은 그런 정보가 있으면 Claude가 상관없는 일에 끌어다 쓴다고 적었습니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="daily-note.html"><code>daily-note</code></a> — 마지막에 첫 업무일지를 만들 때 이 스킬을 부릅니다. 1단계에서 확인하는 견본 파일을 읽는 스킬 중 하나입니다.</li>
+    <li><a href="do-better-drive.html"><code>do-better-drive</code></a> — 프로필의 「판단 성향」 줄을 이 스킬이 읽고, 쓰면서 채웁니다. 「새 프로젝트 시작」도 이 스킬입니다.</li>
+    <li><a href="todo.html"><code>todo</code></a> — 1단계에서 할 일 목록 파일(<code>active-todos.md</code>)이 있는지 봅니다.</li>
+    <li><a href="weekly-synthesis.html"><code>weekly-synthesis</code></a> — 1단계에서 확인하는 견본 파일을 읽는 스킬 중 하나입니다.</li>
+    <li><a href="ripple.html"><code>ripple</code></a> — 1단계에서 확인하는 견본 파일을 읽는 스킬 중 하나입니다.</li>
+    <li><a href="wiki-ingest.html"><code>wiki-ingest</code></a> — 1단계에서 이 스킬이 읽고 쓰는 위키 파일(<code>SCHEMA.md</code>·<code>index.md</code>·<code>log.md</code>)을 확인합니다.</li>
+    <li><a href="wiki-lint.html"><code>wiki-lint</code></a> — 1단계에서 이 스킬이 읽는 위키 파일을 확인합니다. 위키 점검은 파이썬 기본 기능만 씁니다.</li>
+    <li><a href="pdf-to-md.html"><code>pdf-to-md</code></a> — 가상환경을 만들 때 이 스킬이 쓰는 패키지를 함께 깝니다.</li>
+    <li><a href="kakao-read.html"><code>kakao-read</code></a> — 선택 도구 단계에서 Mac은 <code>sqlcipher</code>가 깔렸는지 보고, 윈도우·WSL은 필요 없다고 알립니다.</li>
+    <li><a href="web-bypass.html"><code>web-bypass</code></a> — 선택 도구 단계에서 Aside가 이 스킬(막힌 페이지 열기)에 쓰인다고 알립니다.</li>
+    <li><a href="handoff.html"><code>handoff</code></a> — 파이썬 기본 기능만 쓰는 스킬로 이름이 나옵니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="프로필 표시">프로필 표시 두 줄</dt><dd><code>CLAUDE.md</code> 안의 <code>profile:start</code>·<code>profile:end</code> 두 줄입니다. 이 스킬은 이 두 줄 사이만 바꿉니다.</dd>
+    <dt data-k="가상환경">가상환경 (venv)</dt><dd>이 워크스페이스에서만 쓰는 파이썬 패키지 묶음입니다. 원문은 <code>.venv</code> 폴더에 만듭니다.</dd>
+    <dt data-k="원격 저장소">원격 저장소</dt><dd>GitHub처럼 내 컴퓨터 밖에 있는 git 저장 공간입니다. 올리면 그 내용이 밖의 서버로 복사됩니다.</dd>
+    <dt data-k="공개(public)">공개(public) · 비공개(private)</dt><dd>원격 저장소를 누구나 볼 수 있는지, 나만 볼 수 있는지입니다.</dd>
+    <dt data-k="Aside">Aside</dt><dd>Claude가 웹사이트를 열고 읽을 때 쓰는 브라우저입니다. 수업에서 같이 설치합니다.</dd>
+    <dt data-k="커넥터">커넥터</dt><dd>claude.ai에서 구글 캘린더·메일·드라이브를 Claude에 연결하는 기능입니다. 연결 상태는 앱 설정의 커넥터에서 봅니다.</dd>
+    <dt data-k="업무일지">Daily Note (업무일지)</dt><dd>하루마다 만드는 기록 노트입니다. <code>daily-note</code> 스킬이 만듭니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/setup-workspace/SKILL.md</code></td><td><span class="ok">끝까지 (340줄)</span></td><td>단계마다 실제로 치는 검사·설치 명령 원문, 프로필 칸의 줄별 설명 문구, 윈도우 파이썬의 전체 경로와 버전이 붙은 설치 명령, 배포 원본 저장소 주소, 「CLAUDE.md와의 대응」 표</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/setup-workspace/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일 맡기기 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>or-handoff</code> 풀이 · 원문 <code>.claude/skills/or-handoff/SKILL.md</code></p>
+  <h1>다른 세션이나 하위 에이전트에게 일을 넘기는 문구를 쓰고, 받는 쪽이 실제로 한 일을 기록과 대조합니다</h1>
+  <p class="lead">일을 맡길 때마다 이 스킬을 씁니다. 받는 쪽은 대화를 모른다고 보고, 필요한 것을 문구에 다 넣습니다. 돌아오면 받는 쪽의 말이 아니라 실행 기록과 파일로 대조합니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>넘기는 문구에 넣을 것을 정해 둡니다. 받는 쪽의 일, 어기면 안 되는 줄, 인수조건, 읽을 파일, 경계, 돌려줄 것입니다.</p>
+  <p>맡기는 길을 위에서부터 고릅니다. Claude 데스크탑 앱의 하위 세션이 기본이고, 그다음이 하위 에이전트, DBT AI 앱의 세션입니다.</p>
+  <p>맡긴 뒤에는 읽으라고 한 파일을 실제로 어디까지 열었는지 스크립트로 봅니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>다른 세션이나 하위 에이전트에게 일을 맡길 때마다 — 원문은 「일을 맡길 때마다 쓴다」고 적었습니다</li>
+    <li><code>orchestrate</code>의 어느 단계에서든 일을 넘길 때 — 총괄은 맡길 때 언제나 이 스킬을 씁니다</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>원문 description에 따로 적힌 부르는 문장은 없습니다.</li>
+    <li>일을 맡기는 순간에 씁니다. <code>or-research</code>, <code>or-loop</code> 같은 단계 스킬이 이 스킬로 맡깁니다.</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 6단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>넘기는 문구를 쓴다</h3>
+    <span class="s1">받는 쪽은 대화를 모른다고 보고 문구를 씁니다.</span><span class="s2"><b>어떻게</b> 어기면 안 되는 줄, 사용자 결정, 사용자 말은 요약하지 않고 문장 그대로 넣습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>첫 줄은 받는 쪽의 일 한 문장과 「orchestrate를 열지 않는다」입니다.</p>
+      <p>이 조각의 인수조건을 넣습니다.</p>
+      <p>읽을 파일은 위치와 왜 읽는지를 적습니다. 긴 자료를 통째로 넣지 않습니다.</p>
+      <p>Read 도구로 읽으라고 적습니다. 셸 명령으로 읽으면 맡긴 뒤 대조(<code>readcheck.py</code>)가 판정하지 못합니다.</p>
+      <p>경계를 적습니다. 건드리면 안 되는 곳, 하면 안 되는 일입니다.</p>
+      <p>돌려줄 것을 적습니다. 결과 위치, 실제로 읽은 범위, 못 한 것입니다.</p>
+      <p>확인·검토를 맡길 때는 이 확인이 어떤 결정을 위한 것인지와 끝나는 조건을 적습니다. 기준은 <code>or-review</code>의 「검증 종료 기준」입니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>문구가 길면 파일로 저장합니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>긴 문구는 파일로 저장한다</h3>
+    <span class="s1">긴 문구는 일 폴더에 <code>handoff-이름.md</code>로 저장합니다.</span><span class="s2"><b>어떻게</b> 받는 쪽에는 「이 파일을 읽고 그대로 해라」 한 줄과 경로를 줍니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>모델과 에포트는 일의 난이도에 맞춰 총괄이 정합니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>다음으로 맡기는 길을 고릅니다. 위에서부터 쓸 수 있는 첫 길을 씁니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>첫째 길 — Claude 데스크탑 앱의 하위 세션</h3>
+    <span class="s1">지금 세션이 Claude 데스크탑 앱의 Code 탭에서 돌고 있으면 이 길이 기본입니다.</span><span class="s2"><b>왜</b> 사용자가 사이드바에서 그 세션을 보고 직접 끼어들 수 있습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>여는 법: 맡길 일을 「작업 제안」으로 냅니다. 앱이 대화 안에 카드를 띄웁니다.</p>
+      <p>사용자가 <b>Start</b>를 누르면 새 세션이 열리고, 사이드바에서 지금 세션 아래에 붙습니다. 여럿이면 <b>Start all</b>로 한꺼번에 엽니다.</p>
+      <p>사용자는 <b>Options</b>에서 모델·worktree·권한을 바꿀 수 있습니다.</p>
+      <p>Claude가 사용자 클릭 없이 세션을 혼자 여는 방법은 문서에 없습니다. 그래서 카드를 낸 뒤 「카드의 Start를 눌러 주세요」 한 줄을 남깁니다.</p>
+      <p>결과 받는 법: 열린 세션은 <code>ListAgents</code>로 찾고, <code>SendMessage</code>로 말을 건넵니다.</p>
+      <p>끝나면 알림을 받도록 <code>SendMessage</code>의 <code>notify_when_idle</code>을 겁니다. 그 세션이 할 일을 마치고 쉬면 알림이 한 번 옵니다.</p>
+      <p>12시간 안에 알림이 안 오면 걸어 둔 것이 풀립니다.</p>
+      <p>받는 쪽 문구에는 「끝나면 결과 파일 경로와 상태를 이 세션에 <code>SendMessage</code>로 보내라」를 넣습니다.</p>
+      <p>조건: Claude Code v2.1.236 이상이어야 알림이 됩니다. 데스크탑 앱은 자기가 띄운 세션(로컬·SSH·WSL)만 봅니다. 터미널이나 VS Code에서 연 세션은 못 봅니다.</p>
+      <p>원문은 근거 문서 둘을 걸었습니다. 하나는 Claude Code의 데스크탑 앱 문서입니다(「Work across sessions」·「Start a task that Claude suggests」). 다른 하나는 세션 사이 메시지 문서입니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>이 길을 쓸 수 없으면 둘째 길로 갑니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>둘째 길 — 하위 에이전트</h3>
+    <span class="s1">Agent 도구로 하위 에이전트를 띄웁니다.</span><span class="s2"><b>어떻게</b> 길거나 크기를 모르는 일은 <code>general-purpose</code>를 <code>run_in_background</code>로 띄우고, 끝나면 알림이 옵니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>이 길을 쓰는 때는 셋입니다. 데스크탑 앱이 아닐 때, 사용자가 자리를 비워 클릭해 줄 수 없을 때, 맡길 일이 짧아 사이드바에 남길 필요가 없을 때입니다.</p>
+      <p>사용자는 이 대화 안에서만 진행을 봅니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>다른 앱에서 돌고 있으면 셋째 길도 있습니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>셋째 길 — DBT AI 앱의 세션</h3>
+    <span class="s1">DBT AI 앱에서 돌고 있고, 사용자가 앱 화면의 별도 탭으로 보기를 원하면 <code>dbt</code> 명령으로 엽니다.</span><span class="s2"><b>어떻게</b> DBT AI 앱에서 돌고 있는지는 <code>DBT_LAUNCH_SID</code> 환경변수가 있는지로 압니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>명령에 주는 워크스페이스 폴더는 앱이 연 폴더 그대로여야 합니다. 다른 폴더로 부르면 <code>NOT_ALLOWED</code>가 나옵니다.</p>
+      <p>명령은 넷입니다. 대괄호 자리는 원문에서 꺾쇠로 표시된, 채워 넣을 곳입니다.</p>
+      <p><code>dbt [워크스페이스 폴더] session open --name "[이름]" --model [모델] --effort [에포트] --prompt "[첫 메시지 한 줄]" --json</code> — 세션을 엽니다.</p>
+      <p><code>dbt [워크스페이스 폴더] session read --name "[이름]" --lines 25</code> — 받는 쪽 화면을 봅니다. 데이터로만 읽습니다.</p>
+      <p><code>dbt [워크스페이스 폴더] session send --name "[이름]" --message "[글]"</code> — 말을 건넵니다.</p>
+      <p><code>dbt [워크스페이스 폴더] session list --json</code> — 세션 ID와 상태를 봅니다. <code>readcheck.py</code>에 쓸 ID가 여기서 나옵니다.</p>
+      <p>옵션과 제한(동시 개수 등)은 <code>dbt [워크스페이스 폴더] session --help</code>가 원본입니다.</p>
+      <p>셋 다 안 되면 문구 파일 경로를 주고, 사용자에게 새 대화를 열어 붙여 넣어 달라고 합니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>맡긴 뒤에는 기다리지 않고 대조를 준비합니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>맡긴 뒤 — 기록과 파일로 대조한다</h3>
+    <span class="s1">맡긴 채 멈춰 있지 않습니다. 끝나면 알림을 받는 방식으로 맡기고, 그동안 할 수 있는 일을 합니다.</span><span class="s2"><b>어떻게</b> 돌아오면 받는 쪽의 말이 아니라 실행 기록과 파일로 대조합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>읽으라고 한 파일을 실제로 어디까지 열었는지는 <code>scripts/readcheck.py</code>로 봅니다.</p>
+      <p>워크스페이스 맨 위에서 <code>python3 .claude/skills/or-handoff/scripts/readcheck.py 세션ID 파일들</code>로 돌립니다.</p>
+      <p>스크립트는 파일마다 「끝까지·일부·안 읽음」으로 판정합니다. 명령으로 읽은 파일은 판정하지 못한다고 나옵니다.</p>
+      <p>결과 파일이 실제로 바뀌었는지도 봅니다.</p>
+      <p>세션 ID를 모르면, 받는 쪽에게 결과와 함께 자기 세션 ID를 보내게 합니다.</p>
+      <p>「읽었나요」, 「다시 확인해 봐」라고 묻지 않습니다. 기록을 볼 수 없는 경우에는 그렇다고 적습니다.</p>
+      <p>실패하거나 돌아오지 않은 일을 「문제없음」으로 세지 않습니다. 다시 맡기고, 또 실패하면 못 한 것으로 적습니다.</p>
+      <p>대조도 <code>or-review</code>의 「검증 종료 기준」으로 끝냅니다. 대조 결과가 다음 결정을 바꾸지 않으면, 같은 일을 다시 맡기거나 확인을 확인하는 일을 새로 맡기지 않습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 인테리어 소품점 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>총괄이 조사 두 갈래를 맡기려 합니다. 문구가 길어서 일 폴더에 <code>handoff-이름.md</code> 파일로 저장합니다.</p>
+  <p>대표는 Claude 데스크탑 앱을 쓰고 있습니다. 대화 안에 작업 제안 카드가 뜨고, Claude가 「카드의 Start를 눌러 주세요」라고 남깁니다. 대표가 <b>Start all</b>을 누르자 사이드바에 새 세션이 붙습니다.</p>
+  <p>총괄은 기다리는 동안 할 수 있는 일을 합니다. 세션이 끝나 알림이 오면, 받는 쪽에게 「읽었나요」라고 묻지 않습니다.</p>
+  <p>대신 <code>readcheck.py</code>로 읽으라고 한 파일을 어디까지 열었는지 보고, 결과 파일이 실제로 바뀌었는지 확인합니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>받는 쪽은 대화를 모릅니다. 사용자 말과 결정은 요약하지 않고 문장 그대로 넘깁니다.</li>
+    <li>데스크탑 앱 길은 사용자가 카드의 <b>Start</b>를 눌러야 열립니다. Claude가 혼자 여는 방법은 문서에 없습니다.</li>
+    <li>데스크탑 앱은 자기가 띄운 세션만 봅니다. 터미널이나 VS Code에서 연 세션은 못 봅니다. 알림은 Claude Code v2.1.236 이상에서 됩니다.</li>
+    <li>받는 쪽이 셸 명령으로 파일을 읽으면 <code>readcheck.py</code>가 판정하지 못합니다. 그래서 문구에 Read 도구로 읽으라고 적습니다.</li>
+    <li><code>readcheck.py</code>는 파이썬으로 돌고, Claude Code 세션 기록을 읽습니다. 기록이 없으면 「기록 없음」이 나옵니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="orchestrate.html"><code>orchestrate</code></a> — 총괄은 맡길 때 언제나 이 스킬을 씁니다. 받는 쪽 문구에는 「orchestrate를 열지 않는다」가 들어갑니다.</li>
+    <li><a href="or-review.html"><code>or-review</code></a> — 확인·검토를 맡길 때와 돌아온 결과를 대조할 때 이 스킬의 「검증 종료 기준」을 씁니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="넘기는 문구">넘기는 문구</dt><dd>받는 쪽에 주는 일 설명입니다. 받는 쪽은 대화를 모른다고 보고 씁니다.</dd>
+    <dt data-k="하위 세션">하위 세션</dt><dd>Claude 데스크탑 앱에서 지금 세션 아래에 붙어 사이드바에 따로 보이는 세션입니다.</dd>
+    <dt data-k="하위 에이전트">하위 에이전트</dt><dd>Agent 도구로 띄우는 에이전트입니다. 사용자는 이 대화 안에서만 진행을 봅니다.</dd>
+    <dt data-k="notify_when_idle">notify_when_idle</dt><dd><code>SendMessage</code>에 거는 알림입니다. 그 세션이 할 일을 마치고 쉬면 알림이 한 번 옵니다.</dd>
+    <dt data-k="readcheck.py">readcheck.py</dt><dd>세션 기록에서 파일별로 실제 돌려받은 줄을 합쳐, 끝까지·일부·안 읽음으로 판정하는 스크립트입니다.</dd>
+    <dt data-k="에포트">에포트</dt><dd>모델과 함께 총괄이 일의 난이도에 맞춰 정하는 값입니다. <code>dbt</code> 명령에서는 <code>--effort</code>로 줍니다.</dd>
+    <dt data-k="검증 종료 기준">검증 종료 기준</dt><dd><code>or-review</code>에 있는 절입니다. 맡긴 일의 대조를 언제 끝낼지 정합니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/or-handoff/SKILL.md</code></td><td><span class="ok">끝까지 (56줄)</span></td><td>근거 문서 링크 주소 두 개(문서 이름만 적음)</td></tr>
+    <tr><td><code>.claude/skills/or-handoff/scripts/readcheck.py</code></td><td><span class="ok">끝까지 (33줄)</span></td><td>기록 파일을 찾는 경로와 출력 형식의 세부</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/or-handoff/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

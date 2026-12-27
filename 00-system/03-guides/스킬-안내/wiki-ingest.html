@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>위키에 쌓기 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>wiki-ingest</code> 풀이 · 원문 <code>.claude/skills/wiki-ingest/SKILL.md</code></p>
+  <h1>자료를 읽고 배운 것을 주제별 위키 문서에 합쳐 넣습니다</h1>
+  <p class="lead">파일·링크·지금 나눈 대화를 주면, 그 안에서 다시 쓸 만한 앎을 뽑습니다. 새 문서를 늘리기보다 이미 있는 주제 문서에 근거를 보태고 핵심 요약을 고칩니다. 앞뒤가 안 맞는 곳은 지우지 않고 표시만 해 두고, 판단은 나에게 맡깁니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p><code>./30-knowledge/00-wiki/</code>의 주제 문서에 앎을 쌓습니다.</p>
+  <p>원문은 이것을 「복리로 쌓는다」고 부르고, 그 뜻을 「단순히 덧붙이는 것이 아니라 합치는 것」이라고 풀었습니다.</p>
+  <p>새 자료가 들어오면 네 가지가 일어납니다. 기존 문서의 근거가 두꺼워집니다. 핵심 요약이 더 정확해집니다. 문서끼리 서로 가리키는 링크가 늘어납니다. 앞뒤가 안 맞는 곳에 표시가 붙습니다.</p>
+  <p>기본은 자료를 하나씩 처리하며 중요한 점을 나와 이야기한 뒤 넣는 방식입니다. 여러 자료를 한꺼번에 넣는 방식도 있는데, 그때는 중간에 덜 묻습니다.</p>
+  <p>대화 중에 쓸 만한 비교·결정 이유·새 연결이 나오면 그것도 위키로 되돌려 넣습니다. 이때도 기존 문서를 넓히는 것이 먼저입니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>읽은 자료·정리한 녹취·방금 나눈 대화에서 다시 꺼내 쓸 앎이 나왔을 때</li>
+    <li>위키에서 찾기 스킬이 「위키에 남길까요?」라고 물었고 내가 그러자고 했을 때</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「wiki-ingest」 · 「위키 업데이트」 · 「위키에 반영」 · 「wiki update」 · 「지식 축적」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 9단계</h2>
+  <p>원문의 「Input 확인」과 Step 1~7을 그 순서대로 따랐습니다. Step 3은 하는 일이 많아 두 단계로 나눠 적었습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>규칙 문서를 읽고 자료를 받는다</h3>
+    <span class="s1">위키 규칙 문서 <code>30-knowledge/00-wiki/SCHEMA.md</code>를 먼저 읽고, 넣을 자료를 받습니다.</span><span class="s2"><b>왜</b> 문서·출처·날짜·목차·기록의 모양은 이 규칙 문서가 원본이기 때문입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>자료는 세 가지로 받습니다. 파일 경로를 주면 그 파일을 읽습니다. 링크를 주면 웹 페이지를 받아 옵니다(쓸 수 있을 때). 「이 세션」이라고 하면 지금 나눈 대화에서 뽑습니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>자료에서 쌓을 것을 뽑는다</h3>
+    <span class="s1">자료가 다루는 주제(1~5개), 핵심 발견, 받쳐 주는 사례·인용, 새 연결을 뽑습니다.</span><span class="s2"><b>어떻게</b> 쌓을 값이 있는지 세 가지로 보고, 없으면 조용히 끝냅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>새 연결은 따로 떨어져 보이던 개념 사이의 관계를 말합니다.</p>
+      <p>쌓을 값은 이렇게 봅니다. 다른 상황에서도 다시 쓸 수 있는가. 기존 앎에 새 근거나 반대 사례를 더하는가. 되풀이해 나타나는 패턴인가.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>관련된 기존 문서를 모두 찾는다</h3>
+    <span class="s1">목차 파일 <code>index.md</code>를 읽어 전체 주제 목록을 보고, 뽑은 주제 낱말로 위키 문서를 찾습니다.</span><span class="s2"><b>어떻게</b> 자료 하나가 여러 주제에 걸칠 수 있어서, 관련 문서를 모두 찾습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>고칠 문서를 정하면 7단계의 변경분 검사를 먼저 한 번 돌려, 고치기 전 결과를 남겨 둡니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>고치기 전 결과가 있어야 7단계에서 고친 뒤와 견줄 수 있습니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>근거를 합치고, 핵심과 어긋남을 본다</h3>
+    <span class="s1">관련 문서마다 새 근거를 기존 근거와 견주어 합치고, 핵심 요약을 고칠지 보고, 어긋나는 곳을 찾습니다.</span><span class="s2"><b>왜</b> 원문은 이 단계를 「핵심 단계」라고 불렀습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p><b>근거 합치기</b>: 원본 이름·절·인용·주장을 기존 근거와 견줍니다. 같은 출처의 같은 내용이면 표현이 달라도 다시 넣지 않습니다.</p>
+      <p>같은 출처라도 새 근거나 반대 사례는 합칩니다. 파일 이름이나 링크가 같다는 이유로 자료 전체를 건너뛰지 않습니다. 원본을 읽지 못하면 지어내지 않습니다.</p>
+      <p><b>핵심 요약</b>: 새 근거가 문서의 <code>## 핵심</code> 절의 이해를 바꾸면 그 절을 고칩니다. 안 바뀌면 건드리지 않습니다.</p>
+      <p><b>어긋남</b>: 새 내용이 문서의 기존 주장과 부딪히면, 그 자리에 <code>[!contradiction 날짜]</code> 표시를 붙입니다.</p>
+      <p>날짜는 표시 안에 씁니다. 밖에 쓰면 위키 점검 스킬이 그 표시가 얼마나 열려 있었는지 못 셉니다.</p>
+      <p>어긋난 내용은 지우지 않습니다. 어느 쪽이 맞는지는 내가 정합니다.</p>
+      <p>내가 정한 뒤에만 표시를 <code>[!superseded 날짜 → 이긴 근거 한 줄]</code>로 바꿉니다. 진 쪽 본문은 남깁니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>연결·남은 질문·꼬리말을 고친다</h3>
+    <span class="s1">이번에 고친 문서들끼리 서로 가리키게 하고, 적용 사례·남은 질문·꼬리말을 고칩니다.</span><span class="s2"><b>어떻게</b> 같은 자료로 함께 고친 문서는 서로의 <code>Related</code> 절에 넣습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>제목 바로 아래 <code>&gt; **관련**:</code> 줄도 맞춥니다. 이 줄의 링크는 최대 6개입니다. 이 줄이 없는 문서면 규칙 문서 모양대로 만듭니다.</p>
+      <p>새 관점이나 낱말이 생겼으면 <code>&gt; **Facets**:</code> 줄 끝에 <code>·</code>로 이어 붙입니다. 규칙 문서의 글자 수 상한을 보되, 길다는 이유만으로 뜻을 지우지 않습니다.</p>
+      <p>새 적용 사례는 <code>## 적용</code> 절에, 새 질문은 <code>## Open Questions</code> 절에 넣습니다. 이미 있던 질문이 풀렸으면 답을 붙이거나 지웁니다.</p>
+      <p>꼬리말의 날짜는 앎을 보탰을 때만 바꿉니다. 겹쳐서 뺐거나 모양만 다듬었으면 그대로 둡니다. 꼬리말의 출처 목록(<code>Sources</code>)에는 새 자료를 더합니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>맞는 문서가 없을 때만 새로 만든다</h3>
+    <span class="s1">기존 주제와 맞지 않는 내용에만 새 문서를 만듭니다.</span><span class="s2"><b>어떻게</b> 정해진 모양(관련 줄, 핵심, 근거, 적용, Open Questions, Related, 꼬리말)을 따릅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>새 문서 맨 위에는 <code>관련</code> 줄과 <code>Facets</code> 줄 두 줄이 꼭 있어야 합니다. 단 Facets가 목차의 한 줄 설명으로 문장이 되면 Facets 줄은 빼도 됩니다.</p>
+      <p>근거 줄은 <code>[source: 워크스페이스 상대경로/URL, 날짜, §소제목]</code> 모양으로 출처를 붙입니다.</p>
+      <p>파일 이름은 낱말을 하이픈(<code>-</code>)으로 이은 모양입니다. 한글이나 영어로 씁니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>목차 파일을 고친다</h3>
+    <span class="s1">새 문서면 목차 파일 <code>index.md</code>의 알맞은 묶음에 넣습니다.</span><span class="s2"><b>어떻게</b> 문서 종류는 <code>concept</code> · <code>entity</code> · <code>synthesis</code> 가운데 하나로 적습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>한 묶음에 같은 종류가 3개 이상 모이면 새 묶음을 만듭니다.</p>
+      <p>한 줄 설명은 완전한 문장 하나, 70자 안쪽입니다. 낱말만 늘어놓지 않습니다.</p>
+      <p>목차의 날짜는 본문 날짜와 같게 맞춥니다. 출처 칸은 만들지 않습니다. 점검 스크립트의 <code>wiki_check.py --index</code> 후보와 견주되, 종류·설명·묶음은 그대로 둡니다.</p>
+      <p>목차 내용을 바꿨으면 꼬리말의 <code>Last updated</code>를 작업한 날로 고칩니다.</p>
+      <p>많이 가리켜지는 문서가 바뀌면 목차 맨 위 묶음(허브 블록)도 다시 계산합니다.</p>
+    </div></details>
+  <details class="stp" id="step-8"><summary><span class="n">8</span><span class="sh"><h3>기록 파일에 남긴다</h3>
+    <span class="s1">위키 기록 파일 <code>log.md</code> 끝에 이번에 한 일을 덧붙입니다.</span><span class="s2"><b>결과</b> 어떤 자료로 어느 문서를 만들거나 보탰는지, 새 연결과 어긋남이 무엇인지 남습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>제목은 <code>## [YYYY-MM-DD] ingest | [소스명]</code> 모양입니다.</p>
+      <p>그 아래에 자료 경로나 링크, 만들거나 보탠 문서, 새 연결, 어긋남(있을 때만)을 한 줄씩 적습니다.</p>
+    </div></details>
+  <details class="stp" id="step-9"><summary><span class="n">9</span><span class="sh"><h3>고친 문서를 검사하고 보고한다</h3>
+    <span class="s1">위키 점검 스킬의 검사 스크립트를 고치기 전과 뒤에 돌려 견줍니다.</span><span class="s2"><b>결과</b> 새로 생긴 구조 오류는 고치고, 원래 있던 오류와 확인 못 한 출처는 따로 알립니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>명령은 위키 점검 스킬의 「기계 검사 실행」을 따르고, <code>--files 토픽.md --json</code>을 붙입니다. 새 문서는 고치기 전 결과에 없는 것이 맞습니다.</p>
+      <p>돌린 명령과 결과도 기록 파일에 남깁니다.</p>
+      <p>검사를 통과했다고 해서 내용이 잘 합쳐졌거나 원문과 맞는다는 뜻은 아닙니다.</p>
+      <p>보고에는 만든 문서·보탠 문서·새 연결·어긋남이 나옵니다. 겹쳐서 넣지 않은 것도 같이 알립니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>3단계에서 남긴 고치기 전 결과가 여기서 쓰입니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 카페 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>원두 거래처를 바꾼 경험을 대화로 정리한 대표가 「이 세션 위키에 반영해줘」라고 말합니다.</p>
+  <p>Claude는 대화에서 주제와 핵심 발견을 뽑고, 위키 목차에서 원두 이야기를 다룬 기존 문서를 찾습니다. 새 문서를 만들지 않고 그 문서의 근거 절에 출처와 날짜를 붙여 보탭니다.</p>
+  <p>보탠 내용이 문서의 기존 주장과 부딪혀서, 그 자리에 날짜를 넣은 어긋남 표시를 붙입니다. 어느 쪽을 따를지는 대표가 정합니다.</p>
+  <p>끝에 Claude가 기록 파일에 남기고, 고치기 전과 뒤의 검사 결과를 견주어 보고합니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>비슷한 주제 문서가 있으면 새 파일을 만들지 않습니다. 양보다 질을 봅니다.</li>
+    <li>보태는 내용마다 출처와 날짜가 붙어야 합니다. 원본을 읽지 못하면 지어내지 않습니다.</li>
+    <li>어긋나는 내용은 지우지 않고 표시만 합니다. 표시를 닫는 것은 내가 어느 쪽을 따를지 정한 뒤입니다.</li>
+    <li>쌓을 값이 없다고 보면 아무것도 쓰지 않고 조용히 끝납니다.</li>
+    <li>내가 이미 범위를 정해 넣어 달라고 했으면 같은 허락을 다시 묻지 않습니다.</li>
+    <li>검사 통과가 내용이 맞다는 뜻은 아닙니다. 원문 대조는 따로입니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="wiki-lint.html"><code>wiki-lint</code></a> — 마지막 단계에서 이 스킬의 검사 스크립트를 고치기 전과 뒤에 돌립니다. 어긋남 표시 안에 날짜를 쓰는 것도 이 스킬이 열린 기간을 세기 때문입니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="위키 규칙 문서">위키 규칙 문서</dt><dd><code>30-knowledge/00-wiki/SCHEMA.md</code>. 문서·출처·날짜·목차·기록 모양의 원본이라고 원문이 적었습니다.</dd>
+    <dt data-k="복리로 쌓는다">복리로 쌓기</dt><dd>원문이 이 스킬의 목표를 부르는 말입니다. 원문은 「단순 축적이 아닌 통합」이라고 풀었습니다.</dd>
+    <dt data-k="">어긋남 표시</dt><dd><code>[!contradiction 날짜]</code>. 새 내용이 기존 주장과 부딪히는 자리에 붙입니다. 내가 정하면 <code>[!superseded …]</code>로 바뀝니다.</dd>
+    <dt data-k="Facets">Facets</dt><dd>문서 맨 위에 그 문서를 보는 관점·낱말을 <code>·</code>로 이어 적는 줄입니다.</dd>
+    <dt data-k="">concept · entity · synthesis</dt><dd>목차에 적는 위키 문서 종류 세 가지입니다. 원문은 비교 분석·결정 근거·새 연결을 <code>synthesis</code> 문서로 남긴다고 적었습니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/wiki-ingest/SKILL.md</code></td><td><span class="ok">끝까지 (200줄)</span></td><td>원문이 인용한 영어 한 줄(Karpathy)과 새 문서·기록 파일 견본의 줄 전체는 옮기지 않고 모양만 풀었습니다</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/wiki-ingest/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

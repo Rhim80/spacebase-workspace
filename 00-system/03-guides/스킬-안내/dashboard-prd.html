@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대시보드 기획 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>dashboard-prd</code> 풀이 · 원문 <code>.claude/skills/dashboard-prd/SKILL.md</code></p>
+  <h1>만들고 싶은 대시보드를 질문으로 하나씩 캐물어, 만들 수 있는 기획서(PRD)로 남깁니다</h1>
+  <p class="lead">대시보드를 만들기 전에 「이걸 왜 보는가」부터 묻습니다. 질문에 답하면 목적, 데이터, 화면, 기술, 완성 기준이 담긴 기획서 파일이 나옵니다. 이 장은 질문이 오가는 순서와, 답을 모를 때 어떻게 넘어가는지를 풉니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>만들 대시보드의 기획서(PRD)를 대화로 함께 씁니다. 원문은 이 스킬의 값어치가 질문에 있다고 적었습니다.</p>
+  <p>사용자가 아는 것(고민, 결정할 일, 데이터 위치)은 끌어냅니다. 모르는 것(기술 스택, 설계 원칙, 비기능 요구사항)은 제안합니다.</p>
+  <p>모든 설계는 「이걸 왜 보는가?」에서 시작합니다. 원문은 대시보드 목적을 세 가지로 나눕니다.</p>
+  <p>결정형은 보고 나서 행동을 정합니다. 발주량 조정, 프로모션 여부가 그 예입니다.</p>
+  <p>인지형은 현황을 빠르게 파악·공유합니다. 아침 매출 확인이 그 예입니다.</p>
+  <p>탐색형은 데이터에서 패턴을 발견합니다. 이상 탐지, 기회 발견이 그 예입니다.</p>
+  <p>결정형이면 「어떤 결정을 돕는가?」를 끝까지 묻습니다. 인지형은 파악 속도, 탐색형은 발견 가치를 기준으로 봅니다. 한 대시보드 안에서 화면마다 유형이 달라도 됩니다.</p>
+  <p>질문은 한 번에 하나만 합니다. 질문마다 구체적 예시를 3-4개 붙이고, 개발 용어 대신 쉬운 말을 씁니다(조인 키 → 「두 자료를 이어주는 공통 항목」).</p>
+  <p>이미 답한 것은 다시 묻지 않습니다. 대신 질문을 줄여 대화를 빨리 끝내지도 않습니다. 흐릿한 답은 「지난번 한 번은 어떻게 하셨어요」처럼 구체로 다시 묻습니다.</p>
+  <p>「모르겠어요」가 나오면 세 단계로 내려갑니다. 먼저 더 작고 쉬운 질문으로 바꿔 묻고, 그다음 고를 수 있게 후보 2~3개를 보여 줍니다.</p>
+  <p>그래도 모르면 Claude가 근거와 함께 추천하고 받아들일지 묻습니다. 기획서에는 그 칸을 <code>[추천 — 확인 필요: 근거]</code>로 적어, 사용자가 답한 칸과 구분합니다.</p>
+  <p>목적·지금 방식·데이터 위치는 지금 정해야 하는 칸이라 추천으로 채우지 않습니다. 후보를 보여 줘도 안 나오면 이유를 말하고, 확인해 올 것을 할 일로 남긴 채 그 칸만 비워 둡니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>매출·발주·재고 같은 숫자를 한 화면에서 보는 대시보드를 만들고 싶은데, 무엇을 넣을지 아직 정리되지 않았을 때</li>
+    <li>대시보드를 실제로 만들기 전에, 만드는 사람(또는 Claude)에게 넘길 기획서가 필요할 때</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「대시보드 PRD」 · 「대시보드 기획」 · 「대시보드 설계」 · 「dashboard PRD」</li>
+    <li>프로젝트 이름을 붙여 부르면 그 이름으로 바로 첫 질문부터 시작합니다.</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 7단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>시작 안내를 하고 프로젝트 이름을 받는다</h3>
+    <span class="s1">첫 질문 전에, 함께 「뭘 만들지」 정리할 것이고 모르면 모른다고 해도 된다고 쉬운 말로 알립니다.</span><span class="s2"><b>어떻게</b> 프로젝트 이름이 주어지면 바로 첫 질문으로 가고, 없으면 이름과 한 줄 설명부터 받습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>화면이 몇 개일지는 묻지 않습니다. 사용자가 아직 모르기 때문입니다.</p>
+      <p>첫 두 질문의 답을 듣고 Claude가 규모를 정해 한 줄로 알립니다. 예를 들어 「화면 하나면 될 것 같아요 — 질문은 몇 개 줄어듭니다」라고 말합니다.</p>
+      <p>화면이 하나여도 꼭 채울 칸은 건너뛰지 않습니다. 줄어드는 것은 화면·필터·비기능처럼 그 규모에서 필요 없는 질문뿐입니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>결정할 일과 고민을 묻는다</h3>
+    <span class="s1">무엇을 하려고 보는지, 지금은 어떻게 하는지, 누가 얼마나 자주 보는지, 가장 먼저 볼 숫자가 무엇인지를 차례로 묻습니다.</span><span class="s2"><b>결과</b> 끝에 목적 유형, 결정할 일, 막히는 곳, 대시보드 유형, 핵심 숫자 후보를 정리해 「맞나요?」 확인을 받습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>첫 질문은 핵심 목적입니다. 답에서 결정형·인지형·탐색형을 가리고, 이후 질문의 깊이를 맞춥니다.</p>
+      <p>결정형이면 결정 내용을 구체로 묻습니다. 인지형이면 「무엇을 몇 초 안에 파악해야 하는가」, 탐색형이면 「어떤 영역에서 발견이 가치 있는가」를 묻습니다.</p>
+      <p>둘째는 지금 과정과 막히는 곳입니다. 예시로 「매장별로 카톡으로 보고받는데, 숫자가 안 맞을 때가 많음」 같은 답을 보여 줍니다.</p>
+      <p>셋째는 누가 얼마나 자주 보는가입니다. 답에 따라 운영·전략·전술·분석 대시보드 가운데 하나로 가립니다.</p>
+      <p>넷째는 가장 먼저 눈에 들어왔으면 하는 숫자(KPI 후보)입니다.</p>
+      <p>원하는 기능이 나오면 「그게 있으면 무엇이 달라지나요?」를 한 번 묻습니다. 기능 이름 뒤의 목적을 잡아야 화면이 맞게 나오기 때문입니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>여기서 나온 목적이 다음 단계 데이터 확인과 견줘 보는 기준이 됩니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>데이터가 실제로 어떤지 확인한다</h3>
+    <span class="s1">데이터가 어디에 어떤 모양으로 있는지 묻고, 파일 경로를 받으면 Claude가 직접 열어 봅니다.</span><span class="s2"><b>결과</b> 원하는 것과 실제 데이터를 견준 표를 보여 주고 「이 상태에서 진행할까요?」를 묻습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>엑셀 파일은 파이썬(pandas·openpyxl)으로 열어 시트·머리글·합쳐진 칸을 확인합니다. CSV나 텍스트는 직접 읽습니다.</p>
+      <p>열어 본 뒤 행·열 수, 열 이름과 자료 종류, 날짜 형식, 빈 값 비율, 중복·이상값을 정리해 보여 줍니다.</p>
+      <p>구현에 필요한 접근 정보(시트 주소·탭 이름·머리글 행, 파일 배치 경로)는 Claude가 채웁니다. 사용자에게는 파일 경로나 시트 링크만 받고 기술 질문을 하지 않습니다.</p>
+      <p>분석한 파일은 기획서에 「개발용 샘플」로 적습니다. 파일이 없으면 말로 들은 설명으로 진행하고 <code>[파일 확인 후 상세화 필요]</code> 표시를 넣습니다.</p>
+      <p>다음으로 자료들을 이어주는 공통 항목을 묻습니다. 모르면 Claude가 파일에서 찾아봅니다.</p>
+      <p>그다음 데이터를 누가, 얼마나 자주, 어떻게 새로 넣는지 묻습니다. 정해진 사람이 없으면 기획서에 <code>[갱신 담당 지정 필요]</code>를 넣습니다.</p>
+      <p>견준 표는 목적마다 필요 데이터, 현재 상태, 판정(가능 / 불가 / 추가 필요)을 적습니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 대시보드가 만들어진 뒤에도 데이터 갱신이 계속되어야 화면이 살아 있다고 적었습니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>화면을 함께 설계한다</h3>
+    <span class="s1">설계 원칙 문서를 먼저 읽고, 브랜드 제약을 물은 뒤 화면(View) 2-4개를 제안합니다.</span><span class="s2"><b>어떻게</b> 제안한 화면 구성에서 고치거나 더하거나 뺄 곳을 묻고, 이어서 필터 기준을 묻습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>설계 원칙 문서는 <code>references/dashboard-principles.md</code>입니다. 사용자에게 직접 보여 주지 않습니다.</p>
+      <p>브랜드 스타일 가이드 파일이 있으면 꼭 지킬 핵심 제약 2-3줄만 뽑아 기획서 「디자인 제약」에 적습니다. PDF면 <code>/pdf-to-md</code>로 바꿔서 씁니다.</p>
+      <p>색상표·폰트·부품 모양은 기획서로 옮기지 않습니다. 원문은 시각 결정이 Claude Design 단계의 몫이라고 적었습니다.</p>
+      <p>화면마다 목적, 핵심 숫자 카드 3-5개, 차트 최대 5개를 넣습니다. 숫자 카드에는 현재값·비교·방향 화살표·출처를 붙입니다.</p>
+      <p>가장 중요한 것은 왼쪽 위에 두고, 5초 안에 핵심을 파악할 수 있게 짭니다. 추정치에는 ~ 표시를 하고, 갱신 시점은 화면 머리에 적습니다.</p>
+      <p>AI가 「생각해볼 지점」을 짚는 인사이트 패널을 제안합니다. 결정형·인지형 화면에서는 보조 패널로 최대 3개입니다.</p>
+      <p>탐색형이면 인사이트 패널을 중심 화면으로 올릴 수 있습니다. 이때는 개수 대신 「모든 인사이트에 참조 데이터 명시」 규칙으로 통제합니다.</p>
+      <p>갱신 누락·빈 데이터·불러오기 실패 때 화면에 무엇을 보일지도 정합니다.</p>
+      <p>데이터를 손으로 올리는 경우면 데이터를 넣는 방법도 화면이나 운영 절차에 넣습니다. 보는 화면만 설계하고 넣는 길을 빠뜨리지 않기 위해서입니다.</p>
+      <p>필터 예시는 기간, 조직(매장·팀·담당자), 상품, 채널입니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>화면이 정해지면 그 규모와 데이터 양을 근거로 다음 단계에서 기술을 고릅니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>기술과 비기능 요구사항을 제안한다</h3>
+    <span class="s1">데이터 규모와 보는 사람 수를 근거로 기술을 고르고, 고른 이유를 쉬운 말로 설명합니다.</span><span class="s2"><b>어떻게</b> 배포는 Vercel로 고정하고, 데이터를 저장해야 하면 데이터베이스는 Supabase로 고정합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>프레임워크·차트·화면 부품 라이브러리는 정해 두지 않습니다. 후보 둘 이상을 견줘 고르고, 고른 이유를 기획서에 적습니다.</p>
+      <p>데이터가 이미 구글 시트에 있고 보는 사람이 적으면 시트를 그대로 읽는 길도 있습니다. 이때 보는 사람 수 × 요청 빈도와 API 사용량 정책을 확인합니다.</p>
+      <p>수만 행 이상이거나 집계가 복잡하면 Supabase나 BI 도구(Metabase 등)를 후보에 넣습니다.</p>
+      <p>Supabase는 세팅에 시간이 따로 듭니다. 한 번의 작업 안에 완성이 목표면 시트로 시작하고, Supabase는 「이번에 안 하는 것」으로 미루자고 제안합니다.</p>
+      <p>인사이트 패널을 넣으면 만드는 방식도 정합니다. 규칙 기반 계산(±15% 급변, 3개월 연속 등)과 LLM API 호출 가운데 고릅니다.</p>
+      <p>원문은 대부분 규칙 기반으로 충분하다고 적었습니다. LLM API를 부르면 비용과 API 키 관리가 더해집니다.</p>
+      <p>비기능 요구사항으로 반응형, 성능, 데이터 갱신, 인증, 접근 범위를 제안합니다.</p>
+      <p>반응형은 데스크톱 + 태블릿이고 모바일은 숫자 카드만 보입니다. 성능은 초기 로딩 3초 이내입니다.</p>
+      <p>내부용인데 민감한 숫자가 보이고 별도 인증이 없으면, 「배포 URL 패스워드 보호」를 완성 기준에 넣습니다.</p>
+      <p>매출·마진 같은 민감 데이터가 있으면 누가 어느 범위(매장/팀/본인)까지 보는지 적습니다. 조직이 여럿이면 간단한 접근 표를 만듭니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문의 금지 목록에는 데이터 현실을 파악하기 전에 기술 스택을 제안하지 않는다는 줄이 있습니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>「한눈에 보기」를 확인받고 기획서를 만든다</h3>
+    <span class="s1">기획서를 만들기 전에 만드는 것·쓰는 사람·화면·데이터·완성 기준·이번에 안 하는 것을 한눈에 보여 주고 확인받습니다.</span><span class="s2"><b>결과</b> 확인을 받으면 모든 답을 모아 기획서 파일을 만들고, 저장할 위치를 묻습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>완성 기준은 스킬이 제안합니다. 「배포된 주소 + 실제 데이터 + 핵심 기능 작동」 수준으로, 실제로 쓸모가 나오는 선에서 잡습니다.</p>
+      <p>완성 기준은 확인할 수 있는 문장으로 받습니다. 「편해진다」가 아니라 「배포 주소에서 매장 필터를 바꾸면 어제 매출이 바로 바뀐다」처럼 씁니다.</p>
+      <p>「이번에 안 하는 것」은 대화 중 나왔지만 이번 범위에서 뺀 것입니다. 버리는 것이 아니라 확장 단계로 미뤄 두는 것입니다.</p>
+      <p>기획서는 「한눈에 보기」로 시작하고, 그 아래에 디자인·구현용 정밀 스펙이 이어집니다.</p>
+      <p>정밀 스펙은 여러 절로 나뉩니다. 프로젝트 개요, 데이터 소스, 데이터 파이프라인(갱신 운영 표 포함), 대시보드 화면이 앞에 옵니다.</p>
+      <p>그 뒤로 디자인 제약, 기술 스택, 비기능 요구사항, 구현 가이드가 이어집니다.</p>
+      <p>기술 스택 절에는 배포 준비물(환경변수·키) 표가 있습니다. 키는 코드에 직접 쓰지 않고 Vercel 환경변수에 등록한 뒤 다시 배포합니다.</p>
+      <p>구현 가이드는 일곱 단계입니다. 디자인 가져오기, 데이터 연결 확인, 집계, 화면, 필터·인사이트 패널 순서로 갑니다.</p>
+      <p>그다음 로컬 빌드를 확인하고, 마지막에 Vercel에 배포합니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>기획서가 저장되면 다음 단계 안내가 나옵니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>다음 단계를 안내한다</h3>
+    <span class="s1">기획서 경로를 채워 「PRD 생성 완료!」와 다음 단계 세 줄을 그대로 보여 줍니다.</span><span class="s2"><b>이어지는 것</b> 기획서를 Claude Design에 주고 디자인을 만든 뒤, 그 결과를 Claude Code에서 구현하라는 안내입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>첫째, 기획서 파일을 Claude Design(<code>claude.ai/design</code>)에 주고 디자인을 만듭니다.</p>
+      <p>둘째, 디자인이 완성되면 handoff 프롬프트를 복사합니다.</p>
+      <p>셋째, Claude Code에서 그 프롬프트를 실행하되 끝에 「구현 시 [PRD 파일 경로]를 함께 참조」 한 줄을 붙입니다.</p>
+      <p>디자인 단계를 건너뛰는 프로젝트면 「이 PRD로 바로 구현 시작 (UI는 구현 단계에서 고른다)」를 안내합니다.</p>
+      <p>구현이 끝났는지는 기획서의 완성 기준으로, 배포된 주소에서 직접 확인합니다. 구현 중 요구가 바뀌면 기획서의 「한눈에 보기」부터 고칩니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 셋째 줄의 기획서 참조가 빠지면 디자인 파일만 보고 구현이 시작된다고 적었습니다. 그러면 데이터 모델·갱신 운영·완성 기준이 사라집니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 꽃집 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>주문이 여러 곳에서 들어와 하루 매출을 맞춰 보기 어려운 대표가 「대시보드 기획」이라고 말합니다.</p>
+  <p>Claude가 「이 대시보드를 보고 무엇을 하고 싶으신가요?」부터 묻습니다. 대표가 「모르겠어요」라고 하자, Claude가 「지난주에 숫자 때문에 고민한 순간이 있었다면 그때요」라고 바꿔 묻습니다.</p>
+  <p>대표가 주문 내역 엑셀 파일 경로를 알려 주자, Claude가 직접 열어 열 이름과 빈 값을 정리해 보여 줍니다. 누가 이 파일을 새로 받는지 물어도 정해진 사람이 없어서, 기획서에 <code>[갱신 담당 지정 필요]</code>가 들어갑니다.</p>
+  <p>화면 제안과 기술 제안을 거쳐 「한눈에 보기」를 확인합니다. 기획서 파일이 저장되고, Claude Design으로 넘어가는 다음 단계 안내가 나옵니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>결정할 일과 데이터 확인(앞의 두 덩어리 질문)을 끝내기 전에는 기획서를 만들지 않습니다.</li>
+    <li>목적(결정·인지·탐색)에 기여하지 않는 차트·숫자, 출처·계산 근거가 없는 숫자는 기획서에 넣지 않습니다.</li>
+    <li>사용자가 답하지 않은 칸을 예시 문구로 채우지 않습니다. 확인하지 못한 것은 <code>[확인 필요]</code>로 남습니다.</li>
+    <li>구현에 걸릴 시간을 부풀려 말하지 않습니다. 원문은 「며칠 걸립니다」 같은 표현을 금지했습니다.</li>
+    <li>데이터 입력·수정·승인 흐름이 핵심이면 이 스킬이 아니라 웹앱 기획으로 옮기자고 제안합니다. 보기 중심에 가벼운 입력 정도면 이대로 갑니다.</li>
+    <li>질문이 많을 수 있습니다. 지쳐 보이면 남은 질문 수를 알려 주고, 남은 것을 제안으로 돌릴지 묻습니다. 몰래 줄이지 않습니다.</li>
+    <li>이 스킬은 기획서까지만 만듭니다. 디자인은 Claude Design에서, 구현은 그다음에 합니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="webapp-prd.html"><code>webapp-prd</code></a> — 데이터 입력·수정·승인 흐름이 핵심으로 드러나면 이 스킬로 옮기자고 제안합니다. 옮길 때 이미 받은 답은 들고 가서 처음부터 다시 묻지 않습니다.</li>
+    <li><a href="pdf-to-md.html"><code>pdf-to-md</code></a> — 브랜드 가이드가 PDF면 이 스킬로 글로 바꾼 뒤 핵심 제약을 뽑습니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="PRD">PRD</dt><dd>원문이 이 스킬로 만드는 기획서를 부르는 이름입니다. 시작 안내에서 「문서(PRD)」라고 풉니다.</dd>
+    <dt data-k="KPI">KPI</dt><dd>원문 「바꿔 묻기」 표에서 「핵심 숫자(KPI)」라고 풉니다. 대시보드에서 가장 먼저 봐야 할 숫자입니다.</dd>
+    <dt data-k="View">View</dt><dd>대시보드의 화면 하나입니다. 원문은 화면마다 목적·숫자 카드·차트·필터를 정합니다.</dd>
+    <dt data-k="비기능 요구사항">비기능 요구사항</dt><dd>원문이 반응형, 데이터 갱신, 성능, 인증, 접근 범위를 묶어 부르는 말입니다.</dd>
+    <dt data-k="Claude Design">Claude Design</dt><dd>원문이 기획서 다음 단계로 안내하는 곳입니다(<code>claude.ai/design</code>). 색상·폰트 같은 시각 결정은 여기 결과가 기준입니다.</dd>
+    <dt data-k="Vercel">Vercel</dt><dd>원문이 배포 도구로 고정한 이름입니다. 키는 Vercel 환경변수에 등록합니다.</dd>
+    <dt data-k="Supabase">Supabase</dt><dd>원문이 데이터를 저장해야 할 때 쓰도록 고정한 데이터베이스입니다.</dd>
+    <dt data-k="인사이트 패널">인사이트 패널</dt><dd>AI가 데이터로 「생각해볼 지점」(이상 탐지, 추세 경고, 기회 발견)을 제안하는 칸입니다. 결론이 아니라 제안 톤으로 쓰고, 참조 데이터를 늘 적습니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/dashboard-prd/SKILL.md</code></td><td><span class="ok">끝까지 (561줄)</span></td><td>질문마다 붙은 예시 문구 대부분, 「바꿔 묻기」 표의 칸별 질문 일부, 기획서 템플릿 각 절의 표 칸 이름, 접근 범위 표 예시</td></tr>
+    <tr><td><code>.claude/skills/dashboard-prd/references/dashboard-principles.md</code></td><td><span class="ok">끝까지 (153줄)</span></td><td>차트 고르는 표, 안티패턴 표, 숫자 카드 그림, 한국 맥락 고려사항 등 원칙 본문 대부분(스킬이 사용자에게 보여 주지 않는 내부 참조라 본문에서는 이름만 댐)</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/dashboard-prd/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

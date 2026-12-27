@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네이버 검색 데이터 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>naver-search</code> 풀이 · 원문 <code>.claude/skills/naver-search/SKILL.md</code></p>
+  <h1>네이버 블로그·카페 글과 검색량을 정식 통로로 받아 시장·고객 조사에 씁니다</h1>
+  <p class="lead">Claude는 네이버 블로그·카페를 그냥 열지 못합니다. 이 스킬은 네이버가 열어 둔 정식 통로 두 개로 검색량, 연관키워드, 글 목록을 받아 옵니다. 이 장은 질문마다 어떤 명령을 쓰는지, 받은 값을 어디까지 믿을 수 있는지를 차례로 풉니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>원문은 국내 비즈니스의 실데이터가 가장 많이 쌓인 곳을 네이버 블로그·카페로 봅니다. 그런데 그곳은 AI에게 이름으로 닫혀 있습니다.</p>
+  <p>네이버 블로그의 <code>robots.txt</code>는 <code>ClaudeBot</code> 같은 AI 봇을 이름으로 막습니다. 카페와 검색 페이지는 모든 봇을 막습니다. 그래서 WebFetch로 네이버 블로그를 열면 <code>unable to fetch</code>가 뜹니다.</p>
+  <p>이 스킬은 정식 통로 두 개를 씁니다. 하나는 NAVER API HUB(검색·트렌드·쇼핑인사이트)이고, 하나는 네이버 검색광고 API(검색량·연관키워드)입니다.</p>
+  <p>파이썬 스크립트 네 개가 일을 나눠 맡습니다. 외부 패키지는 깔지 않고 파이썬 표준 라이브러리만 씁니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>어떤 키워드가 한 달에 몇 번 검색되는지 알고 싶을 때</li>
+    <li>검색이 늘고 있는지 줄고 있는지, 사람들이 같이 검색하는 말이 무엇인지 보고 싶을 때</li>
+    <li>그 키워드로 글이 얼마나 쌓였는지(경쟁강도) 보고 싶을 때</li>
+    <li>블로그에서 누가 뭐라고 평가하는지, 카페에서 누가 무엇을 찾는지 모으고 싶을 때</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「네이버 검색 데이터」 · 「검색량 조회」 · 「연관키워드」 · 「블로그 반응 수집」</li>
+    <li>「카페 수요 조사」 · 「네이버 트렌드」 · 「키워드 경쟁강도」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 7단계</h2>
+  <p>원문의 절 순서를 따랐습니다. 처음 한 번은 2단계(키 발급)부터 합니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>질문에 맞는 명령을 고른다</h3>
+    <span class="s1">무엇이 궁금한지에 따라 쓰는 스크립트가 다릅니다.</span><span class="s2"><b>왜</b> 명령마다 돌려주는 값의 성격이 달라서, 절대값인지 상대값인지 알고 읽어야 합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>한 달에 몇 번 검색되나: <code>searchad.py keywords</code>. 절대값이고 PC와 모바일이 나뉘어 나옵니다.</p>
+      <p>검색이 늘고 있나 줄고 있나: <code>naver_search.py trend</code>. 상대값이라 가장 높은 때를 100으로 놓고 나옵니다.</p>
+      <p>사람들이 또 뭘 검색하나: <code>searchad.py keywords</code>. 연관키워드가 호출 한 번에 수백 건 나옵니다.</p>
+      <p>글이 얼마나 쌓여 있나(경쟁강도): <code>naver_search.py total</code>. 문서 수가 나옵니다.</p>
+      <p>누가 뭐라고 평가하나: <code>collect_blog.py</code>. 블로그 목록과 본문을 모읍니다.</p>
+      <p>누가 뭘 찾고 있나: <code>collect_cafe.py</code>. 카페 글 제목, 카페 이름, 회원 수를 모읍니다.</p>
+      <p>이 키워드 광고 시장이 얼마짜리인가: <code>searchad.py estimate</code>. 입찰가별 예상 노출·클릭·비용이 나옵니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>처음 한 번 — 키를 발급하고 채운다</h3>
+    <span class="s1">두 통로의 키를 따로 발급받아 <code>.env</code> 파일에 채웁니다.</span><span class="s2"><b>어떻게</b> 검색·트렌드만 쓸 거면 NAVER API HUB 키 하나면 됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>NAVER API HUB는 ncloud.com에 가입한 뒤 NAVER API HUB → Application 만들기로 갑니다.</p>
+      <p>쓸 API(검색·검색어트렌드·쇼핑인사이트)를 체크하고, [인증 정보] 버튼에서 Client ID와 Secret을 받습니다.</p>
+      <p>네이버 검색광고 API는 searchad.naver.com에 가입한 뒤 도구 → API 사용 관리로 갑니다. 거기서 엑세스라이선스, 비밀키, CUSTOMER_ID를 받습니다.</p>
+      <p>스킬 폴더 <code>scripts/</code>에서 <code>cp .env.example .env</code>로 파일을 복사하고, 그 안 안내대로 키를 채웁니다.</p>
+      <p>스크립트는 <code>scripts/</code> 폴더의 <code>.env</code>를 먼저 찾고, 없으면 워크스페이스 맨 위 폴더의 <code>.env</code>를 찾습니다.</p>
+      <p>연결 확인은 <code>python3 naver_search.py total "디카페인 원두"</code>처럼 부릅니다. 숫자가 나오면 끝입니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 키를 반드시 본인 계정으로 발급하라고 적었습니다. 남의 키를 받아 쓰면 계정 공유가 되고, 쿼터 초과·정책 위반 책임이 키 주인에게 갑니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>명령을 돌린다</h3>
+    <span class="s1"><code>scripts/</code> 폴더에서 고른 스크립트를 부릅니다.</span><span class="s2"><b>결과</b> 검색 결과 수와 트렌드는 화면에 나오고, 본문·카페 수집은 <code>jsonl</code> 파일로 저장됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p><code>naver_search.py</code>는 <code>total</code>, <code>blog</code>, <code>cafe</code>, <code>trend</code> 네 명령을 받습니다. <code>trend</code>는 <code>--from</code>, <code>--to</code>로 기간을 줍니다.</p>
+      <p><code>searchad.py keywords</code>는 연관키워드를 포함해 상위 30개를 보여 줍니다. <code>--exact</code>를 붙이면 넣은 키워드 줄만 나옵니다.</p>
+      <p><code>searchad.py estimate</code>는 <code>--device MOBILE</code>처럼 기기를 골라 입찰 예상을 냅니다.</p>
+      <p><code>collect_blog.py</code>는 <code>--out</code>으로 저장 파일을 정합니다. <code>--no-body</code>를 붙이면 목록만 받고, 원문은 이것이 API 정식 범위라고 적었습니다.</p>
+      <p><code>collect_cafe.py</code>도 <code>--out</code>으로 저장 파일을 정합니다.</p>
+      <p>쇼핑인사이트는 CLI 명령이 없고 <code>naver_search.py</code> 안의 <code>shopping()</code> 함수로 씁니다. 카테고리 번호(<code>cat_id</code>)는 네이버쇼핑 주소에서 직접 확인해야 합니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>받은 값에서 믿을 것과 못 믿을 것을 가른다</h3>
+    <span class="s1">API가 온전히 주는 것은 제목·링크·블로거 이름·카페 이름·문서 수 같은 메타데이터입니다.</span><span class="s2"><b>왜</b> 원문은 실제로 당한 함정 네 가지를 적어 두었습니다. 모르고 읽으면 결과를 잘못 믿게 됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>블로그는 작성일(<code>postdate</code>)이 오지만, 카페는 작성일 칸이 없습니다. 그래서 카페는 시기 분석이 안 됩니다.</p>
+      <p>API가 주지 않는 것은 본문, 검색 순위, 공감·댓글 수, 기간 지정 조회입니다. 검색량은 <code>searchad.py</code>가 줍니다.</p>
+      <p>함정 하나. 없는 파라미터는 오류 없이 무시됩니다. <code>startDate</code>, <code>period</code>를 넣어도 HTTP 200이 떨어져서, 필터가 걸린 줄 알고 결과를 믿게 됩니다.</p>
+      <p>함정 둘. 한 검색어로 받을 수 있는 상한은 1,099건이고, 실제로 다른 글은 더 적습니다. 1,100건을 받으니 다른 링크는 921건이었고, 같은 글이 4번까지 나왔습니다.</p>
+      <p>기간 필터가 없어서 지난 글을 한 번에 거슬러 모으기는 안 되고, 매일 돌려 쌓는 것은 됩니다. 인기 키워드일수록 과거를 못 봅니다.</p>
+      <p>함정 셋. <code>total</code>은 AND 검색이라 문서 수로 쓸 수 있습니다. 단 일반어가 섞인 브랜드 이름은 숫자가 부풀려집니다.</p>
+      <p>함정 넷. 카페 페이지 인코딩은 MS949/KSC5601입니다. UTF-8로 읽으면 글자가 깨져서 막힌 페이지를 열린 본문으로 잘못 봅니다. <code>collect_cafe.py</code>는 이것을 이미 처리합니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>내용을 분석하려면 블로그 본문까지 받는다</h3>
+    <span class="s1">검색 결과에 딸려 오는 짧은 발췌(<code>description</code>)로는 내용 분석이 안 됩니다.</span><span class="s2"><b>어떻게</b> <code>collect_blog.py</code>로 본문까지 받아서 분석합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>블로그 발췌는 115자로, 본문(2,400자)의 5%입니다. 글 앞부분도 아니고 검색어 주변도 아닌, 글마다 고정된 발췌입니다. 본문 안 위치는 중앙값 45%로 흩어져 있습니다.</p>
+      <p>원문은 블로그 본문 28건을 열어 대조했습니다. 발췌만 보면 불만 신호의 89%, 가격의 75%, 맥락의 61%를 놓쳤습니다.</p>
+      <p>그래서 원문은 발췌로 낸 비율은 전부 실제보다 낮게 나온다고 적었습니다.</p>
+      <p>검색어에 넣은 말은 세지 않습니다. 「맛없」을 넣어 검색하고 「맛없」을 세면 자기가 넣은 말을 세는 것입니다. 중립 검색어로 다시 돌려 대조합니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>카페는 제목과 카페 이름으로 읽는다</h3>
+    <span class="s1">카페 본문은 로그인 없이 안 열립니다. 대신 제목은 잘리지 않고, 카페 글 제목은 그 자체가 질문입니다.</span><span class="s2"><b>결과</b> 카페 이름이 곧 어떤 사람들이 묻는지를 알려 줍니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>카페는 발췌가 117자뿐이고, 주소는 껍데기만 오고, RSS는 404입니다.</p>
+      <p>카페 결과는 섞인 것이 많아 걸러야 합니다. 원문의 한 조사에서는 회원 2,867명짜리 카페가 결과의 47%를 차지했습니다.</p>
+      <p>부업·재테크 카페의 제휴마케팅 글이 위에 섞이기도 했습니다.</p>
+      <p>그래서 도배 지수를 씁니다. 도배 지수는 검색에 잡힌 글 수 ÷ 회원 수 × 10,000입니다.</p>
+      <p>회원 수는 카페 공개 홈의 「멤버수」 글자에서 읽습니다. <code>collect_cafe.py</code>가 자동으로 계산하고 3.0을 넘는 것을 거릅니다.</p>
+      <p>원문은 3.0이 근거 있는 값이 아니라 실측을 보고 잡은 값이라고 적었습니다. 카테고리가 바뀌면 다시 맞춰야 합니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>본문을 모을 때의 선을 지킨다</h3>
+    <span class="s1">블로그 본문 수집은 API 범위 밖이라, 원문이 적은 실무 기준을 지킵니다.</span><span class="s2"><b>왜</b> 네이버 블로그는 AI 봇을 이름으로 막고 「AI 학습·RAG 목적 금지」를 주석으로 적어 두었습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p><code>robots.txt</code>의 모든 봇 대상 줄은 블로그 글 본문 경로를 막지 않습니다. 막힌 것은 AI 봇 이름을 짚은 줄과 위 주석입니다. 원문은 주석이 효력은 없지만 운영자의 의사 표시라고 적었습니다.</p>
+      <p>원문은 국내 대법원 판례 하나를 들었습니다. 크롤링으로 모은 콘텐츠를 자기 영업에 쓴 것이 DB권 침해·부정경쟁행위로 인정된 사건입니다.</p>
+      <p>원문은 그 사건이 경쟁사가 남의 DB를 상업적으로 재사용한 것이라고 적었습니다. 조사 목적 소량 열람과는 사실관계가 같지 않다는 것입니다. 사건번호·판결일은 확인하지 않았다고도 적었습니다.</p>
+      <p>조사 목적 소량 열람과 대량 축적은 다르게 다룹니다.</p>
+      <p>모은 것을 재배포하거나 데이터셋으로 쌓아 서비스에 쓰지 않습니다.</p>
+      <p>요청 간격을 지킵니다. <code>collect_blog.py</code>는 0.4초로 고정되어 있고, 낮추지 않습니다. 캐시로 같은 요청을 다시 보내지 않습니다.</p>
+      <p>모은 <code>*.jsonl</code>과 본문 캐시는 남에게 넘기지 않습니다. 도구를 공유하는 것과 데이터를 넘기는 것은 다릅니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 카페 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>디카페인 원두를 새로 팔아 볼지 고민하던 대표가 「검색량 조회」라고 말합니다.</p>
+  <p>Claude가 <code>searchad.py keywords</code>로 한 달 검색 수와 연관키워드를 보여 줍니다. <code>naver_search.py total</code>로 글이 얼마나 쌓였는지도 봅니다.</p>
+  <p>대표가 「카페 수요 조사」도 해 달라고 합니다. Claude가 <code>collect_cafe.py</code>로 카페 글 제목과 카페 이름을 모읍니다. 도배 지수가 높은 카페는 걸러집니다.</p>
+  <p>Claude는 카페 이름을 보고 어떤 사람들이 이 원두를 묻는지 정리합니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>처음 한 번 키 발급이 필요합니다. 키는 반드시 본인 계정으로 받습니다.</li>
+    <li>트렌드는 상대값입니다. 가장 높은 때를 100으로 놓은 값이라 검색 수가 아닙니다.</li>
+    <li>발췌(<code>description</code>)만으로 낸 비율은 실제보다 낮게 나옵니다. 내용을 분석하려면 본문까지 받습니다.</li>
+    <li>Application에 등록하지 않은 API를 부르면 401 오류가 뜹니다. 문구는 「이 Application에서 활성화되어 있지 않습니다」입니다. ncloud 콘솔에서 그 API를 체크합니다.</li>
+    <li>옛 방식 <code>openapi.naver.com</code>(네이버 개발자센터)은 API HUB로 옮겨 가는 중입니다. 2026-07-31에 신규 신청이 막히고, 2027-06-30에 기존 이용자의 검색·트렌드·쇼핑인사이트 지원이 끝납니다. 지금 새로 발급하면 API HUB라서 이 스킬은 영향이 없습니다.</li>
+    <li>개발자센터 검색 API 약관이 2026-09-07에 바뀝니다. 서버 저장은 최대 21일, 제3자 제공 금지, 데이터를 AI에 넣는 행위 금지 같은 조항이 들어갑니다.</li>
+    <li>원문은 API HUB가 별도 약관이라 같은 조항이 있는지 확인되지 않았다고 적었습니다. 업무에 본격적으로 쓰기 전에 본인이 가입한 쪽 약관을 확인합니다.</li>
+    <li>브랜드스토어 리뷰 수집·분석은 이 스킬이 하지 않습니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="review-analyzer.html"><code>review-analyzer</code></a> — 리뷰 수집·분석(브랜드스토어 상품·플레이스 매장)은 이 스킬이 아니라 리뷰 분석 스킬이 합니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="API">API</dt><dd>제 해석: 프로그램이 네이버에 정해진 방식으로 데이터를 요청하는 통로입니다. 원문은 이것을 AI에게 닫힌 벽 바깥의 「정식 통로」라고 불렀습니다.</dd>
+    <dt data-k="NAVER API HUB">NAVER API HUB</dt><dd>검색·검색어트렌드·쇼핑인사이트를 주는 통로입니다. ncloud.com에서 가입해 키를 받습니다. <code>naver_search.py</code>가 씁니다.</dd>
+    <dt data-k="네이버 검색광고 API">네이버 검색광고 API</dt><dd>검색량·연관키워드·입찰 예상을 주는 통로입니다. searchad.naver.com에서 키를 받고, 광고를 집행하지 않아도 됩니다. <code>searchad.py</code>가 씁니다.</dd>
+    <dt data-k="robots.txt">robots.txt</dt><dd>사이트가 어떤 봇에게 무엇을 막는지 적어 둔 파일입니다. 원문은 네이버 블로그의 이 파일이 AI 봇을 이름으로 막는다고 적었습니다.</dd>
+    <dt data-k="description">description</dt><dd>검색 결과에 딸려 오는 짧은 발췌입니다. 블로그는 115자, 카페는 117자입니다.</dd>
+    <dt data-k=".env">.env</dt><dd>키를 적어 두는 파일입니다. <code>.env.example</code>을 복사해 만들고, git이 무시해서 커밋되지 않습니다.</dd>
+    <dt data-k="jsonl">jsonl</dt><dd><code>collect_blog.py</code>, <code>collect_cafe.py</code>가 모은 결과를 저장하는 파일 형식입니다.</dd>
+    <dt data-k="도배 지수">도배 지수</dt><dd>검색에 잡힌 글 수 ÷ 회원 수 × 10,000. 회원은 적은데 글만 많은 카페를 거르는 데 씁니다.</dd>
+    <dt data-k="AND 검색">AND 검색</dt><dd>원문은 <code>total</code>이 AND 검색이라 문서 수로 쓸 수 있다고 적었습니다. 제 해석: 넣은 말이 모두 들어간 글만 셉니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/naver-search/SKILL.md</code></td><td><span class="ok">끝까지 (139줄)</span></td><td>robots.txt의 봇 이름 목록 일부, 명령 예시 일부, 판례의 회사 이름, 문서 수가 부풀려지는 예의 이름</td></tr>
+    <tr><td><code>.claude/skills/naver-search/scripts/.env.example</code></td><td><span class="ok">끝까지 (20줄)</span></td><td>칸 이름(NAVER_APIHUB_CLIENT_ID 등)</td></tr>
+    <tr><td><code>.claude/skills/naver-search/scripts/naver_search.py</code></td><td><span class="part">1~25줄과 함수·옵션 이름 (하는 일을 알 정도로)</span></td><td>코드 자체</td></tr>
+    <tr><td><code>.claude/skills/naver-search/scripts/searchad.py</code></td><td><span class="part">1~25줄과 함수·옵션 이름 (하는 일을 알 정도로)</span></td><td>코드 자체</td></tr>
+    <tr><td><code>.claude/skills/naver-search/scripts/collect_blog.py</code></td><td><span class="part">1~25줄과 함수·옵션 이름 (하는 일을 알 정도로)</span></td><td>코드 자체</td></tr>
+    <tr><td><code>.claude/skills/naver-search/scripts/collect_cafe.py</code></td><td><span class="part">1~25줄과 함수·옵션 이름 (하는 일을 알 정도로)</span></td><td>코드 자체</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/naver-search/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

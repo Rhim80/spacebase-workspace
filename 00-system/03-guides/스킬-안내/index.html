@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스킬·에이전트 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck>스킬·에이전트 안내 · 이 워크스페이스에 든 것 전부</p>
+  <h1>이 워크스페이스에 든 스킬 29개와 에이전트 3개를, 쓰는 순서대로 모았습니다</h1>
+  <p class="lead">매일 쓰는 것부터 위에 놓았습니다. 이름을 누르면 그 스킬 한 장이 열립니다. 한 장에는 무엇을 해 주는지, 부르는 말, 쓰는 장면 하나, 조심할 것, 다른 스킬과 이어지는 곳이 들어 있습니다.</p>
+</header>
+<section>
+  <h2>먼저, 스킬과 에이전트가 무엇인가</h2>
+  <p>스킬은 「이 일은 이렇게 한다」를 적어 둔 파일입니다. 스킬마다 부르는 말이 정해져 있어서, 그 말을 하면 Claude가 그 파일대로 일합니다.</p>
+  <p>이름을 외울 필요는 없습니다. 「카톡 읽어줘」라고 하면 <code>kakao-read</code>가 걸립니다. 부르는 말과 비슷하게 말해도 대개 걸립니다.</p>
+  <p>에이전트는 지금 대화와 떨어진 곳에서 일하는 Claude입니다. 큰 조사나 분석을 맡기면, 그 과정이 지금 대화를 채우지 않고 결과만 돌아옵니다.</p>
+  <h3>첫 주에는 이것만</h3>
+  <p>하루에 세 가지만 하면 됩니다. 아침에 「오늘 daily note 만들어줘」, 낮에 일 하나를 Claude와 같이, 대화를 닫기 전에 「ripple」. 금요일에는 「주간 정리」를 합니다.</p>
+  <p>날짜별 체크 칸과 첫 스킬 만들기 순서는 <a href="../첫-주-과제.md">첫 주 과제</a>에 있습니다. 매일·매주 쓰는 스킬이 서로 어떻게 이어지는지는 <a href="../운영-스킬-가이드.md">운영 스킬 가이드</a>에 있습니다.</p>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2>처음 한 번</h2>
+  <p>워크스페이스를 받은 직후 딱 한 번 합니다.</p>
+  <div class="cols">
+    <div class="col"><h3><a href="setup-workspace.html">첫 세팅</a></h3><p><code>setup-workspace</code></p><p>워크스페이스를 처음 받았을 때 내 프로필을 적고, 파이썬과 도구 상태를 보고, 첫 노트까지 만듭니다</p></div>
+  </div>
+</section>
+<section>
+  <h2>매일</h2>
+  <p>첫 주 과제의 하루는 세 가지입니다. 아침에 노트, 낮에 일 하나, 대화를 닫기 전에 ripple. 할 일과 고민은 그 사이 아무 때나 말합니다.</p>
+  <div class="cols">
+    <div class="col"><h3><a href="daily-note.html">데일리 노트</a></h3><p><code>daily-note</code></p><p>오늘 날짜의 업무일지를 만들거나 열고, 오늘 먼저 할 일 3개를 골라 적습니다</p></div>
+    <div class="col"><h3><a href="todo.html">할 일</a></h3><p><code>todo</code></p><p>말한 할 일을 파일 한 곳에 같은 모양으로 담고, 필요할 때 꺼내 보여 줍니다</p></div>
+    <div class="col"><h3><a href="thinking-partner.html">같이 생각하기</a></h3><p><code>thinking-partner</code></p><p>답을 바로 주지 않고, 질문으로 내 생각을 끝까지 펼치게 돕습니다</p></div>
+    <div class="col"><h3><a href="ripple.html">세션 마무리</a></h3><p><code>ripple</code></p><p>대화를 닫기 전에, 이 대화에서 다시 쓸 것을 정해진 파일에 빠짐없이 옮겨 적습니다</p></div>
+  </div>
+</section>
+<section>
+  <h2>일주일에 한 번, 또는 가끔</h2>
+  <p>금요일에 한 주를 정리합니다. 위키 점검과 업데이트는 가끔 합니다.</p>
+  <div class="cols">
+    <div class="col"><h3><a href="weekly-synthesis.html">주간 정리</a></h3><p><code>weekly-synthesis</code></p><p>한 주 동안의 노트와 고친 파일을 모아, 무엇이 되풀이됐는지 한 장으로 정리합니다</p></div>
+    <div class="col"><h3><a href="wiki-lint.html">위키 점검</a></h3><p><code>wiki-lint</code></p><p>쌓아 둔 위키를 훑어 문제를 찾아 보여 주고, 내가 고른 것만 고칩니다</p></div>
+    <div class="col"><h3><a href="update-workspace.html">업데이트 적용</a></h3><p><code>update-workspace</code></p><p>내 워크스페이스를 새 판으로 바꾸되, 내가 고친 파일은 묻지 않고 덮지 않습니다</p></div>
+  </div>
+</section>
+<section>
+  <h2>필요할 때</h2>
+  <p>일이 생겼을 때 아래에서 찾습니다. 이름을 외울 필요는 없습니다. 한국어로 말하면 걸립니다.</p>
+  <h3>내 것 가져오기</h3>
+  <div class="cols">
+    <div class="col"><h3><a href="kakao-read.html">카톡 읽기</a></h3><p><code>kakao-read</code></p><p>내 컴퓨터에 있는 카카오톡 대화를 읽어 와서, 요약하고 찾고 할 일을 뽑습니다</p></div>
+  </div>
+  <h3>조사하기</h3>
+  <div class="cols">
+    <div class="col"><h3><a href="naver-search.html">네이버 검색 데이터</a></h3><p><code>naver-search</code></p><p>네이버 블로그·카페 글과 검색량을 정식 통로로 받아 시장·고객 조사에 씁니다</p></div>
+    <div class="col"><h3><a href="review-analyzer.html">리뷰 분석</a></h3><p><code>review-analyzer</code></p><p>네이버 리뷰를 로그인 없이 모으고, 4단계로 나눠 읽어 다음에 할 일을 뽑습니다</p></div>
+    <div class="col"><h3><a href="web-bypass.html">막힌 페이지 열기</a></h3><p><code>web-bypass</code></p><p>그냥은 안 열리는 웹 페이지를 세 단계로 받아 오고, 정말 받았는지 가려 줍니다</p></div>
+    <div class="col"><h3><a href="easy.html">쉽게 풀기</a></h3><p><code>easy</code></p><p>어려운 글·코드·개념을 줄이지 않고 쉬운 문장으로 다시 풀어 줍니다</p></div>
+  </div>
+  <h3>문서 바꾸기</h3>
+  <div class="cols">
+    <div class="col"><h3><a href="pdf-to-md.html">PDF를 글로</a></h3><p><code>pdf-to-md</code></p><p>PDF를 표와 제목 구조를 살린 마크다운 글 파일로 바꿔 줍니다</p></div>
+    <div class="col"><h3><a href="hwpxskill.html">한글 문서</a></h3><p><code>hwpxskill</code></p><p>한글 문서(.hwpx)를 만들고, 읽고, 고칩니다 — 받은 서식이 있으면 그 모양을 그대로 살려 내용만 바꿉니다</p></div>
+    <div class="col"><h3><a href="transcript-organizer.html">녹취 정리</a></h3><p><code>transcript-organizer</code></p><p>이미 글로 받아쓴 긴 녹음 파일을 끝까지 읽고, 줄이지 않고 정리된 문서로 만듭니다</p></div>
+  </div>
+  <h3>지식 쌓기</h3>
+  <div class="cols">
+    <div class="col"><h3><a href="wiki-query.html">위키에서 찾기</a></h3><p><code>wiki-query</code></p><p>쌓아 둔 위키에서 답을 찾아, 어느 문서의 어느 대목인지 밝히며 답합니다</p></div>
+    <div class="col"><h3><a href="wiki-ingest.html">위키에 쌓기</a></h3><p><code>wiki-ingest</code></p><p>자료를 읽고 배운 것을 주제별 위키 문서에 합쳐 넣습니다</p></div>
+  </div>
+  <h3>일 굴리기</h3>
+  <div class="cols">
+    <div class="col"><h3><a href="do-better-drive.html">프로젝트 7단계</a></h3><p><code>do-better-drive</code></p><p>프로젝트 하나를 목적부터 완료까지 일곱 단계로 나눠, 한 단계씩 밀고 단계마다 멈춥니다</p></div>
+    <div class="col"><h3><a href="handoff.html">이어서 하기</a></h3><p><code>handoff</code></p><p>대화를 비우기 전에 하던 일의 목표와 지금 상태를 작업 파일에 적어 두고, 새 대화가 그 파일로 이어받게 합니다</p></div>
+    <div class="col"><h3><a href="dashboard-prd.html">대시보드 기획</a></h3><p><code>dashboard-prd</code></p><p>만들고 싶은 대시보드를 질문으로 하나씩 캐물어, 만들 수 있는 기획서(PRD)로 남깁니다</p></div>
+    <div class="col"><h3><a href="webapp-prd.html">웹앱 기획</a></h3><p><code>webapp-prd</code></p><p>만들고 싶은 웹앱을 질문으로 하나씩 캐내서, 디자인과 구현에 넘길 기획서(PRD)로 씁니다</p></div>
+  </div>
+  <h3>여러 단계 일을 맡기기</h3>
+  <div class="cols">
+    <div class="col"><h3><a href="orchestrate.html">여러 단계 일 총괄</a></h3><p><code>orchestrate</code></p><p>목표와 끝을 정하기 어려운 여러 단계의 일을, 의도 파악부터 결과까지 한 세션이 맡아 끌고 갑니다</p></div>
+    <div class="col"><h3><a href="or-intent.html">의도 파악</a></h3><p><code>or-intent</code></p><p>왜 이 일을 하려는지 한 문장씩 물어 드러내고, 무엇을 조사할지까지 적습니다</p></div>
+    <div class="col"><h3><a href="or-research.html">조사 정리</a></h3><p><code>or-research</code></p><p>조사 지시서를 주제별로 나눠 맡기고, 돌아온 결과를 대조해 의견과 함께 쉬운 말로 정리합니다</p></div>
+    <div class="col"><h3><a href="or-spec.html">스펙 확정</a></h3><p><code>or-spec</code></p><p>의도와 조사 위에서, 실제로 진행할 스펙이 정해질 때까지 끝까지 묻고 spec.md를 씁니다</p></div>
+    <div class="col"><h3><a href="or-loop.html">조각 돌리기</a></h3><p><code>or-loop</code></p><p>확정된 스펙을 조각으로 떼어, 조각마다 인수조건을 정하고 만들고 재고 고쳐 끝까지 갑니다</p></div>
+    <div class="col"><h3><a href="or-review.html">넓은 검토</a></h3><p><code>or-review</code></p><p>끝난 결과를 만든 쪽과 다른 모델이 한 번 넓게 검토하고, 총괄이 지적마다 막을지 한계로 둘지 판정합니다</p></div>
+    <div class="col"><h3><a href="or-handoff.html">일 맡기기</a></h3><p><code>or-handoff</code></p><p>다른 세션이나 하위 에이전트에게 일을 넘기는 문구를 쓰고, 받는 쪽이 실제로 한 일을 기록과 대조합니다</p></div>
+  </div>
+</section>
+<section>
+  <h2>에이전트 — 일을 따로 떼어 맡길 때</h2>
+  <p>에이전트는 지금 대화와 떨어진 곳에서 큰 일을 맡아 하고 결과만 돌려줍니다. 「research-worker로 조사해줘」처럼 이름을 대거나, 맞는 일이면 Claude가 알아서 맡깁니다.</p>
+  <div class="cols">
+    <div class="col"><h3><a href="research-worker.html">웹 교차 조사</a></h3><p><code>research-worker</code></p><p>바깥 웹에서 서로 다른 출처 세 곳 이상으로 맞춰 본, 보고서 수준의 조사를 해 오는 에이전트입니다</p></div>
+    <div class="col"><h3><a href="analysis-worker.html">데이터 분석</a></h3><p><code>analysis-worker</code></p><p>받은 데이터에서 패턴을 찾고, 그 뜻을 풀고, 그래서 무엇을 할지까지 잇는 에이전트입니다</p></div>
+    <div class="col"><h3><a href="verify-worker.html">요청 대조 검증</a></h3><p><code>verify-worker</code></p><p>요청한 일이 요청대로 됐는지를, 일한 세션과 다른 눈으로 판정하는 에이전트입니다</p></div>
+  </div>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="스킬은">스킬</dt><dd>「이 일은 이렇게 한다」를 적어 둔 파일. <code>.claude/skills/</code> 아래 폴더 하나가 스킬 하나입니다.</dd>
+    <dt data-k="에이전트는">에이전트</dt><dd>지금 대화와 떨어진 곳에서 일을 맡아 하는 Claude. <code>.claude/agents/</code> 아래 파일 하나가 에이전트 하나입니다.</dd>
+    <dt data-k="부르는 말">부르는 말</dt><dd>그 스킬이 확실히 걸리는 문장. 비슷하게 말해도 대개 걸립니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 지도는 아래 원문으로 썼습니다. 스킬마다의 한 문장은 각 장에서 가져왔고, 각 장은 그 스킬의 원문만 읽고 썼습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 지도에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/README.md</code></td><td><span class="ok">끝까지</span></td><td>파이썬 패키지 설치 절. 각 장의 「조심할 것」에 스킬별로 있습니다.</td></tr>
+    <tr><td><code>.claude/agents/README.md</code></td><td><span class="ok">끝까지</span></td><td>에이전트 파일 구조 설명</td></tr>
+    <tr><td><code>00-system/03-guides/첫-주-과제.md</code></td><td><span class="ok">끝까지</span></td><td>날짜별 체크 칸, 첫 스킬 만들기 순서. 링크로 이었습니다.</td></tr>
+    <tr><td>스킬 폴더 29개의 <code>SKILL.md</code> · 에이전트 파일 3개</td><td><span class="ok">각 장의 원문 대조 참고</span></td><td>각 장에 적었습니다.</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/</code>, <code>.claude/agents/</code>, <code>00-system/03-guides/첫-주-과제.md</code></footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

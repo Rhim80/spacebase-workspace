@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>넓은 검토 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>or-review</code> 풀이 · 원문 <code>.claude/skills/or-review/SKILL.md</code></p>
+  <h1>끝난 결과를 만든 쪽과 다른 모델이 한 번 넓게 검토하고, 총괄이 지적마다 막을지 한계로 둘지 판정합니다</h1>
+  <p class="lead">큰 일이 인수조건을 통과하면 이 스킬이 넓은 검토를 한 번 합니다. 이 스킬에는 「검증 종료 기준」 절도 있습니다. 모든 or 단계가 확인을 언제 시작하고 끝낼지 이 절로 정합니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>만든 쪽과 다른 모델이 결과물을 한 번 넓게 봅니다.</p>
+  <p>검토자의 지적은 총괄이 판정합니다. 일을 막을 지적은 고치게 하고, 나머지는 한계로 적습니다.</p>
+  <p>안 고치기로 한 지적은 이유와 함께 사용자에게 보여 줍니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li><code>orchestrate</code>에서 큰 일이 인수조건을 통과한 뒤 — <code>or-loop</code>가 부릅니다</li>
+    <li>어느 or 단계든 확인을 시작하고 끝낼 때 — 「검증 종료 기준」 절을 읽습니다</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>원문 description에 따로 적힌 부르는 문장은 없습니다.</li>
+    <li>보통은 <code>or-loop</code>가 큰 일의 인수조건 통과 뒤에 부릅니다.</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 7단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>검토자를 고른다</h3>
+    <span class="s1">검토 에이전트는 기본 하나이고, 만든 쪽과 다른 모델입니다.</span><span class="s2"><b>어떻게</b> <code>codex</code> 명령이 있으면 Claude가 만든 것은 Codex가 봅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p><code>codex</code> 명령이 있는지는 <code>command -v codex</code>로 봅니다.</p>
+      <p>없으면 Claude의 다른 모델이 봅니다. 만든 쪽이 Opus면 Sonnet, Sonnet이면 Opus입니다.</p>
+      <p>Agent 도구의 <code>model</code>을 만든 쪽과 다르게 줍니다. 어느 모델이 봤는지 결과에 적습니다.</p>
+      <p>개인정보, 돈, 매일 도는 자동화처럼 틀리면 큰 일에만 둘째 검토자를 둡니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>검토자를 정했으면 줄 자료를 챙깁니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>결과물과 기준 파일만 준다</h3>
+    <span class="s1">결과물과 <code>intent.md</code>, <code>spec.md</code>, <code>plan.md</code>를 줍니다.</span><span class="s2"><b>왜</b> 총괄의 결론은 주지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>지적은 근거와 함께 받습니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>검토가 실패할 때의 처리도 정해 둡니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>실패한 검토를 0건으로 세지 않는다</h3>
+    <span class="s1">검토자가 실패하거나 돌아오지 않으면 지적 0건으로 세지 않습니다.</span><span class="s2"><b>결과</b> 한 번 다시 돌리고, 또 실패하면 「검토 안 됨」으로 보고합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>맡기기 전에 결정과 끝나는 조건을 적는다</h3>
+    <span class="s1">검토를 맡기기 전에 「검증 종료 기준」의 결정과 끝나는 조건을 적습니다.</span><span class="s2"><b>왜</b> 어떤 결정을 위한 검토인지 먼저 정해야 끝낼 때를 알 수 있습니다(제 해석).</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>지적을 판정하고 고친 곳만 다시 본다</h3>
+    <span class="s1">지적은 총괄이 판정합니다.</span><span class="s2"><b>어떻게</b> 「검증 종료 기준」으로 일을 막을 지적과 한계로 적을 지적을 가릅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>고칠 것은 고치게 하고, 고친 곳만 다시 확인합니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>안 고친 지적을 보여 주고 돌아간다</h3>
+    <span class="s1">안 고치기로 한 지적은 다시 열지 않습니다.</span><span class="s2"><b>결과</b> 이유와 함께 한 줄씩 결과에 붙여 사용자에게 보여 줍니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>끝나면 <code>or-loop</code>의 판정 단계로 돌아갑니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>검증 종료 기준 — 모든 단계가 따른다</h3>
+    <span class="s1">모든 or 단계가 이 절을 따릅니다.</span><span class="s2"><b>어떻게</b> 묻기, 조사 대조, 스펙 재기, 조각 재기, 넓은 검토, 맡긴 일 대조가 모두 확인입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>확인을 맡기거나 돌리기 전에, 그 확인이 어떤 결정을 위한 것인지와 끝나는 조건을 적습니다. 결정은 진행·고침·사용자 판정입니다.</p>
+      <p>결과가 어느 쪽으로 나와도 다음 결정이 바뀌지 않는 확인은 하지 않습니다.</p>
+      <p>안전·권한·핵심 요구를 어긴 것만 일을 막습니다. 보조 근거나 표현이 모자란 것은 한계로 적고 넘어갑니다.</p>
+      <p>효과가 아직 검증되지 않았다는 것은 한계로 적고, 검증된 것처럼 쓰지 않습니다.</p>
+      <p>다만 그 이유만으로 이미 승인된, 되돌릴 수 있는 일을 막아 두지 않습니다. 효과는 그다음 실제 일에서 봅니다.</p>
+      <p>더 확인해도 다음 결정이 바뀌지 않으면, 총괄이 판정하고 한계를 적은 뒤 닫습니다. 그리고 본 작업으로 돌아갑니다.</p>
+      <p>이 기준은 확인을 빼는 규칙이 아닙니다. 각 단계가 정한 확인은 그대로 하고, 언제 끝내는지만 정합니다.</p>
+      <p>그대로 하는 확인은 인수조건 재기, 원문 대조, 넓은 검토 한 번, 고친 곳만 다시 확인입니다. 밖으로 나가는 일, 되돌릴 수 없는 일, 권한에서 멈추는 것도 그대로입니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 「확인과 고침을 되풀이하는 일이 사용자가 시킨 본 작업을 대신하지 않는다」고 적었습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 구독 상품을 파는 쇼핑몰 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>정기 결제 안내 문구를 바꾸는 일이 인수조건을 통과했습니다. 돈이 걸린 일이라 큰 일로 분류돼 있습니다.</p>
+  <p><code>codex</code> 명령이 없어서, Opus가 만든 것을 Sonnet이 검토합니다. 돈이 걸린 일이라 둘째 검토자도 둡니다. 검토자에게는 결과물과 기준 파일만 가고, 총괄의 결론은 가지 않습니다.</p>
+  <p>돌아온 지적 가운데 핵심 요구를 어긴 하나는 고치게 하고, 고친 곳만 다시 확인합니다. 표현이 조금 모자라다는 지적은 한계로 적습니다.</p>
+  <p>대표에게는 결과와 함께, 안 고친 지적이 이유 한 줄씩 붙어 보입니다. 그 뒤 <code>or-loop</code>의 판정 단계로 돌아갑니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>넓은 검토는 한 번입니다. 둘째 검토자는 개인정보, 돈, 매일 도는 자동화처럼 틀리면 큰 일에만 둡니다.</li>
+    <li>검토자가 실패하면 지적 0건이 아니라 다시 돌리고, 또 실패하면 「검토 안 됨」으로 보고합니다.</li>
+    <li>안 고치기로 한 지적은 다시 열지 않습니다. 대신 이유와 함께 보여 줍니다.</li>
+    <li>Codex가 검토하려면 <code>codex</code> 명령이 깔려 있어야 합니다. 없으면 Claude의 다른 모델이 봅니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="or-loop.html"><code>or-loop</code></a> — 큰 일이 인수조건을 통과하면 이 스킬을 부르고, 검토가 끝나면 그 판정 단계로 돌아갑니다.</li>
+    <li><a href="orchestrate.html"><code>orchestrate</code></a> — 총괄은 어느 단계든 확인을 이 스킬의 「검증 종료 기준」으로 시작하고 끝냅니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="넓은 검토">넓은 검토</dt><dd>묶음이 끝난 결과를 만든 쪽과 다른 모델이 한 번 넓게 보는 것입니다.</dd>
+    <dt data-k="Codex">Codex</dt><dd><code>codex</code> 명령으로 부르는 검토자입니다. 이 명령이 있으면 Claude가 만든 것은 Codex가 봅니다.</dd>
+    <dt data-k="Sonnet">Opus · Sonnet</dt><dd>Claude의 모델 이름입니다. 원문은 만든 쪽이 Opus면 Sonnet이, Sonnet이면 Opus가 보게 하라고 적었습니다.</dd>
+    <dt data-k="검증 종료 기준">검증 종료 기준</dt><dd>이 스킬의 절입니다. 모든 or 단계의 확인을 언제 시작하고 끝낼지 정합니다.</dd>
+    <dt data-k="한계">한계</dt><dd>일을 막지 않고 결과에 적어 두는 지적입니다. 보조 근거나 표현이 모자란 것이 여기 듭니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/or-review/SKILL.md</code></td><td><span class="ok">끝까지 (25줄)</span></td><td>없음</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/or-review/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

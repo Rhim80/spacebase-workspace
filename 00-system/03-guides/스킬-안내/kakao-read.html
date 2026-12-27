@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카톡 읽기 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>kakao-read</code> 풀이 · 원문 <code>.claude/skills/kakao-read/SKILL.md</code></p>
+  <h1>내 컴퓨터에 있는 카카오톡 대화를 읽어 와서, 요약하고 찾고 할 일을 뽑습니다</h1>
+  <p class="lead">「카톡 읽어줘」라고 말하면 Claude가 내 컴퓨터의 카톡 기록을 직접 읽습니다. Mac과 윈도우는 읽는 방식이 다릅니다. 이 장은 두 방식과, 놓친 대화를 훑는 「카톡 체크」를 차례로 풉니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>본인 컴퓨터에 로그인된 본인 카톡의 대화·사진·파일을 읽어 옵니다. 읽은 것으로 요약, 할 일 추출, 검색, 내용 파악을 합니다.</p>
+  <p>Mac에서는 카톡 앱이 디스크에 저장해 둔 <b>암호화된 대화 파일</b>을 풀어서 읽습니다. 글자 대화는 서버에 접속하지 않습니다.</p>
+  <p>윈도우에서는 지금 켜져 있는 카톡 프로그램의 메모리를 통째로 떠서 읽습니다. 그래서 읽는 순간 카톡이 켜져 있어야 합니다.</p>
+  <p>읽기만 합니다. 메시지를 보내거나 지우거나 고치는 일은 하지 않습니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>어떤 방에서 오간 대화를 정리하거나 요약하고 싶을 때</li>
+    <li>카톡 어딘가에 있던 말이나 파일을 찾고 싶을 때</li>
+    <li>며칠 동안 못 본 대화를 빠짐없이 훑고 싶을 때 — 「카톡 체크」</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>읽기·정리: 「카톡 읽어줘」 · 「카톡 대화 정리」 · 「카톡 요약」 · 「어제 그 방 대화 정리해줘」 · 「최근 카톡 보여줘」</li>
+    <li>찾기: 「카톡에서 X 찾아줘」</li>
+    <li>사진·파일: 「카톡 사진 내용 확인」 · 「그 방 사진 뭐야」 · 「카톡 파일 받아줘」</li>
+    <li>놓친 대화 훑기: 「카톡 체크」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 8단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>Mac인지 윈도우인지 먼저 가린다</h3>
+    <span class="s1">컴퓨터에 카톡 데이터 폴더가 어디 있는지 보고 Mac 절차와 윈도우 절차 중 하나를 고릅니다.</span><span class="s2"><b>왜</b> 두 절차는 서로 다른 컴퓨터에서 동작하지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>Mac은 <code>~/Library/Containers/com.kakao.KakaoTalkMac</code> 폴더가 있으면 Mac 절차를 씁니다.</p>
+      <p>윈도우나 WSL은 윈도우 사용자 폴더 아래 <code>AppData/Local/Kakao</code> 폴더가 있으면 윈도우 절차를 씁니다.</p>
+      <p>Mac 절차에 쓰는 도구는 윈도우에서 동작하지 않습니다. 원문은 이 분기를 맨 먼저 판단하라고 적었습니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>2~7단계는 Mac 절차입니다. 윈도우 절차는 8단계에 모았습니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>Mac: 처음 한 번 준비한다</h3>
+    <span class="s1"><code>sqlcipher</code>를 설치하고, <code>setup</code>으로 내 카톡 계정 번호(userId)를 한 번 등록합니다.</span><span class="s2"><b>결과</b> 한 번 등록하면 그 뒤로는 방 목록·읽기·검색이 바로 됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>필요한 것: macOS, 그리고 로그인해서 한 번 이상 쓴 카카오톡 데스크톱 앱입니다. 설치 명령은 <code>brew install sqlcipher</code>입니다.</p>
+      <p>명령은 워크스페이스 맨 위 폴더에서 <code>cd .claude/skills/kakao-read/scripts</code>로 들어가서 칩니다.</p>
+      <p><code>python3 kakao_read.py setup</code>을 치면 계정 번호를 몰라도 알아서 찾습니다. 알면 <code>setup</code> 뒤에 번호를 붙여 바로 등록합니다.</p>
+      <p>카톡 25.x는 앱이 남긴 기록에서 번호를 바로 꺼냅니다. 26.x는 번호가 바뀐 모양(해시)으로만 남아 있어서 거꾸로 맞춰 봅니다.</p>
+      <p>거꾸로 맞추는 데는 보통 수 초~수 분이 걸립니다. 번호가 7자리면 약 1초, 9자리면 약 2분, 가장 긴 10자리는 약 17분입니다.</p>
+      <p>찾은 번호는 실제 대화 파일 이름과 맞는지 한 번 더 확인한 뒤에만 저장합니다.</p>
+      <p>저장 위치는 <code>~/.config/kakao-read/config.json</code>입니다. 워크스페이스 밖이라 git 기록에 올라가지 않습니다.</p>
+      <p>다른 Mac으로 옮길 때는 이 파일의 <code>user_id</code> 값을 복사해 <code>setup</code> 뒤에 붙이면 맞춰 보기 없이 바로 됩니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 대화 파일의 이름과 여는 열쇠가 둘 다 「기기 고유값 + 계정 번호」로 만들어진다고 적었습니다. 그래서 계정 번호 하나만 구하면 됩니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>Mac 「카톡 체크」: 새 활동이 있는 방을 메뉴로 보여 준다</h3>
+    <span class="s1"><code>check</code>로 지난 체크 뒤에 새 대화가 생긴 방을 모두 나열하고, 읽을 방을 사용자가 고르게 합니다.</span><span class="s2"><b>어떻게</b> 고른 방마다 <code>since</code>로 지난 체크 뒤의 메시지만 시간순으로 읽습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>「지난 체크」는 마지막으로 <code>mark</code>를 친 시각입니다. 한 번도 안 쳤으면 최근 2일을 봅니다. 며칠을 건너뛰어도 그사이 활동한 방이 다 뜹니다.</p>
+      <p>목록 한 줄은 <code>chatId | 이름 | 마지막시각 | 마지막메시지 미리보기</code> 모양입니다.</p>
+      <p>1:1 방뿐 아니라 그룹방과 오픈채팅방도 봅니다. 거래처 담당자 몇 명과 함께 있는 그룹방에서 온 문의를 놓치지 않으려는 것입니다. 방송용 채널은 뺍니다.</p>
+      <p>방 인원으로 거르는 상한은 기본으로 없습니다. 큰 단톡방이 거슬리면 그때만 <code>check --max 30</code>처럼 좁힙니다.</p>
+      <p>상한을 건 동안에는 그 상한 때문에 몇 개 방이 가려졌는지 목록 끝에 늘 나옵니다. <code>check --all</code>로 그 자리에서 다 볼 수 있습니다.</p>
+      <p><code>since</code> 출력 끝의 <code>direction</code>이 <code>mixed</code>나 <code>out</code>이면 내가 이미 답한 방입니다. 답을 기다리는 방으로 읽지 않습니다.</p>
+      <p>방 이름 일부를 config의 <code>check_blocklist</code>에 넣으면 그 방은 목록에서 가려집니다. 기본은 빈 목록입니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 가려진 방이 화면에 흔적이 없으면 「새 활동 없음」과 구분이 안 된다고 적었습니다. 그래서 가린 개수를 늘 보여 줍니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>읽은 대화에서 할 일 후보를 뽑는 것이 다음 단계입니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>Mac 「카톡 체크」: 할 일 후보를 묻고, 창을 앞으로 민다</h3>
+    <span class="s1">읽은 대화에서 약속·할 일·문의·회신할 것을 방별로 한 줄씩 보여 주고, 할 일로 담을지 묻습니다.</span><span class="s2"><b>결과</b> 담기로 한 것만 할 일로 넣고, 다 읽은 뒤 <code>mark</code>로 다음 체크의 시작점을 옮깁니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>할 일은 <code>todo</code> 스킬의 모양대로 넣습니다. 캘린더 등록이나 회신은 사용자가 따로 원할 때만 합니다.</p>
+      <p><code>mark</code>는 읽기를 마친 뒤에만 칩니다.</p>
+      <p><code>mark</code>는 시작점을 「지금」이 아니라 직전 <code>check</code>가 조회를 시작한 시각까지만 옮깁니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 조회와 <code>mark</code> 사이에 도착한 메시지가 다음 체크에서 빠지지 않게 하려는 것이라고 적었습니다. 겹쳐 읽은 것은 걸러지지만 빠진 것은 못 읽습니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>Mac 보통 읽기: 방을 찾고 대화를 가져온다</h3>
+    <span class="s1"><code>chats</code>로 방 목록과 방 번호(chatId)를 보고, <code>read</code>로 그 방 대화를 가져옵니다.</span><span class="s2"><b>결과</b> 사진·파일은 대화 중간에 <code>[사진]</code> · <code>[파일] 이름</code> · <code>[동영상]</code>으로 표시됩니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>예를 들어 <code>python3 kakao_read.py chats 20</code>은 최근 방 20개를 보여 줍니다. <code>read</code> 방번호 <code>50</code>은 그 방 메시지 50개를 시간 순서로 보여 줍니다.</p>
+      <p>전체 대화에서 낱말을 찾을 때는 <code>search "키워드" 30</code>을 씁니다.</p>
+      <p>그룹방 이름이 <code>(이름없음)</code>으로 나와도 방 번호로 <code>read</code>는 정상으로 됩니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>사진·파일 표시가 있으면 다음 단계에서 받을지 판단합니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>Mac: 사진·파일을 받을지 판단한다</h3>
+    <span class="s1">대화에 사진·파일이 있으면, 이번 요청에 그 내용이 필요한지 봅니다. 원문은 이 판단을 건너뛰지 말라고 적었습니다.</span><span class="s2"><b>어떻게</b> 필요하면 <code>media</code>로 받아 열어 보고, 그 내용을 대화 정리에 녹여 씁니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>요약·할 일 뽑기·「무슨 얘기야」처럼 맥락이 필요하면 받습니다. 사진은 그림 속 글자까지 읽고, 글 파일은 본문을 그대로 읽습니다.</p>
+      <p>글자만으로 충분하거나 요청과 상관없으면 받지 않습니다. 애매하면 「사진 N장·파일 M개도 내용 확인할까요?」라고 한 번만 묻습니다.</p>
+      <p>받는 것은 사진·동영상·파일뿐입니다. 이모티콘과 투표·일정은 받을 파일이 없어서 대상이 아닙니다.</p>
+      <p><code>media</code> 방번호 <code>5</code>는 미디어 <b>메시지</b> 5건을 받습니다. 여러 장 묶음은 한 건에서 파일이 여러 개 나오니, 저장 폴더의 파일을 전부 엽니다.</p>
+      <p>사진·파일은 보낸 지 <b>3일</b>이 지나면 받을 수 없습니다. 그래서 「지금은 필요 없지만 나중에 볼 수도」 있는 것은 지금 받아 둡니다. 시안·명세·영수증이 그렇습니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>사진·파일 자체는 대화 파일 안에 없고, 카톡 파일 서버의 내려받기 주소만 들어 있습니다. 그 주소가 보낸 지 3일이면 끝나서 「나중은 없다」고 원문이 적었습니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>받은 내용까지 합쳐 다음 단계에서 정리합니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>Mac: 요약하고 할 일을 뽑는다</h3>
+    <span class="s1">읽은 대화의 핵심을 요약하고 할 일을 뽑아 보여 줍니다.</span><span class="s2"><b>결과</b> 앞 단계에서 본 사진·파일의 내용도 그 자리에 들어갑니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>원문의 예로는 <code>[사진]</code> 자리에 「세미나 WiFi 안내(PW: …)」처럼 사진 속 내용을 적어 넣습니다.</p>
+    </div></details>
+  <details class="stp" id="step-8"><summary><span class="n">8</span><span class="sh"><h3>윈도우: 메모리를 떠서 쌓아 두고, 거기서 읽는다</h3>
+    <span class="s1"><code>sync</code>로 켜져 있는 카톡의 메모리를 떠서 누적 저장소에 합치고, <code>rooms</code>와 <code>read</code>로 읽습니다.</span><span class="s2"><b>왜</b> 윈도우 카톡은 방마다 따로 암호화해 저장해서, 파일을 직접 푸는 길이 막혀 있습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>명령은 워크스페이스 맨 위 폴더에서 <code>cd .claude/skills/kakao-read/scripts/win</code>으로 들어가서 칩니다. 윈도우 그대로에서는 <code>python3</code> 대신 <code>python</code>일 수 있습니다.</p>
+      <p>처음에는 <code>python kakao_win.py doctor</code>로 한 번 점검합니다. 파이썬, 카톡 실행 여부, procdump, 누적 저장소 상태를 한 번에 봅니다.</p>
+      <p>윈도우에는 파이썬이 기본으로 없습니다. 없으면 <code>winget install --id Python.Python.3.12 -e</code>로 설치합니다. 관리자 권한은 필요 없습니다.</p>
+      <p><code>sync</code>를 처음 칠 때 procdump64.exe를 자동으로 받아 둡니다. 자동이 막히면 원문에 적힌 주소에서 받아 경로를 지정합니다.</p>
+      <p>순서는 <code>sync</code> 한 번 → <code>rooms</code>로 방 확인 → <code>read</code> 방번호로 그 방 대화입니다. <code>recent 20</code>, <code>search</code>, <code>stats</code>도 있습니다.</p>
+      <p>메모리는 그 순간 카톡이 띄워 둔 방만 담고 있습니다. 그래서 <code>sync</code> 할 때마다 결과를 <code>~/.config/kakao-read/store.db</code>에 합쳐 쌓습니다. 한 번 잡힌 방과 메시지는 사라지지 않습니다.</p>
+      <p>새 대화를 보려면 카톡에서 그 방을 열고 스크롤한 뒤 다시 <code>sync</code>합니다.</p>
+      <p class="why"><span class="k">왜 이렇게 하나</span><br>원문은 카톡이 켜져 있으면 풀린 대화가 메모리에 올라와 있어서, 열쇠 없이 읽을 수 있다고 적었습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 온라인 쇼핑몰 대표 (Mac)</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>며칠 바쁘게 지내다 「카톡 체크」라고 말합니다. Claude가 지난 체크 뒤에 새 대화가 생긴 방을 목록으로 보여 줍니다. 1:1 방과 함께 거래처 담당자들과 있는 그룹방도 보입니다.</p>
+  <p>대표가 그룹방과 1:1 방 하나를 고릅니다. Claude가 두 방에서 지난 체크 뒤의 메시지만 읽습니다. 그룹방에 상세페이지 시안 사진이 있어서, 받아서 사진 속 글자까지 읽어 정리에 넣습니다.</p>
+  <p>Claude가 「시안 수정 회신」 같은 할 일 후보를 방별로 한 줄씩 보여 주고 담을지 묻습니다. 대표가 담겠다고 한 것만 할 일로 들어갑니다. 끝으로 <code>mark</code>를 쳐서 다음 체크의 시작점을 옮깁니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>읽기 전용입니다. 메시지 보내기·지우기·고치기는 하지 않습니다. 남의 컴퓨터나 남의 계정도 다루지 않습니다.</li>
+    <li>카톡 서버에 로그인하는 방식(LOCO)은 쓰지 않습니다. 원문은 그렇게 하면 데스크톱 카톡이 로그아웃되거나 계정이 막힐 위험이 있다고 적었습니다.</li>
+    <li>Mac에서 사진·파일은 보낸 지 3일 안쪽만 받을 수 있습니다. 카카오 정책이라 고칠 수 없습니다. 3일이 지난 것은 카톡 앱에서 직접 열어야 합니다.</li>
+    <li>Mac에서 사진·파일을 받을 때만 인터넷을 씁니다. 글자 대화를 읽을 때는 접속하지 않습니다.</li>
+    <li>Mac은 <code>brew install sqlcipher</code>가 먼저입니다. 카톡 26.x에서 처음 <code>setup</code>은 계정 번호를 맞춰 보느라 오래 걸릴 수 있습니다(최대 약 17분).</li>
+    <li>윈도우는 읽는 순간 카톡이 켜져 있어야 합니다. 한 번도 열어 본 적 없는 방은 읽을 수 없습니다.</li>
+    <li>윈도우에서는 사진·파일 내용을 볼 수 없습니다. 대화 안의 <code>[사진]</code> · <code>[파일] 이름</code> 표시까지만 나옵니다.</li>
+    <li>윈도우의 방 이름은 실제 방 이름이 아니라 참여자 이름으로 붙입니다. 오픈채팅방이나 친구가 아닌 사람은 이름 대신 숫자로 나옵니다.</li>
+    <li>윈도우에서 procdump가 권한 오류를 내면 Claude는 권한을 우회하지 않고 알리고 멈춥니다.</li>
+    <li>Mac·윈도우 말고 리눅스만 쓰는 컴퓨터에서는 동작하지 않습니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="todo.html"><code>todo</code></a> — 「카톡 체크」에서 담기로 한 할 일을 이 스킬의 모양대로 넣습니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="sqlcipher">SQLCipher</dt><dd>Mac 카톡이 대화를 저장하는 암호화된 데이터베이스 방식입니다. <code>sqlcipher</code>는 그것을 여는 도구입니다.</dd>
+    <dt data-k="계정 번호">userId (계정 번호)</dt><dd>카톡 계정마다 다른 정수 하나입니다. 기기 고유값과 함께 대화 파일 이름과 여는 열쇠를 만드는 재료입니다.</dd>
+    <dt data-k="방 번호">chatId (방 번호)</dt><dd>카톡 방마다 붙은 번호입니다. <code>chats</code>나 <code>check</code> 목록에서 확인하고 <code>read</code>·<code>since</code>·<code>media</code>에 넣습니다.</dd>
+    <dt data-k="mark">mark (체크 시작점)</dt><dd>「카톡 체크」가 어디서부터 새 대화로 볼지 정하는 시각을 앞으로 옮기는 명령입니다.</dd>
+    <dt data-k="내려받기 주소">CDN 서명URL</dt><dd>사진·파일 메시지에 들어 있는 카톡 파일 서버의 내려받기 주소입니다. 주소에 끝나는 시각이 붙어 있어 보낸 지 3일이면 쓸 수 없습니다.</dd>
+    <dt data-k="LOCO">LOCO</dt><dd>카톡 서버에 로그인해 주고받는 방식입니다. 이 스킬은 쓰지 않습니다.</dd>
+    <dt data-k="procdump">procdump</dt><dd>윈도우에서 실행 중인 프로그램의 메모리를 파일로 떠 주는 도구입니다. 설치형이 아니고 첫 <code>sync</code> 때 자동으로 받습니다.</dd>
+    <dt data-k="누적 저장소">누적 저장소</dt><dd>윈도우에서 <code>sync</code> 할 때마다 읽은 메시지를 합쳐 쌓아 두는 파일(<code>store.db</code>)입니다. 읽기 명령은 여기서 찾습니다.</dd>
+    <dt data-k="WSL">WSL</dt><dd>윈도우 안에서 리눅스 명령을 쓸 수 있게 하는 기능입니다. 이 스킬은 WSL과 윈도우 그대로 양쪽에서 동작합니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/kakao-read/SKILL.md</code></td><td><span class="ok">끝까지 (176줄)</span></td><td>Mac 「작동 원리」 절의 열쇠 만드는 공식 세부, <code>type</code> 번호를 거르는 방식(내부 구현), <code>tables</code> 명령, 윈도우 방 구분 원리(메시지 사슬)와 <code>users</code> 명령, 윈도우 「자주 막히는 곳」 중 파이썬 별칭·덤프 파일 이름·인코딩 항목</td></tr>
+    <tr><td><code>.claude/skills/kakao-read/reference/kakao-check-routing.md</code></td><td><span class="ok">끝까지 (15줄)</span></td><td>방 종류를 가르는 데이터베이스 칸 이름과 값, 날짜별 확장 기록, 실측 숫자</td></tr>
+    <tr><td><code>.claude/skills/kakao-read/reference/how-it-works.md</code></td><td><span class="ok">끝까지 (137줄)</span></td><td>열쇠 도출 공식, 계정 번호 역산 구현의 함정, 막힌 길 기록, 다른 공개 도구의 버그 사건, 출처 목록. 장에는 「재료 둘(기기 고유값·계정 번호)」과 「사진은 내려받기 주소로 받는다」만 옮겼습니다.</td></tr>
+    <tr><td><code>.claude/skills/kakao-read/reference/how-it-works-windows.md</code></td><td><span class="ok">끝까지 (94줄)</span></td><td>암호화 방식 세부, 오프라인 복호화 연구 기록, 저장소 칸 구조, 파일 위치</td></tr>
+    <tr><td><code>.claude/skills/kakao-read/scripts/kakao_read.py</code></td><td><span class="part">1~30줄 + 함수 이름 목록 (전체 820줄)</span></td><td>코드 본문. 명령 목록과 하는 일만 확인했습니다.</td></tr>
+    <tr><td><code>.claude/skills/kakao-read/scripts/win/kakao_win.py</code></td><td><span class="part">1~20줄 + 함수 이름 목록 (전체 555줄)</span></td><td>코드 본문. 명령 목록과 하는 일만 확인했습니다.</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/kakao-read/SKILL.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터 분석 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 단으로 읽는 긴 풀이. 왼쪽에 단계 번호와 시각, 오른쪽에 본문. 그림은 본문 폭 안에서만. */
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+.t{font-family:var(--mono);font-size:.86em;color:var(--blue);white-space:nowrap}
+.en{color:var(--muted);font-size:.92em}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 14px;padding-top:20px;border-top:1px solid var(--line)}
+.step .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.step .b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.quote{border-left:3px solid var(--clay);padding:4px 0 4px 14px;color:var(--fg)}
+.quote .en{display:block}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:680px;width:100%;height:auto;display:block}
+.tick{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9em}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:6px 12px;font-weight:500}
+.flow .ar{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{color:var(--blue)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.ok{color:var(--green);font-weight:600}.part{color:var(--clay);font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{color:var(--muted);font-size:.92em}
+.dg{width:min(1120px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}
+.dg svg{min-width:900px;width:100%;height:auto;display:block}
+.dg text{font-family:var(--body)}
+.nd{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.nd.src{fill:var(--blue-soft);stroke:var(--blue)}
+.nd.hl{fill:var(--clay-soft);stroke:var(--clay);stroke-width:2}
+.grp{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.nt{fill:var(--fg);font-size:14.5px;font-weight:600}
+.ns{fill:var(--muted);font-size:13px}
+.nn{fill:var(--clay);font-family:var(--mono);font-weight:500}
+.ed{stroke:var(--fg);stroke-width:1.4;fill:none}
+.ed.ro{stroke-dasharray:5 4}
+.ed.rp{stroke:var(--clay)}
+.ah{fill:var(--fg)}.ahc{fill:var(--clay)}
+.el{fill:var(--muted);font-size:13px}
+.el.c{fill:var(--clay);font-weight:600}
+.seam{fill:var(--clay)}
+.dim{opacity:.13}
+.dg g{transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){.dg g{transition:none}}
+.nodeg{cursor:pointer}
+.nodeg:focus-visible rect{stroke:var(--blue);stroke-width:3}
+.nodeg:focus{outline:none}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stepper button{font:inherit;font-size:.9em;line-height:1.4;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stepper button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stepper button:focus-visible,.tm:focus-visible,.tog:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper .nav{margin-left:auto;display:flex;gap:6px}
+.spanel,.mstep{background:var(--surface);border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.spanel a{color:var(--blue)}
+.msteps{display:flex;flex-direction:column;gap:12px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.cast div{border-top:3px solid var(--blue);padding-top:8px;min-width:0}
+.cast b{display:block}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+</style>
+<style>a{color:var(--blue)}</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 에이전트 <code>analysis-worker</code> 풀이 · 원문 <code>.claude/agents/analysis-worker.md</code></p>
+  <h1>받은 데이터에서 패턴을 찾고, 그 뜻을 풀고, 그래서 무엇을 할지까지 잇는 에이전트입니다</h1>
+  <p class="lead">숫자·글·둘이 섞인 데이터에서 반복, 이상치, 군집, 변화, 빠진 것을 찾습니다. 집계와 비율은 눈대중이 아니라 python으로 직접 계산합니다. 끝은 발견이 아니라 할 일입니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>데이터가 먼저 말하게 합니다. SWOT 같은 틀을 먼저 씌우지 않고, 찾은 패턴을 정리하는 데만 씁니다.</p>
+  <p>본문에 인용하는 모든 수치는 계산 출력에서 나옵니다. 계산은 Bash에서 python·pandas로 돌립니다.</p>
+  <p>상충하는 데이터와 해석이 갈리는 곳을 숨기지 않습니다. 발견에서 끝내지 않고 행동까지 잇습니다.</p>
+  <h3>언제 부르나</h3>
+  <ul>
+    <li>가진 데이터(표·설문·로그 등)에서 무엇이 보이는지 알고 싶을 때</li>
+    <li>여러 안 가운데 무엇을 고를지 기준을 세워 따져 보고 싶을 때</li>
+    <li><code>research-worker</code>가 모아 온 외부 자료를 분석할 때</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「이 데이터에서 패턴 찾아줘」</li>
+    <li>「수집된 경쟁사 데이터 분석해줘」</li>
+    <li>「설문 응답 정리·해석해줘」</li>
+    <li>「3개 플랫폼 중 어떤 걸 선택해야 할지 분석해줘」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 9단계</h2>
+  <p>원문에 적힌 순서를 그대로 따랐습니다. 단계마다 두 줄만 먼저 보이고, 누르면 전체가 펼쳐집니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>데이터를 파악한다</h3>
+    <span class="s1">틀을 쓰기 전에 받은 데이터 자체를 이해합니다.</span><span class="s2"><b>어떻게</b> 유형, 규모, 신뢰도, 빈 곳을 봅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>유형은 정량·정성·혼합 가운데 무엇인지입니다. 신뢰도는 1차 자료인지 2차 자료인지, 출처가 어디인지입니다.</p>
+      <p>빈 곳은 빠진 데이터나 치우친 수집입니다. 원문의 예는 불참자·중도이탈자가 데이터에 없는 경우입니다.</p>
+      <p>엑셀은 pandas·openpyxl로 읽습니다. 병합 셀, 여러 줄 머리글, 소계 행, 글자로 된 숫자가 있으면 원본을 덮지 않습니다. 정리본을 따로 만든 뒤 계산합니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>데이터를 알았으면 무엇을 알아야 하는지 질문을 좁힙니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>질문을 구체적으로 바꾼다</h3>
+    <span class="s1">「이 분석으로 무엇을 알아야 하는가」를 작은 질문들로 바꿉니다.</span><span class="s2"><b>어떻게</b> 「비교해줘」라면 무엇을 기준으로, 결론이 선택인지 이해인지, 예산·기술 수준 같은 제약은 무엇인지 정합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>다섯 축으로 패턴을 찾는다</h3>
+    <span class="s1">데이터가 스스로 말하는 것을 다섯 축으로 봅니다.</span><span class="s2"><b>어떻게</b> 정량 데이터면 기술통계·분포·교차표를 실제로 돌려서 봅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>반복은 여러 곳에서 같은 것이 나오는 것입니다. 이상치는 기대와 다른 것입니다.</p>
+      <p>군집은 비슷한 것끼리 모인 것입니다. 변화는 시간에 따라 달라지는 것입니다.</p>
+      <p>부재는 있어야 할 것이 없는 것입니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>찾은 패턴에 맞춰 정리하는 방식을 고릅니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>패턴에 맞는 방식으로 정리한다</h3>
+    <span class="s1">발견한 패턴에 맞는 정리 방식을 고릅니다.</span><span class="s2"><b>어떻게</b> 분석 상황마다 원문이 짝지어 둔 방식이 있습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>A와 B 비교는 기준별 비교표를 만들고 가중치를 줍니다. 현황 진단은 강점·약점을 정리하고 외부 맥락을 붙입니다.</p>
+      <p>원인 파악은 「왜?」를 반복해 원인과 결과를 잇습니다. 옵션 선택은 기준을 정하고 점수를 매긴 뒤, 무엇을 얻고 잃는지 적습니다.</p>
+      <p>추세 파악은 시간 순서로 놓고 방향과 꺾이는 곳을 찾습니다.</p>
+      <p>정성 데이터 종합은 테마를 뽑고 빈도·강도를 정리한 뒤 대표 인용문을 고릅니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>모순과 불확실한 곳을 드러낸다</h3>
+    <span class="s1">데이터가 서로 부딪치면 양쪽 근거를 보이고 신뢰도를 판단합니다.</span><span class="s2"><b>어떻게</b> 해석이 갈리면 각 해석의 전제를 적습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>정보가 모자라면 「이것이 있어야 확정」이라고 적습니다.</p>
+      <p>피할 수 없는 가정은 「X라고 가정하면」으로 표시합니다.</p>
+    </div></details>
+  <details class="stp" id="step-6"><summary><span class="n">6</span><span class="sh"><h3>행동으로 잇는다</h3>
+    <span class="s1">발견에서 의미로, 의미에서 행동으로 잇습니다.</span><span class="s2"><b>왜</b> 「더 노력해야 한다」는 행동이 아니라고 원문은 적었습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>발견은 확인된 사실이고, 의미는 그래서 무엇이 중요한지입니다. 행동은 구체적으로 무엇을 할지입니다.</p>
+      <p class="link"><span class="k">앞뒤 단계와의 연결</span><br>분석 종류에 따라 따르는 순서가 따로 있습니다.</p>
+    </div></details>
+  <details class="stp" id="step-7"><summary><span class="n">7</span><span class="sh"><h3>분석 종류별 순서를 따른다</h3>
+    <span class="s1">비교 분석, 정성 데이터 분석, 의사결정 지원은 각자 순서가 있습니다.</span><span class="s2"><b>어떻게</b> 어떤 분석이든 결론에는 근거를 함께 냅니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>비교 분석은 비교 기준을 먼저 합의하거나 제안합니다. 주관적 평가와 객관적 사실을 나눠 정리합니다.</p>
+      <p>비교의 결론은 「A가 낫다」가 아니라 「X 기준에서는 A, Y 기준에서는 B, 종합하면」으로 냅니다.</p>
+      <p>정성 데이터는 원문을 먼저 전체 훑습니다. 테마와 키워드를 뽑고, 테마별 빈도와 감정 강도를 정리합니다.</p>
+      <p>대표 인용문을 고르고, 소수 의견도 빠뜨리지 않습니다.</p>
+      <p>의사결정 지원은 결정할 것을 한 문장으로 정의하고, 판단 기준과 우선순위를 나열합니다.</p>
+      <p>옵션별로 기준을 얼마나 채우는지 평가하고, 「A를 택하면 X를 포기해야 함」처럼 적습니다. 최종 권장은 하되 판단 근거를 함께 냅니다.</p>
+    </div></details>
+  <details class="stp" id="step-8"><summary><span class="n">8</span><span class="sh"><h3>가설은 가설로 남긴다</h3>
+    <span class="s1">분석 중에 확인할 수 있는 가설이 생겨도 유의하다고 단정하지 않습니다.</span><span class="s2"><b>어떻게</b> 가설 문장과, 그것을 확인하려면 무엇이 필요한지를 「메인 세션 전달 사항」에 적습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>「두 집단이 달라 보인다」는 이 에이전트가 말할 수 있습니다.</p>
+      <p>「통계적으로 유의하게 다르다」는 표본 수·분포·검정 방법이 갖춰져야 하는 별개의 주장입니다.</p>
+      <p>데이터가 그 수준까지 받쳐 주면 근거를 밝히고 말합니다. 아니면 「~로 보인다」로 두고 무엇이 더 필요한지 적습니다.</p>
+    </div></details>
+  <details class="stp" id="step-9"><summary><span class="n">9</span><span class="sh"><h3>정해진 모양으로 돌려준다</h3>
+    <span class="s1">요약 세 줄 이내, 상세 내용, 메인 세션 전달 사항 순서로 냅니다.</span><span class="s2"><b>결과</b> 권장사항은 즉시 실행, 단기(1-4주), 중기(1-3개월)로 나눕니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>요약에는 가장 중요한 발견, 두 번째 발견, 권장 행동이 들어갑니다.</p>
+      <p>상세 내용에는 데이터 개요와 실행한 계산, 핵심 발견, 모순·불확실성, 권장사항이 들어갑니다.</p>
+      <p>핵심 발견마다 패턴·사실, 의미, 시사점을 적습니다. 수치는 계산 출력을 인용합니다.</p>
+      <p>메인 세션 전달 사항에는 핵심 인사이트와 판단 근거, 더 확인할 가설을 적습니다. 다른 작업과의 연결점, 메인에서 판단할 미결정 사항도 적습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>예를 들면 — 동네 카페 대표</h2>
+  <p class="lead">쓰는 모습을 그려 본 장면입니다. 실제 있었던 일이 아니라, 원문에 적힌 동작을 그대로 따라가 본 예입니다.</p>
+  <p>대표가 손님 설문을 모은 엑셀 파일을 주며 「설문 응답 정리·해석해줘」라고 말합니다. Claude가 분석을 analysis-worker에게 맡깁니다.</p>
+  <p>에이전트는 병합 셀과 여러 줄 머리글을 보고, 원본은 두고 정리본을 따로 만들어 계산합니다. 서술형 답은 전체를 먼저 훑은 뒤 테마를 뽑고, 소수 의견도 남깁니다.</p>
+  <p>평일 손님과 주말 손님의 답이 달라 보이지만, 유의하다고 단정하지 않습니다. 가설로 적고, 확인하려면 무엇이 더 필요한지 붙입니다.</p>
+  <p>돌아온 결과에는 요약, 계산 출력에서 나온 수치, 즉시·단기·중기로 나눈 권장사항이 있습니다.</p>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>웹에서 찾지 않습니다. 원문 머리에 WebSearch·WebFetch를 쓰지 않는다고 적혀 있습니다. 외부 정보 수집은 <code>research-worker</code>가 합니다.</li>
+    <li>계산 없이 수치를 인용하지 않습니다. 계산은 python·pandas로 돌려서, 파이썬이 있어야 합니다(제 해석).</li>
+    <li>SWOT 표를 기계적으로 채우지 않습니다. 빈칸이 있으면 비워 둡니다.</li>
+    <li>「~해야 합니다」 같은 당위로 끝맺지 않고, 불확실한 것을 확정처럼 말하지 않습니다.</li>
+    <li>질문에 비해 분석이 과하면 핵심만 추립니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="research-worker.html"><code>research-worker</code></a> — 분석할 외부 원시 데이터를 모아 오는 앞쪽 에이전트입니다. 원문은 외부 정보 수집은 research-worker라고 적었습니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="pandas">pandas</dt><dd>python으로 표 데이터를 읽고 계산하는 도구입니다. 엑셀은 pandas·openpyxl로 읽는다고 원문에 적혀 있습니다.</dd>
+    <dt data-k="기술통계">기술통계</dt><dd>원문이 정량 데이터에서 분포·교차표와 함께 실제로 돌려 보라고 한 계산입니다. 집계·비율·분포와 같이 나옵니다.</dd>
+    <dt data-k="SWOT">SWOT</dt><dd>원문이 예로 든 정리 틀입니다. 발견한 패턴을 정리하는 수단이지, 분석의 시작점이 아니라고 적혀 있습니다.</dd>
+    <dt data-k="메인 세션">메인 세션</dt><dd>이 에이전트에게 일을 맡긴 쪽입니다. 분석 결과로 문서·글을 쓰고, 미결정 사항을 판단합니다.</dd>
+    <dt data-k="유의하다">유의성</dt><dd>두 집단이 정말 다른지를 통계로 확정하는 것입니다. 원문은 표본 수·분포·검정 방법이 갖춰져야 하는 별개의 주장이라고 적었습니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <p>이 장은 아래 원문만 읽고 썼습니다. 파일마다 어디까지 읽었고 무엇을 뺐는지 적습니다.</p>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/agents/analysis-worker.md</code></td><td><span class="ok">끝까지 (129줄)</span></td><td>머리 설정 줄 가운데 model·permissionMode·memory·maxTurns(원문에 풀이가 없음)</td></tr>
+  </table></div>
+  <p>숫자는 check_numbers.py로 원문과 대조했습니다. 원문 자체가 맞는지는 검산하지 않았습니다. 「예를 들면」의 장면은 원문 동작을 따라 그린 예입니다.</p>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/agents/analysis-worker.md</code>. 스킬이 고쳐지면 원문이 먼저 바뀌고, 이 장은 그 뒤에 따라갑니다.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+// 일이 오간 길: 번호를 누르면 그 방법에 속한 것만 남긴다
+var mb=$('#mflow');
+if(mb && $('svg',mb)){ var msvg=$('svg',mb), mbtn=$$('.stepper button[data-s]',mb), blocks=$$('.mstep',mb), last=blocks.length, cur=1;
+  var setM=function(n){cur=n;
+    mbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===n))});
+    $$('[data-s]',msvg).forEach(function(e){e.classList.toggle('dim', n!==0 && e.dataset.s.split(' ').indexOf(String(n))<0)});
+    blocks.forEach(function(b){b.hidden = n!==0 && +b.dataset.s!==n});};
+  mbtn.forEach(function(b){b.addEventListener('click',function(){setM(+b.dataset.s)})});
+  var pv=$('.prev',mb), nx=$('.next',mb);
+  if(pv) pv.addEventListener('click',function(){setM(cur<=1?last:cur-1)});
+  if(nx) nx.addEventListener('click',function(){setM(cur>=last?1:cur+1)});
+  setM(1);}
+// 단계끼리: 상자를 누르면 이어진 것만 남긴다. 이름과 화살표 글은 그림에 적힌 data-name, data-l 에서 읽는다
+var sa=$('#sflow');
+if(sa && $('svg',sa)){ var ssvg=$('svg',sa), sbtn=$$('.stepper button',sa), panel=$('.spanel',sa), N={}, E=[];
+  $$('.nodeg',ssvg).forEach(function(g){N[g.dataset.n]=g.dataset.name});
+  $$('.edgeg',ssvg).forEach(function(g){E.push([+g.dataset.f,+g.dataset.t,g.dataset.l])});
+  var li=function(a,none){return a.length?'<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+none+'</p>'};
+  var sel=function(n){
+    sbtn.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
+    var act={}; act[n]=1; E.forEach(function(e){if(e[0]===n)act[e[1]]=1; if(e[1]===n)act[e[0]]=1});
+    $$('.nodeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && !act[+g.dataset.n])});
+    $$('.edgeg',ssvg).forEach(function(g){g.classList.toggle('dim', n!==0 && +g.dataset.f!==n && +g.dataset.t!==n)});
+    if(n===0){panel.innerHTML='<p>상자나 위 번호를 누르면 그 단계가 받은 것과 넘겨준 것만 남습니다.</p>';return}
+    var inn=E.filter(function(e){return e[1]===n}).map(function(e){return e[2]+' ← '+e[0]+'단계 '+N[e[0]]});
+    var out=E.filter(function(e){return e[0]===n}).map(function(e){return e[2]+' → '+e[1]+'단계 '+N[e[1]]});
+    panel.innerHTML='<h3>'+n+'단계 '+N[n]+'</h3><p class="k">받은 것</p>'+li(inn,'앞 단계에서 받은 것이 없습니다(맨 처음).')+'<p class="k">넘겨준 것</p>'+li(out,'뒤 단계에 넘겨준 것이 없습니다(맨 끝).')+($('#step-'+n)?'<p><a class="go" href="#step-'+n+'">'+n+'단계 설명 펼쳐 보기</a></p>':'');};
+  sbtn.forEach(function(b){b.addEventListener('click',function(){sel(+b.dataset.n)})});
+  $$('.nodeg',ssvg).forEach(function(g){
+    g.addEventListener('click',function(){sel(+g.dataset.n)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(+g.dataset.n)}});});
+  panel.addEventListener('click',function(e){var a=e.target.closest('a.go'); if(!a)return; e.preventDefault();
+    var d=$(a.getAttribute('href')); if(d){d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'})}});}
+// 모두 펼치기
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+// 말 풀이: 말 풀이 목록의 data-k 를 본문에서 찾아, 단계(또는 구역)마다 처음 나온 곳에 밑줄을 건다
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,.stepper,.spanel,table,code,.cast')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>
