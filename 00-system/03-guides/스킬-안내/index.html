@@ -130,7 +130,7 @@ footer{color:var(--muted);font-size:.9em}
 <div class="wrap">
 <header style="display:flex;flex-direction:column;gap:14px">
   <p class="k" data-nocheck>스킬·에이전트 안내 · 이 워크스페이스에 든 것 전부</p>
-  <h1>이 워크스페이스에 든 스킬 28개와 에이전트 3개를, 쓰는 순서대로 모았습니다</h1>
+  <h1>이 워크스페이스에 든 스킬 30개와 에이전트 3개를, 쓰는 순서대로 모았습니다</h1>
   <p class="lead">매일 쓰는 것부터 위에 놓았습니다. 이름을 누르면 그 스킬 한 장이 열립니다. 한 장에는 무엇을 해 주는지, 부르는 말, 쓰는 장면 하나, 조심할 것, 다른 스킬과 이어지는 곳이 들어 있습니다.</p>
 </header>
 <section>
@@ -145,9 +145,10 @@ footer{color:var(--muted);font-size:.9em}
 </section>
 <section>
   <h2>처음 한 번</h2>
-  <p>워크스페이스를 받은 직후 딱 한 번 합니다.</p>
+  <p>워크스페이스를 받은 직후와 사내 도구를 처음 연결할 때 합니다.</p>
   <div class="cols">
     <div class="col"><h3><a href="setup-workspace.html">첫 세팅</a></h3><p><code>setup-workspace</code></p><p>워크스페이스를 처음 받았을 때 내 프로필을 적고, 파이썬과 도구 상태를 보고, 첫 노트까지 만듭니다</p></div>
+    <div class="col"><h3><a href="connect-tools.html">사내 도구 연결</a></h3><p><code>connect-tools</code></p><p>네이버웍스(WORKS MCP·API 2.0), 카카오톡, Aside, 설계·관리부 도구를 차례로 연결하고 동작까지 확인합니다</p></div>
   </div>
 </section>
 <section>
@@ -174,6 +175,7 @@ footer{color:var(--muted);font-size:.9em}
   <h3>내 것 가져오기</h3>
   <div class="cols">
     <div class="col"><h3><a href="kakao-read.html">카톡 읽기</a></h3><p><code>kakao-read</code></p><p>내 컴퓨터에 있는 카카오톡 대화를 읽어 와서, 요약하고 찾고 할 일을 뽑습니다</p></div>
+    <div class="col"><h3><a href="naver-works.html">네이버웍스 API 2.0</a></h3><p><code>naver-works</code></p><p>네이버웍스 공식 API 2.0으로 구성원·메일·캘린더·연차·부재일정·전자결재를 조회하고 승인된 결재 기안을 올립니다</p></div>
   </div>
   <h3>조사하기</h3>
   <div class="cols">
@@ -237,9 +239,9 @@ footer{color:var(--muted);font-size:.9em}
     <tr><td><code>.claude/skills/README.md</code></td><td><span class="ok">끝까지</span></td><td>파이썬 패키지 설치 절. 각 장의 「조심할 것」에 스킬별로 있습니다.</td></tr>
     <tr><td><code>.claude/agents/README.md</code></td><td><span class="ok">끝까지</span></td><td>에이전트 파일 구조 설명</td></tr>
     <tr><td><code>00-system/03-guides/첫-주-과제.md</code></td><td><span class="ok">끝까지</span></td><td>날짜별 체크 칸, 첫 스킬 만들기 순서. 링크로 이었습니다.</td></tr>
-    <tr><td>스킬 폴더 28개의 <code>SKILL.md</code> · 에이전트 파일 3개</td><td><span class="ok">각 장의 원문 대조 참고</span></td><td>각 장에 적었습니다.</td></tr>
+    <tr><td>스킬 폴더 30개의 <code>SKILL.md</code> · 에이전트 파일 3개</td><td><span class="ok">각 장의 원문 대조 참고</span></td><td>각 장에 적었습니다.</td></tr>
   </table></div>
-  <p>숫자는 check_numbers.py로 원문과 대조했습니다.</p>
+  <p>기존 28개 장은 check_numbers.py로, 새로 추가한 <code>connect-tools</code>·<code>naver-works</code> 장은 원문 SKILL.md와 직접 대조했습니다.</p>
 </section>
 <footer>원문: 이 워크스페이스의 <code>.claude/skills/</code>, <code>.claude/agents/</code>, <code>00-system/03-guides/첫-주-과제.md</code></footer>
 </div>

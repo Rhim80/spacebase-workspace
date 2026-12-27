@@ -41,8 +41,8 @@ Claude에게:
 `setup-workspace` 스킬이 대화형으로 다음을 진행합니다:
 
 1. **프로필 작성** — CLAUDE.md의 "내 프로필" 섹션을 질문 7개로 채움
-2. **Python 환경** — 엑셀·CSV 작업과 `pdf-to-md`용 `.venv` 생성 + 패키지 설치 (원할 때만)
-3. **선택 도구 체크** — `git`, Aside 설치 상태 확인 및 안내
+2. **Python 환경** — 엑셀·CSV(`pandas`·`openpyxl`·`xlrd`), 도면(`ezdxf`), API(`requests`), `pdf-to-md`용 `.venv` 생성 + 패키지 설치 (원할 때만)
+3. **선택 도구 체크** — `git`, `node`, Aside, 네이버웍스(`works-mcp`·`naver-works`), 카카오톡 실행 상태 확인 및 안내
 4. **저장 위치 확인** — git 원격(GitHub 등)이 공개(public)면 비공개로 바꿀 때까지 여기서 멈춤
 5. **첫 Daily Note** — 오늘의 기록 시작
 
@@ -57,6 +57,8 @@ Claude에게:
 할 일 추가해줘: 이메일 답장    # todo 스킬
 새 프로젝트 시작               # do-better-drive로 목적→완료 7단계 진행
 카톡 읽어줘 / 카톡 체크        # 본인 카톡 요약·검색 (Mac·윈도우)
+네이버웍스 연결해줘            # connect-tools로 WORKS MCP · API 2.0 · 카톡 · Aside 연결
+네이버웍스 연차 조회해줘       # naver-works API 2.0 스킬 (연차·부재일정·전자결재)
 주간 리뷰                      # weekly-synthesis로 한 주 종합
 ```
 
@@ -68,7 +70,7 @@ Claude에게:
 
 **스킬·에이전트가 뭘 하는지 → [`00-system/03-guides/스킬-안내/index.html`](00-system/03-guides/스킬-안내/index.html)** — 브라우저로 여는 안내 페이지. 스킬·에이전트마다 한 장(무엇을 해 주는지, 부르는 말, 쓰는 장면, 조심할 것).
 
-**사내 도구 연동 가이드 → [`00-system/03-guides/사내도구-연동-가이드.md`](00-system/03-guides/사내도구-연동-가이드.md)** — 카카오톡(`kakao-read`), 네이버웍스(WORKS MCP · Business Support API), 네이버 밴드, 시놀로지 NAS, AutoCAD·SketchUp·Higgsfield, 통장·볼타 연결 방법.
+**사내 도구 연동 가이드 → [`00-system/03-guides/사내도구-연동-가이드.md`](00-system/03-guides/사내도구-연동-가이드.md)** — 카카오톡(`kakao-read`), 네이버웍스(WORKS MCP · `naver-works` API 2.0 스킬), 네이버 밴드, 시놀로지 NAS, AutoCAD·SketchUp·Higgsfield, 통장·볼타 연결 방법. (`connect-tools` 스킬로 바로 연결·검증 가능)
 
 **보안이 걱정되면 → [`00-system/03-guides/보안-안내.md`](00-system/03-guides/보안-안내.md)** — 내 자료가 어디로 가는지, 비밀값은 어디에 두는지, 회사 자료는 무엇부터 넣는지.
 

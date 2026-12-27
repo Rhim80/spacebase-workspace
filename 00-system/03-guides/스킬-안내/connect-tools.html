@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사내 도구 연결 안내</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#F8FAFB; --fg:#1B2530; --muted:#566371; --line:#D0D7DE;
+  --blue:#2F5FA8; --green:#3F7A2E; --clay:#9A4624; --stop:#8A93A0;
+  --blue-soft:#DCE6F4; --green-soft:#E0EDD9; --clay-soft:#F3E1D8;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+    --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+    --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141A21; --surface:#1B232C; --fg:#E3E8ED; --muted:#9BA7B3; --line:#2D3743;
+  --blue:#86ABE3; --green:#93C47C; --clay:#E39070; --stop:#6E7884;
+  --blue-soft:#1F2D42; --green-soft:#21301D; --clay-soft:#3A261E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty;
+  padding-inline:20px;padding-block:40px 80px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;padding-bottom:10px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:18px}
+.lead{color:var(--muted);font-size:1.02rem}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+dl.terms{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px}
+dl.terms dt{font-weight:600;align-self:start}
+dl.terms dd{margin:0}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr;gap:2px}dl.terms dd{margin-bottom:12px}}
+.k{font-weight:600;color:var(--muted);font-size:.88em;letter-spacing:.02em}
+.why{background:var(--blue-soft);padding:10px 14px}
+.link{background:var(--green-soft);padding:10px 14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:600;color:var(--muted)}
+.ok{color:var(--green);font-weight:600}
+details.stp{border-top:1px solid var(--line);padding-top:16px}
+details.stp>summary{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;cursor:pointer;list-style:none;align-items:start}
+details.stp>summary::-webkit-details-marker{display:none}
+details.stp .n{font-family:var(--mono);font-size:1.5rem;font-weight:500;color:var(--clay);line-height:1.2}
+.sh{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sh .s2{color:var(--muted)}
+.chev{font-size:.85em;color:var(--blue);white-space:nowrap;padding-top:3px}
+.chev::after{content:"펼치기"}
+details[open]>summary .chev::after{content:"접기"}
+details.stp .b{display:flex;flex-direction:column;gap:10px;min-width:0;margin:14px 0 6px calc(3.2em + 14px)}
+@media (max-width:560px){details.stp .b{margin-left:0}}
+.tog{font:inherit;font-size:.9em;padding:5px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;align-self:flex-start}
+.tm{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;border-bottom:2px dotted var(--blue);cursor:help}
+#tip{position:absolute;background:var(--fg);color:var(--bg);padding:10px 13px;font-size:.9em;line-height:1.65;z-index:5}
+footer{color:var(--muted);font-size:.9em}
+a{color:var(--blue)}
+</style>
+</head><body>
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:14px">
+  <p class="k" data-nocheck><a href="index.html">← 스킬·에이전트 안내 전체</a> · 스킬 <code>connect-tools</code> 풀이 · 원문 <code>.claude/skills/connect-tools/SKILL.md</code></p>
+  <h1>스페이스베이스 사내 도구를 차례로 연결하고, 실제 동작까지 확인합니다</h1>
+  <p class="lead">「네이버웍스 연결해줘」나 「외부 도구 연결해줘」라고 말하면 Claude가 도구별 사전 조건을 점검하고, 충돌 없이 등록한 뒤 실제로 읽어 오는지까지 확인합니다.</p>
+</header>
+<section>
+  <h2>먼저, 무엇을 해 주나</h2>
+  <p>1회차·2회차 현장에서 스페이스베이스 사내 도구 5갈래를 차례로 연결합니다. 설정만 적어 두고 끝내지 않고, 등록·인증·실제 읽기까지 확인한 뒤 완료로 보고합니다.</p>
+  <ul>
+    <li><b>네이버웍스 WORKS MCP</b> — 메일·캘린더·드라이브·게시판·할 일·조직도</li>
+    <li><b>네이버웍스 API 2.0</b> — 연차·부재일정·전자결재·배치 자동화 (<code>naver-works</code> 스킬로 연결)</li>
+    <li><b>카카오톡 읽기</b> — 내 윈도우 PC 카톡 단톡방 읽기 (<code>kakao-read</code> 스킬로 연결)</li>
+    <li><b>Aside 브라우저</b> — 네이버 밴드 일정과 API가 없는 웹 화면 연동</li>
+    <li><b>설계·관리부 도구</b> — AutoCAD(DXF·MCP), SketchUp(뷰포트·MCP), Higgsfield, 통장·홈택스·볼타</li>
+  </ul>
+  <h3>이렇게 말하면 걸립니다</h3>
+  <ul>
+    <li>「사내 도구 연결해줘」 · 「외부 도구 연결해줘」</li>
+    <li>「네이버웍스 연결해줘」 · 「카톡 연결해줘」 · 「Aside 연결해줘」</li>
+  </ul>
+  <p>아래에서 점선 밑줄이 있는 말은 누르면 뜻이 나옵니다.</p>
+</section>
+<section>
+  <h2 data-nocheck>부르면 이 순서로 움직입니다, 5단계</h2>
+  <p>원문에 적힌 절차 그대로입니다. 특정 도구를 지목하면 그 도구 단계로 바로 들어갑니다.</p>
+  <button type="button" class="tog" id="toggleAll" aria-pressed="false">모두 펼치기</button>
+  <details class="stp" id="step-1"><summary><span class="n">1</span><span class="sh"><h3>연결할 도구를 하나 고른다</h3>
+    <span class="s1">도구를 바로 말했으면 그 절차로 가고, 아니면 네 가지 중 무엇부터 할지 하나를 고릅니다.</span><span class="s2"><b>이유</b> 한 번에 여러 로그인을 겹치면 어디서 막혔는지 가리기 어렵습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>전체 배경과 제약 사항은 <code>00-system/03-guides/사내도구-연동-가이드.md</code>에 모여 있습니다.</p>
+    </div></details>
+  <details class="stp" id="step-2"><summary><span class="n">2</span><span class="sh"><h3>네이버웍스 WORKS MCP를 붙이고 3가지를 확인한다</h3>
+    <span class="s1">관리자 허용과 기존 등록 충돌을 먼저 보고, 공식 주소만 등록한 뒤 OAuth 로그인까지 마칩니다.</span><span class="s2"><b>완료 기준</b> 등록·인증·도구 목록 세 가지를 각각 확인해야 끝입니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>먼저 네이버웍스 관리자 화면(<code>Admin &gt; Apps &gt; WORKS MCP</code>)과 Claude Team 관리 화면(커스텀 커넥터 허용)이 켜져 있는지 확인합니다.</p>
+      <p><code>claude mcp list</code>로 이미 등록된 항목이 있는지 확인합니다. 같은 이름으로 다른 주소가 들어 있으면 덮어쓰지 않고 멈춥니다.</p>
+      <p>공식 주소 <code>https://mcp.worksmobile.com/mcp</code>만 등록합니다. 데스크탑 앱 커넥터 UI 또는 <code>claude mcp add --transport http --scope user works-mcp https://mcp.worksmobile.com/mcp</code> 뒤 새 대화에서 <code>/mcp</code>로 OAuth 로그인을 마칩니다.</p>
+      <p class="why"><span class="k">왜 셋을 따로 확인하나</span><br>주소만 등록해 두면 OAuth 로그인 전이라 실제 도구가 비어 있는 경우가 많습니다. 등록·인증·도구 목록을 따로 확인해야 현장에서 막히지 않습니다.</p>
+    </div></details>
+  <details class="stp" id="step-3"><summary><span class="n">3</span><span class="sh"><h3>결재·연차가 필요하면 네이버웍스 API 2.0으로 이어 간다</h3>
+    <span class="s1">WORKS MCP에 없는 연차·부재일정·전자결재는 <code>naver-works</code> 스킬 절차로 연결합니다.</span><span class="s2"><b>연결</b> <code>.claude/skills/naver-works/SKILL.md</code>를 바로 열어 진행합니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p class="link"><span class="k">이어지는 스킬</span><br>자세한 단계는 <a href="naver-works.html"><code>naver-works</code> 안내</a>에서 볼 수 있습니다.</p>
+    </div></details>
+  <details class="stp" id="step-4"><summary><span class="n">4</span><span class="sh"><h3>카카오톡 읽기와 Aside 브라우저를 점검하고 1회 시험한다</h3>
+    <span class="s1">카톡은 파이썬과 카톡 실행 여부를 확인한 뒤 방 목록을 한 번 읽고, Aside는 설치 확인 뒤 웹 제목을 한 번 읽습니다.</span><span class="s2"><b>원칙</b> 시험 단계에서는 읽기만 하고 클릭이나 쓰기는 하지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>윈도우에서는 파이썬 3 설치와 카카오톡 PC 앱 실행 여부를 확인하고, Mac에서는 <code>sqlcipher</code> 설치 여부를 확인합니다.</p>
+      <p>Aside가 아직 없으면 <code>https://aside.com/download</code> 설치, 구독 연결, CLI 설치, Claude 앱 재실행 순서를 안내합니다.</p>
+    </div></details>
+  <details class="stp" id="step-5"><summary><span class="n">5</span><span class="sh"><h3>설계팀·관리부 도구는 가이드 기준대로 단계별 적용한다</h3>
+    <span class="s1">검증된 파일 기반 경로(DXF·통장 엑셀·볼타)를 먼저 쓰고, 실기 미테스트 MCP는 테스트 사본으로 PC 1대에서 먼저 시험합니다.</span><span class="s2"><b>안전</b> 원본 도면이나 공용 설정 파일은 건드리지 않습니다.</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="b">
+      <p>AutoCAD·SketchUp MCP처럼 특정 직군만 쓰는 로컬 도구는 <code>.mcp.json</code>에 넣지 않습니다.</p>
+    </div></details>
+</section>
+<section>
+  <h2>조심할 것</h2>
+  <ul>
+    <li>API 키, 비밀번호, 토큰, OAuth 콜백 코드는 대화창·노트·<code>CLAUDE.md</code>에 적지 않고 <code>.env</code>나 <code>~/.config/</code>에만 둡니다.</li>
+    <li>공식 주소 <code>https://mcp.worksmobile.com/mcp</code> 외 다른 프록시나 비공식 주소는 등록하지 않습니다.</li>
+    <li><code>.mcp.json</code>에 특정 직군 전용 MCP나 중복 <code>works-mcp</code>를 임의로 추가하지 않습니다.</li>
+  </ul>
+</section>
+<section>
+  <h2>다른 스킬과 이어지는 곳</h2>
+  <ul>
+    <li><a href="setup-workspace.html"><code>setup-workspace</code></a> — 파이썬 <code>.venv</code>와 도구 기본 점검을 먼저 마칩니다.</li>
+    <li><a href="naver-works.html"><code>naver-works</code></a> — 네이버웍스 API 2.0(연차·부재일정·전자결재)을 직접 연결하고 호출합니다.</li>
+    <li><a href="kakao-read.html"><code>kakao-read</code></a> — 카카오톡 방 목록과 대화를 읽습니다.</li>
+  </ul>
+</section>
+<section id="gloss-sec">
+  <h2>말 풀이 모음</h2>
+  <p>본문에서 점선 밑줄이 있는 말을 누르면 나오는 풀이를 모았습니다.</p>
+  <dl class="terms" id="gloss">
+    <dt data-k="WORKS MCP">WORKS MCP</dt><dd>네이버웍스가 공식 제공하는 원격 연결 통로입니다. 메일·캘린더·드라이브·게시판·할 일·조직도를 Claude에서 바로 읽고 쓸 수 있게 합니다.</dd>
+    <dt data-k="OAuth">OAuth</dt><dd>아이디·비밀번호를 프로그램에 직접 적지 않고, 서비스 로그인 화면에서 사용 권한만 승인해 토큰을 받아 쓰는 방식입니다.</dd>
+    <dt data-k="커스텀 커넥터">커스텀 커넥터</dt><dd>Claude 기본 목록에 없는 외부 MCP 주소를 직접 등록해 연결하는 기능입니다. Claude Team에서는 팀 관리자가 허용해야 쓸 수 있습니다.</dd>
+  </dl>
+</section>
+<section id="coverage" data-nocheck>
+  <h2>원문 대조</h2>
+  <div class="tw"><table>
+    <tr><th>원문</th><th>읽은 범위</th><th>이 장에서 뺀 것</th></tr>
+    <tr><td><code>.claude/skills/connect-tools/SKILL.md</code></td><td><span class="ok">끝까지 (111줄)</span></td><td>환경 점검 셸 코드 원문</td></tr>
+  </table></div>
+</section>
+<footer>원문: 이 워크스페이스의 <code>.claude/skills/connect-tools/SKILL.md</code>.</footer>
+</div>
+<script>
+(function(){
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+var tg=$('#toggleAll');
+if(tg){tg.addEventListener('click',function(){var open=tg.getAttribute('aria-pressed')!=='true';
+  $$('details.stp').forEach(function(d){d.open=open}); tg.setAttribute('aria-pressed',String(open)); tg.textContent=open?'모두 접기':'모두 펼치기'});}
+var G={}; $$('#gloss dt').forEach(function(dt){ if(dt.dataset.k) G[dt.dataset.k]=dt.nextElementSibling.textContent });
+var keys=Object.keys(G).sort(function(a,b){return b.length-a.length});
+var scopes=[]; $$('.wrap > section').forEach(function(sec){ if(sec.id==='gloss-sec')return; var d=$$('details.stp',sec); if(d.length){scopes=scopes.concat(d)}else{scopes.push(sec)} });
+scopes.forEach(function(sec){ var done={};
+  var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null), nodes=[], t;
+  while((t=w.nextNode())){ if(!t.parentElement.closest('svg,summary,h1,h2,h3,button,a,figcaption,table,code')) nodes.push(t) }
+  nodes.forEach(function(node){ keys.forEach(function(k){ if(done[k]||!node||!node.nodeValue)return; var i=node.nodeValue.indexOf(k); if(i<0)return;
+    var mid=node.splitText(i), rest=mid.splitText(k.length), b=document.createElement('button');
+    b.type='button'; b.className='tm'; b.dataset.k=k; b.textContent=k; mid.parentNode.replaceChild(b,mid); done[k]=1; node=rest; }); });
+});
+var tip=document.createElement('div'); tip.id='tip'; tip.hidden=true; tip.setAttribute('role','status'); document.body.appendChild(tip);
+document.addEventListener('click',function(e){ var b=e.target.closest('.tm'); if(!b){tip.hidden=true;return}
+  tip.textContent=''; var h=document.createElement('b'); h.textContent=b.dataset.k+': '; tip.appendChild(h); tip.appendChild(document.createTextNode(G[b.dataset.k]));
+  tip.hidden=false; var r=b.getBoundingClientRect(), wd=Math.min(340,window.innerWidth-32);
+  tip.style.width=wd+'px'; tip.style.left=(Math.max(16,Math.min(r.left,window.innerWidth-wd-16))+window.scrollX)+'px'; tip.style.top=(r.bottom+window.scrollY+6)+'px';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tip.hidden=true});
+window.addEventListener('resize',function(){tip.hidden=true});
+})();
+</script>
+</body></html>

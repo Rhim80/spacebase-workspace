@@ -123,7 +123,7 @@
 
 ## 스킬
 
-`.claude/skills/`에 스킬 28개가 있습니다. 이름을 외울 필요 없이 한국어로 말하면 걸립니다 ("오늘 노트 만들어줘" → `daily-note`). 목록은 `.claude/skills/README.md`.
+`.claude/skills/`에 스킬 30개가 있습니다. 이름을 외울 필요 없이 한국어로 말하면 걸립니다 ("오늘 노트 만들어줘" → `daily-note`). 목록은 `.claude/skills/README.md`.
 
 추가 패키지를 쓰는 Python 스킬은 먼저 `source .claude/venv.sh` (Mac·윈도우 Git Bash 공통). 표준 라이브러리만 쓰는 위키 검사는 `wiki-lint`의 실행 절차를 따릅니다.
 

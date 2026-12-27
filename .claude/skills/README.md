@@ -42,14 +42,14 @@ description: 이 스킬이 언제 트리거되는지 명확히. "X를 언급하�
 
 이름이 같은 스킬이 양쪽에 있으면 **전역 것이 먼저 걸립니다.** 이 폴더의 스킬을 쓰려면 전역 쪽의 같은 이름 스킬을 치우거나 이름을 바꿉니다.
 
-## 포함된 스킬 (28개)
+## 포함된 스킬 (30개)
 
 이름을 외울 필요는 없습니다. 한국어로 말하면 걸립니다 — "카톡 읽어줘" 하면 `kakao-read`가 뜹니다.
 아래 **부르는 말**은 그 스킬이 확실히 걸리는 문장이고, 비슷하게 말해도 대개 걸립니다.
 
 ### 처음 한 달에는 이 다섯 개만
 
-28개를 다 보면 아무것도 안 쓰게 됩니다. 매일 쓰는 것부터 몸에 붙이세요.
+30개를 다 보면 아무것도 안 쓰게 됩니다. 매일 쓰는 것부터 몸에 붙이세요.
 
 1. `setup-workspace` — 받은 직후 딱 한 번. 내 프로필을 적고, 폴더·도구가 제대로 있는지와 내 기록이 어디로 올라가는지 확인합니다
 2. `daily-note` — 오늘 업무일지를 정해진 폴더에 만듭니다. 하루의 시작
@@ -72,6 +72,12 @@ description: 이 스킬이 언제 트리거되는지 명확히. "X를 언급하�
 - **부르는 말** "카톡 읽어줘" · "어제 그 방 대화 정리해줘" · "카톡에서 그 파일 찾아줘" · "카톡 체크"
 - **조심할 것** 읽기 전용입니다 — 보내기·삭제는 안 됩니다. 사진·파일은 **보낸 지 3일 안쪽만** 받아집니다(카카오 정책이라 못 고칩니다). Mac은 `brew install sqlcipher`가 먼저고, 윈도우는 **카톡이 켜져 있어야** 합니다
 - **누구에게** 영업·CS · 매장·자영업 · 팀장·관리자 · 총무·행정
+
+#### 네이버웍스 API 2.0 · `naver-works`
+네이버웍스 공식 API 2.0으로 구성원·메일·캘린더·연차·부재일정·전자결재 문서를 조회하고, 승인된 결재 기안을 올립니다. 일상 메일·캘린더·드라이브 검색은 공식 `WORKS MCP`가 더 간편하고, WORKS MCP에 없는 **결재·연차·부재일정·배치 자동화**에 이 스킬을 씁니다.
+- **부르는 말** "네이버웍스 API" · "네이버웍스 연차 조회" · "부재 일정 조회" · "네이버웍스 결재 문서 조회"
+- **조심할 것** 처음 한 번 네이버웍스 Developer Console에서 앱(`Client ID`·`Client Secret`)을 발급해 `scripts/.env`에 넣고 `login`으로 OAuth 로그인합니다. 결재 기안(`approval-create`)과 모든 쓰기 요청은 기본 미리보기(dry-run)이며, 사용자 확인 뒤 `--apply`를 붙여야 실제 반영됩니다
+- **누구에게** 관리부 · 대표·팀장 · 전 직군
 
 ---
 
@@ -232,6 +238,12 @@ PDF를 표·제목·문단 구조를 살린 채 텍스트로 바꿉니다. 그�
 - **부르는 말** "워크스페이스 세팅" · "초기 설정"
 - **조심할 것** 받은 직후 **딱 한 번**. 이미 된 항목은 건너뛰므로 다시 돌려도 안전합니다
 
+#### 사내 도구 연결 · `connect-tools`
+스페이스베이스 사내 도구(네이버웍스 WORKS MCP · 네이버웍스 API 2.0 · 카카오톡 `kakao-read` · Aside 브라우저 · 설계/관리부 추가 도구)를 차례로 연결하고, 등록만 하고 끝내지 않고 실제 동작까지 확인합니다.
+- **부르는 말** "사내 도구 연결해줘" · "외부 도구 연결해줘" · "네이버웍스 연결해줘" · "카톡 연결해줘" · "Aside 연결해줘"
+- **조심할 것** API 키·비밀번호·토큰은 대화창에 남기지 않고 `.env`나 `~/.config/`에만 보관합니다. WORKS MCP는 네이버웍스 Admin과 Claude Team 관리자의 사전 허용이 먼저입니다
+- **누구에게** 전 직군 (1·2회차 실기 연결)
+
 ---
 
 ## 헷갈리는 짝
@@ -248,11 +260,15 @@ PDF를 표·제목·문단 구조를 살린 채 텍스트로 바꿉니다. 그�
 
 **`ripple` vs `handoff`** — 앞은 **이 대화에서 나온 것을 노트·진행 기록·할 일에 나눠 적기**(대화를 닫기 전), 뒤는 **하던 일 하나를 다음 대화로 통째로 넘기기**. 일을 마무리할 때는 앞, 대화가 길어져 비우고 이어갈 때는 뒤. 둘 다 해도 됩니다.
 
+**`connect-tools` vs `naver-works`** — 앞은 **사내 도구 여러 개를 차례로 연결하고 검증**(WORKS MCP·카톡·Aside 포함), 뒤는 **네이버웍스 API 2.0을 직접 호출**(연차·부재일정·전자결재·범용 API).
+
 ---
 
 ## 설치가 필요한 스킬 (파이썬 패키지)
 
-- 엑셀·CSV 작업 (스킬 없음 — Claude가 코드를 짜서 처리) — pandas · openpyxl
+- 엑셀·CSV 작업 (스킬 없음 — Claude가 코드를 짜서 처리) — pandas · openpyxl · xlrd(구 `.xls`)
+- AutoCAD DXF 분석 — ezdxf
+- `naver-works` — `requests` (OAuth 2.0 기본). 서비스 계정 JWT 모드를 쓸 때만 `PyJWT · cryptography`(`python -m pip install -r .claude/skills/naver-works/scripts/requirements-jwt.txt`). 앱 키는 `scripts/.env.example`을 `.env`로 복사해 채운다
 - `pdf-to-md` — pymupdf4llm
 - `hwpxskill` — lxml · python-hwpx (`python -m pip install -r .claude/skills/hwpxskill/scripts/requirements.txt`). `.hwp`를 직접 여는 건 **윈도우 + 한글 설치** 기계에서만 되고 그때 `requirements-windows.txt`(pyhwpx)를 더 깐다
 - `review-analyzer` — **상품 리뷰(브랜드스토어)만** selenium (+ Chrome 브라우저)이 필요하다. `--no-login`은 이것만 필요. **매장 리뷰(플레이스)는 의존성이 없다**(파이썬 표준 라이브러리) — `--deep`일 때만 playwright. 로그인·시트 업로드는 선택 의존(주석 참조: `scripts/requirements.txt`)
@@ -278,7 +294,7 @@ PDF를 표·제목·문단 구조를 살린 채 텍스트로 바꿉니다. 그�
 # 워크스페이스 루트에서 1회 실행
 python3 -m venv .venv        # 윈도우에는 python3 가 없을 수 있다 → python 또는 py
 source .claude/venv.sh
-python -m pip install pandas openpyxl -r .claude/skills/pdf-to-md/scripts/requirements.txt
+python -m pip install pandas openpyxl xlrd ezdxf requests -r .claude/skills/pdf-to-md/scripts/requirements.txt
 ```
 
 이후 Python 스킬을 쓸 때마다 `source .claude/venv.sh` 한 번 실행 (Mac·윈도우 공통). 활성화 뒤에는 `python3`가 아니라 **`python`**으로 부른다. `.venv/`는 `.gitignore` 처리됨.
@@ -286,6 +302,6 @@ python -m pip install pandas openpyxl -r .claude/skills/pdf-to-md/scripts/requir
 **venv 없이 직접 설치하려면** (Python 3.12+ / Homebrew 환경에서는 PEP 668 때문에 실패할 수 있음):
 
 ```bash
-python -m pip install pandas openpyxl
+python -m pip install pandas openpyxl xlrd ezdxf requests
 # 실패 시: python -m pip install --user ... 또는 pipx 고려
 ```

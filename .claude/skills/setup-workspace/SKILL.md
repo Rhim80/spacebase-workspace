@@ -143,7 +143,7 @@ _작성일: YYYY-MM-DD_
 
 ### 4. Python 환경 세팅
 
-위키 점검·handoff·카톡 읽기는 Python 3.9 이상·표준 라이브러리만 쓴다. 패키지가 필요한 것은 엑셀·CSV를 다루는 일(pandas·openpyxl — 스킬 없이 Claude가 코드를 짜서 쓴다)과 `pdf-to-md`(pymupdf4llm)다.
+위키 점검·handoff·카톡 읽기는 Python 3.9 이상·표준 라이브러리만 쓴다. 패키지가 필요한 것은 엑셀(`.xlsx`·구버전 `.xls`)·CSV 정리(`pandas`·`openpyxl`·`xlrd`), 설계 DXF 분석(`ezdxf`), 외부 API 호출(`requests`), `pdf-to-md`(`pymupdf4llm`)다.
 
 **4-1. Python 설치 확인**:
 
@@ -169,9 +169,9 @@ done
 **4-2. venv 세팅 제안**:
 
 ```
-엑셀·CSV 정리와 PDF 변환을 하려면 Python 패키지 3개가 필요합니다.
-워크스페이스 전용 가상환경(.venv)을 지금 만들까요? (y/N) — 엑셀·PDF를 다룰 때 만들어도 됩니다
-(이 셋 말고도 자기 패키지를 따로 쓰는 스킬이 있습니다 — 그건 그 스킬을 처음 쓸 때
+엑셀(.xlsx·.xls)·CSV 정리, DXF 도면 분석, 외부 API 호출, PDF 변환을 하려면 Python 패키지가 필요합니다.
+워크스페이스 전용 가상환경(.venv)을 지금 만들까요? (y/N) — 관련 작업을 할 때 만들어도 됩니다
+(이 기본 묶음 말고도 자기 패키지를 따로 쓰는 스킬이 있습니다 — 그건 그 스킬을 처음 쓸 때
  해당 SKILL.md의 설치 안내대로 깝니다. 목록은 `.claude/skills/README.md`의 「설치가 필요한 스킬」)
 ```
 
@@ -185,12 +185,12 @@ fi
 
 source .claude/venv.sh
 python -m pip install --upgrade pip --quiet
-python -m pip install pandas openpyxl -r .claude/skills/pdf-to-md/scripts/requirements.txt
+python -m pip install pandas openpyxl xlrd ezdxf requests -r .claude/skills/pdf-to-md/scripts/requirements.txt
 ```
 
 설치 완료 후 확인:
 ```bash
-source .claude/venv.sh && python -c "import pandas, openpyxl, pymupdf4llm; print('OK: pandas', pandas.__version__, '| openpyxl', openpyxl.__version__, '| pymupdf4llm imported')"
+source .claude/venv.sh && python -c "import pandas, openpyxl, xlrd, ezdxf, requests, pymupdf4llm; print('OK: pandas', pandas.__version__, '| openpyxl', openpyxl.__version__, '| xlrd', xlrd.__version__, '| ezdxf', ezdxf.__version__, '| requests', requests.__version__, '| pymupdf4llm imported')"
 ```
 
 **안내 출력** (사용자가 따로 할 일은 없다):
@@ -208,16 +208,21 @@ No면 "나중에 필요할 때 말씀하시면 그때 설치합니다" 안내 �
 **어떤 도구가 어떤 일을 풀어주는지** 한번에 체크하고 보여준다:
 
 ```bash
-echo "=== 선택 도구 상태 ==="
+echo "=== 선택 도구 · 사내 연동 상태 ==="
 command -v git &>/dev/null && echo "✓ git: $(git --version)" || echo "✗ git: 미설치 (워크스페이스 받기·되돌리기에 씀)"
-command -v aside &>/dev/null && echo "✓ aside: 설치됨" || echo "✗ aside: 미설치 (막힌 웹페이지 열기·웹사이트 조작에 씀 — 수업에서 같이 설치)"
+command -v node &>/dev/null && echo "✓ node: $(node -v)" || echo "ℹ️ node: 미설치 (일부 MCP·외부 도구 연결 때만 필요)"
+command -v aside &>/dev/null && echo "✓ aside: 설치됨" || echo "✗ aside: 미설치 (막힌 웹페이지 열기·네이버웍스/밴드 웹 연동에 씀 — 수업에서 같이 설치)"
+if command -v claude &>/dev/null; then
+  claude mcp list 2>/dev/null | grep -qi "works-mcp" && echo "✓ 네이버웍스 WORKS MCP: 등록됨" || echo "ℹ️ 네이버웍스 WORKS MCP: 미등록 (연결은 '네이버웍스 연결해줘')"
+fi
+test -f .claude/skills/naver-works/scripts/.env && echo "✓ 네이버웍스 API 2.0 (.env): 설정 파일 있음" || echo "ℹ️ 네이버웍스 API 2.0: 미설정 (결재·연차 API 연동은 '네이버웍스 API 연결해줘')"
 echo "ℹ️ 구글 일정·메일·드라이브는 claude.ai 커넥터로 씁니다 (네이버웍스 중심이라 구글 캘린더를 안 쓰면 연결하지 않아도 됩니다)"
 case "$(uname -s)" in
   Darwin)
     command -v sqlcipher &>/dev/null && echo "✓ sqlcipher: $(sqlcipher --version 2>&1 | head -1)" \
       || echo "✗ sqlcipher: 미설치 (kakao-read 카톡 읽기 비활성 — brew install sqlcipher)" ;;
   MINGW*|MSYS*|CYGWIN*)
-    echo "ℹ️  kakao-read: 윈도우는 sqlcipher가 필요 없습니다 (실행 중인 카톡 메모리를 읽는 방식)" ;;
+    tasklist 2>/dev/null | grep -qi "KakaoTalk" && echo "✓ 카카오톡 실행 중 (kakao-read 바로 사용 가능)" || echo "ℹ️ 카카오톡 미실행 (kakao-read 쓸 때 PC 카톡을 켜 두세요)" ;;
   *)
     if [ -d /mnt/c ]; then
       echo "ℹ️  kakao-read: WSL — 윈도우 방식으로 동작합니다 (sqlcipher 불필요)"
